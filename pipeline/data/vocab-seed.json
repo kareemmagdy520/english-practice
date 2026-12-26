@@ -1,0 +1,3163 @@
+{
+ "words": [
+  {
+   "word": "appointment",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "موعد",
+   "def": "an arranged meeting at a fixed time",
+   "example": "I have an appointment with the doctor at four.",
+   "syn": [
+    "meeting",
+    "booking"
+   ],
+   "ant": [
+    "cancel"
+   ],
+   "col": [
+    "make an appointment",
+    "keep an appointment"
+   ],
+   "fam": [
+    "appointments"
+   ]
+  },
+  {
+   "word": "confirm",
+   "pos": "verb",
+   "level": "A2",
+   "ar": "يؤكد",
+   "def": "to say that something is definitely true or will happen",
+   "example": "Please confirm the date by email.",
+   "syn": [
+    "verify",
+    "validate"
+   ],
+   "ant": [
+    "cancel"
+   ],
+   "col": [
+    "confirm a booking",
+    "confirm receipt"
+   ],
+   "fam": [
+    "confirmation",
+    "confirmed",
+    "unconfirmed"
+   ]
+  },
+  {
+   "word": "deadline",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "الموعد النهائي",
+   "def": "the time by which something must be finished",
+   "example": "The deadline for the report is Friday.",
+   "syn": [
+    "due date",
+    "cut-off"
+   ],
+   "ant": [
+    "extension"
+   ],
+   "col": [
+    "meet a deadline",
+    "miss a deadline",
+    "tight deadline"
+   ],
+   "fam": [
+    "deadlines"
+   ]
+  },
+  {
+   "word": "hire",
+   "pos": "verb",
+   "level": "A2",
+   "ar": "يوظف",
+   "def": "to give someone a job",
+   "example": "The firm hired two new assistants.",
+   "syn": [
+    "employ",
+    "recruit"
+   ],
+   "ant": [
+    "fire",
+    "dismiss"
+   ],
+   "col": [
+    "hire staff",
+    "hire a lawyer"
+   ],
+   "fam": [
+    "hiring",
+    "hired"
+   ]
+  },
+  {
+   "word": "salary",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "راتب",
+   "def": "the money you receive for your job each month",
+   "example": "The salary is paid on the last day of the month.",
+   "syn": [
+    "pay",
+    "wage"
+   ],
+   "ant": [
+    "expenses"
+   ],
+   "col": [
+    "monthly salary",
+    "salary increase"
+   ],
+   "fam": [
+    "salaries"
+   ]
+  },
+  {
+   "word": "interview",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "مقابلة",
+   "def": "a formal meeting where someone is asked questions for a job",
+   "example": "I have an interview on Sunday morning.",
+   "syn": [
+    "meeting",
+    "screening"
+   ],
+   "ant": [
+    "application"
+   ],
+   "col": [
+    "job interview",
+    "attend an interview"
+   ],
+   "fam": [
+    "interviewer",
+    "interviewed"
+   ]
+  },
+  {
+   "word": "promotion",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "ترقية",
+   "def": "a move to a higher position at work",
+   "example": "She got a promotion after two years.",
+   "syn": [
+    "advancement",
+    "upgrade"
+   ],
+   "ant": [
+    "demotion"
+   ],
+   "col": [
+    "earn a promotion",
+    "apply for a promotion"
+   ],
+   "fam": [
+    "promote",
+    "promoted"
+   ]
+  },
+  {
+   "word": "resign",
+   "pos": "verb",
+   "level": "B1",
+   "ar": "يستقيل",
+   "def": "to leave your job officially",
+   "example": "He resigned because the hours were too long.",
+   "syn": [
+    "quit",
+    "step down"
+   ],
+   "ant": [
+    "stay",
+    "remain"
+   ],
+   "col": [
+    "resign from a post",
+    "resign officially"
+   ],
+   "fam": [
+    "resignation",
+    "resigned"
+   ]
+  },
+  {
+   "word": "overtime",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "ساعات إضافية",
+   "def": "extra hours worked beyond the normal time",
+   "example": "We worked overtime to finish the case.",
+   "syn": [
+    "extra hours"
+   ],
+   "ant": [
+    "short time"
+   ],
+   "col": [
+    "work overtime",
+    "paid overtime"
+   ],
+   "fam": []
+  },
+  {
+   "word": "colleague",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "زميل",
+   "def": "a person you work with",
+   "example": "My colleague speaks three languages.",
+   "syn": [
+    "coworker",
+    "associate"
+   ],
+   "ant": [
+    "stranger"
+   ],
+   "col": [
+    "close colleague",
+    "former colleague"
+   ],
+   "fam": [
+    "colleagues"
+   ]
+  },
+  {
+   "word": "schedule",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "جدول زمني",
+   "def": "a plan of times and activities",
+   "example": "The schedule changed twice this week.",
+   "syn": [
+    "timetable",
+    "plan"
+   ],
+   "ant": [
+    "free time"
+   ],
+   "col": [
+    "busy schedule",
+    "behind schedule"
+   ],
+   "fam": [
+    "scheduled",
+    "reschedule"
+   ]
+  },
+  {
+   "word": "meeting",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "اجتماع",
+   "def": "a time when people come together to talk",
+   "example": "The meeting starts at nine.",
+   "syn": [
+    "session",
+    "gathering"
+   ],
+   "ant": [
+    "break"
+   ],
+   "col": [
+    "attend a meeting",
+    "cancel a meeting"
+   ],
+   "fam": [
+    "meetings"
+   ]
+  },
+  {
+   "word": "report",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "تقرير",
+   "def": "a written or spoken account of something",
+   "example": "I sent the report to the manager.",
+   "syn": [
+    "account",
+    "summary"
+   ],
+   "ant": [
+    "rumour"
+   ],
+   "col": [
+    "write a report",
+    "final report"
+   ],
+   "fam": [
+    "reporting",
+    "reported"
+   ]
+  },
+  {
+   "word": "budget",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "ميزانية",
+   "def": "the money available for a plan",
+   "example": "The budget does not cover new equipment.",
+   "syn": [
+    "funds",
+    "allocation"
+   ],
+   "ant": [
+    "overspend"
+   ],
+   "col": [
+    "tight budget",
+    "cut the budget"
+   ],
+   "fam": [
+    "budgeting",
+    "budgeted"
+   ]
+  },
+  {
+   "word": "invoice",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "فاتورة",
+   "def": "a document asking for payment",
+   "example": "Please send the invoice with the delivery.",
+   "syn": [
+    "bill",
+    "statement"
+   ],
+   "ant": [
+    "receipt"
+   ],
+   "col": [
+    "issue an invoice",
+    "pay an invoice"
+   ],
+   "fam": [
+    "invoicing"
+   ]
+  },
+  {
+   "word": "payment",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "دفعة",
+   "def": "money you pay for something",
+   "example": "The payment arrived three days late.",
+   "syn": [
+    "instalment",
+    "transfer"
+   ],
+   "ant": [
+    "refund"
+   ],
+   "col": [
+    "make a payment",
+    "late payment"
+   ],
+   "fam": [
+    "pay",
+    "paid"
+   ]
+  },
+  {
+   "word": "contract",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "عقد",
+   "def": "a legal agreement between people or companies",
+   "example": "Read the contract before you sign it.",
+   "syn": [
+    "agreement",
+    "deal"
+   ],
+   "ant": [
+    "verbal promise"
+   ],
+   "col": [
+    "sign a contract",
+    "break a contract"
+   ],
+   "fam": [
+    "contractor",
+    "contractual"
+   ]
+  },
+  {
+   "word": "clause",
+   "pos": "noun",
+   "level": "B2",
+   "ar": "بند في عقد",
+   "def": "a section of a legal document",
+   "example": "The penalty clause is in paragraph four.",
+   "syn": [
+    "term",
+    "provision"
+   ],
+   "ant": [
+    "whole document"
+   ],
+   "col": [
+    "insert a clause",
+    "ambiguous clause"
+   ],
+   "fam": [
+    "clauses"
+   ]
+  },
+  {
+   "word": "liability",
+   "pos": "noun",
+   "level": "B2",
+   "ar": "مسؤولية قانونية",
+   "def": "legal responsibility for damage or loss",
+   "example": "The supplier accepted liability for the delay.",
+   "syn": [
+    "responsibility",
+    "obligation"
+   ],
+   "ant": [
+    "exemption"
+   ],
+   "col": [
+    "limit liability",
+    "admit liability"
+   ],
+   "fam": [
+    "liable"
+   ]
+  },
+  {
+   "word": "breach",
+   "pos": "noun",
+   "level": "B2",
+   "ar": "إخلال",
+   "def": "the act of breaking a rule or agreement",
+   "example": "Non-payment is a breach of contract.",
+   "syn": [
+    "violation",
+    "infringement"
+   ],
+   "ant": [
+    "compliance"
+   ],
+   "col": [
+    "breach of contract",
+    "serious breach"
+   ],
+   "fam": [
+    "breach",
+    "breached"
+   ]
+  },
+  {
+   "word": "evidence",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "دليل",
+   "def": "facts that show something is true",
+   "example": "There is no evidence to support the claim.",
+   "syn": [
+    "proof",
+    "documentation"
+   ],
+   "ant": [
+    "assumption"
+   ],
+   "col": [
+    "strong evidence",
+    "give evidence"
+   ],
+   "fam": [
+    "evidential"
+   ]
+  },
+  {
+   "word": "witness",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "شاهد",
+   "def": "a person who saw or knows about an event",
+   "example": "The witness described the car.",
+   "syn": [
+    "observer",
+    "eyewitness"
+   ],
+   "ant": [
+    "suspect"
+   ],
+   "col": [
+    "key witness",
+    "call a witness"
+   ],
+   "fam": [
+    "witnessed"
+   ]
+  },
+  {
+   "word": "hearing",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "جلسة قضائية",
+   "def": "a meeting in a court where a case is discussed",
+   "example": "The hearing was postponed to March.",
+   "syn": [
+    "trial",
+    "session"
+   ],
+   "ant": [
+    "verdict"
+   ],
+   "col": [
+    "preliminary hearing",
+    "attendance at a hearing"
+   ],
+   "fam": [
+    "hearings"
+   ]
+  },
+  {
+   "word": "notice",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "إخطار",
+   "def": "a formal warning that something will end",
+   "example": "The landlord must give thirty days' notice.",
+   "syn": [
+    "warning",
+    "notification"
+   ],
+   "ant": [
+    "silence"
+   ],
+   "col": [
+    "written notice",
+    "give notice"
+   ],
+   "fam": [
+    "notified"
+   ]
+  },
+  {
+   "word": "damages",
+   "pos": "noun",
+   "level": "B2",
+   "ar": "تعويضات",
+   "def": "money a court orders someone to pay",
+   "example": "The court awarded damages of fifty thousand pounds.",
+   "syn": [
+    "compensation",
+    "reparations"
+   ],
+   "ant": [
+    "penalty"
+   ],
+   "col": [
+    "claim damages",
+    "award damages"
+   ],
+   "fam": []
+  },
+  {
+   "word": "claim",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "مطالبة أو ادعاء",
+   "def": "a request for something you believe you are owed",
+   "example": "He filed a claim against the company.",
+   "syn": [
+    "demand",
+    "assertion"
+   ],
+   "ant": [
+    "waiver"
+   ],
+   "col": [
+    "make a claim",
+    "reject a claim"
+   ],
+   "fam": [
+    "claimed",
+    "claimant"
+   ]
+  },
+  {
+   "word": "settle",
+   "pos": "verb",
+   "level": "B1",
+   "ar": "يُسوّي",
+   "def": "to end a disagreement officially",
+   "example": "The two sides settled before the trial.",
+   "syn": [
+    "resolve",
+    "conclude"
+   ],
+   "ant": [
+    "escalate"
+   ],
+   "col": [
+    "settle a dispute",
+    "settle out of court"
+   ],
+   "fam": [
+    "settlement"
+   ]
+  },
+  {
+   "word": "obligation",
+   "pos": "noun",
+   "level": "B2",
+   "ar": "التزام",
+   "def": "something you must do because of a rule or promise",
+   "example": "The buyer has an obligation to inspect the goods.",
+   "syn": [
+    "duty",
+    "requirement"
+   ],
+   "ant": [
+    "option"
+   ],
+   "col": [
+    "legal obligation",
+    "meet an obligation"
+   ],
+   "fam": [
+    "obliged",
+    "obligatory"
+   ]
+  },
+  {
+   "word": "enforce",
+   "pos": "verb",
+   "level": "B2",
+   "ar": "ينفّذ",
+   "def": "to make people obey a law or agreement",
+   "example": "The court can enforce the order.",
+   "syn": [
+    "implement",
+    "apply"
+   ],
+   "ant": [
+    "ignore"
+   ],
+   "col": [
+    "enforce a contract",
+    "strictly enforced"
+   ],
+   "fam": [
+    "enforcement",
+    "enforceable"
+   ]
+  },
+  {
+   "word": "terminate",
+   "pos": "verb",
+   "level": "B2",
+   "ar": "ينهي",
+   "def": "to end something formally",
+   "example": "Either party may terminate with ninety days' notice.",
+   "syn": [
+    "end",
+    "conclude"
+   ],
+   "ant": [
+    "renew",
+    "extend"
+   ],
+   "col": [
+    "terminate a contract",
+    "terminate employment"
+   ],
+   "fam": [
+    "termination"
+   ]
+  },
+  {
+   "word": "negotiate",
+   "pos": "verb",
+   "level": "B1",
+   "ar": "يتفاوض",
+   "def": "to discuss in order to reach an agreement",
+   "example": "We negotiated a lower price.",
+   "syn": [
+    "bargain",
+    "mediate"
+   ],
+   "ant": [
+    "dictate"
+   ],
+   "col": [
+    "negotiate a deal",
+    "negotiate terms"
+   ],
+   "fam": [
+    "negotiation",
+    "negotiator"
+   ]
+  },
+  {
+   "word": "agreement",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "اتفاق",
+   "def": "a decision two sides accept",
+   "example": "They reached an agreement after two hours.",
+   "syn": [
+    "deal",
+    "arrangement"
+   ],
+   "ant": [
+    "dispute"
+   ],
+   "col": [
+    "reach an agreement",
+    "verbal agreement"
+   ],
+   "fam": [
+    "agree",
+    "agreed"
+   ]
+  },
+  {
+   "word": "dispute",
+   "pos": "noun",
+   "level": "B2",
+   "ar": "نزاع",
+   "def": "a serious disagreement",
+   "example": "The dispute concerned the delivery date.",
+   "syn": [
+    "conflict",
+    "disagreement"
+   ],
+   "ant": [
+    "agreement"
+   ],
+   "col": [
+    "resolve a dispute",
+    "legal dispute"
+   ],
+   "fam": [
+    "disputed"
+   ]
+  },
+  {
+   "word": "appeal",
+   "pos": "noun",
+   "level": "B2",
+   "ar": "استئناف",
+   "def": "a request for a higher court to review a decision",
+   "example": "They lodged an appeal within fourteen days.",
+   "syn": [
+    "review",
+    "challenge"
+   ],
+   "ant": [
+    "acceptance"
+   ],
+   "col": [
+    "file an appeal",
+    "appeal against a decision"
+   ],
+   "fam": [
+    "appealed",
+    "appellant"
+   ]
+  },
+  {
+   "word": "verdict",
+   "pos": "noun",
+   "level": "B2",
+   "ar": "حكم",
+   "def": "a court's decision in a case",
+   "example": "The verdict surprised both sides.",
+   "syn": [
+    "decision",
+    "ruling"
+   ],
+   "ant": [
+    "appeal"
+   ],
+   "col": [
+    "reach a verdict",
+    "guilty verdict"
+   ],
+   "fam": [
+    "verdicts"
+   ]
+  },
+  {
+   "word": "testimony",
+   "pos": "noun",
+   "level": "C1",
+   "ar": "شهادة",
+   "def": "a formal statement given as evidence",
+   "example": "Her testimony contradicted the report.",
+   "syn": [
+    "statement",
+    "evidence"
+   ],
+   "ant": [
+    "silence"
+   ],
+   "col": [
+    "sworn testimony",
+    "give testimony"
+   ],
+   "fam": [
+    "testify"
+   ]
+  },
+  {
+   "word": "precedent",
+   "pos": "noun",
+   "level": "C1",
+   "ar": "سابقة قضائية",
+   "def": "an earlier decision used as a guide",
+   "example": "The ruling set a precedent for later cases.",
+   "syn": [
+    "example",
+    "standard"
+   ],
+   "ant": [
+    "exception"
+   ],
+   "col": [
+    "set a precedent",
+    "follow a precedent"
+   ],
+   "fam": [
+    "precedents"
+   ]
+  },
+  {
+   "word": "jurisdiction",
+   "pos": "noun",
+   "level": "C1",
+   "ar": "ولاية قضائية",
+   "def": "the legal power of a court over an area or case",
+   "example": "The case falls outside this court's jurisdiction.",
+   "syn": [
+    "authority",
+    "competence"
+   ],
+   "ant": [
+    "exclusion"
+   ],
+   "col": [
+    "exclusive jurisdiction",
+    "within the jurisdiction"
+   ],
+   "fam": [
+    "jurisdictional"
+   ]
+  },
+  {
+   "word": "statute",
+   "pos": "noun",
+   "level": "C1",
+   "ar": "قانون مكتوب",
+   "def": "a written law passed by a parliament",
+   "example": "The statute came into force in 2019.",
+   "syn": [
+    "act",
+    "legislation"
+   ],
+   "ant": [
+    "common law"
+   ],
+   "col": [
+    "under the statute",
+    "amend a statute"
+   ],
+   "fam": [
+    "statutory"
+   ]
+  },
+  {
+   "word": "provision",
+   "pos": "noun",
+   "level": "C1",
+   "ar": "حكم أو نص",
+   "def": "a condition or rule in a document or law",
+   "example": "The contract contains a provision for early termination.",
+   "syn": [
+    "clause",
+    "term"
+   ],
+   "ant": [
+    "omission"
+   ],
+   "col": [
+    "make provision for",
+    "statutory provision"
+   ],
+   "fam": [
+    "provide"
+   ]
+  },
+  {
+   "word": "comply",
+   "pos": "verb",
+   "level": "B2",
+   "ar": "يلتزم",
+   "def": "to obey a rule or request",
+   "example": "All offices must comply with the new regulation.",
+   "syn": [
+    "obey",
+    "conform"
+   ],
+   "ant": [
+    "violate"
+   ],
+   "col": [
+    "comply with the law",
+    "refuse to comply"
+   ],
+   "fam": [
+    "compliance",
+    "compliant"
+   ]
+  },
+  {
+   "word": "liable",
+   "pos": "adj",
+   "level": "B2",
+   "ar": "مسؤول قانونيًا",
+   "def": "legally responsible",
+   "example": "The company is liable for the damage.",
+   "syn": [
+    "responsible",
+    "accountable"
+   ],
+   "ant": [
+    "exempt"
+   ],
+   "col": [
+    "liable for",
+    "held liable"
+   ],
+   "fam": [
+    "liability"
+   ]
+  },
+  {
+   "word": "arbitration",
+   "pos": "noun",
+   "level": "C1",
+   "ar": "تحكيم",
+   "def": "settling a dispute with a neutral third party",
+   "example": "They chose arbitration instead of court.",
+   "syn": [
+    "mediation",
+    "adjudication"
+   ],
+   "ant": [
+    "litigation"
+   ],
+   "col": [
+    "refer to arbitration",
+    "binding arbitration"
+   ],
+   "fam": [
+    "arbitrator",
+    "arbitrate"
+   ]
+  },
+  {
+   "word": "mediation",
+   "pos": "noun",
+   "level": "C1",
+   "ar": "وساطة",
+   "def": "helping two sides reach a voluntary agreement",
+   "example": "Mediation is cheaper than litigation.",
+   "syn": [
+    "conciliation",
+    "facilitation"
+   ],
+   "ant": [
+    "confrontation"
+   ],
+   "col": [
+    "enter mediation",
+    "mediation process"
+   ],
+   "fam": [
+    "mediator",
+    "mediate"
+   ]
+  },
+  {
+   "word": "litigation",
+   "pos": "noun",
+   "level": "C1",
+   "ar": "تقاضٍ",
+   "def": "the process of taking a case to court",
+   "example": "Litigation can take years.",
+   "syn": [
+    "lawsuit",
+    "legal action"
+   ],
+   "ant": [
+    "settlement"
+   ],
+   "col": [
+    "avoid litigation",
+    "commercial litigation"
+   ],
+   "fam": [
+    "litigate",
+    "litigant"
+   ]
+  },
+  {
+   "word": "defendant",
+   "pos": "noun",
+   "level": "B2",
+   "ar": "مدعى عليه",
+   "def": "the person accused or sued in court",
+   "example": "The defendant denied the claim.",
+   "syn": [
+    "accused",
+    "respondent"
+   ],
+   "ant": [
+    "plaintiff"
+   ],
+   "col": [
+    "the defendant pleaded",
+    "appear as defendant"
+   ],
+   "fam": [
+    "defence"
+   ]
+  },
+  {
+   "word": "plaintiff",
+   "pos": "noun",
+   "level": "C1",
+   "ar": "مدعي",
+   "def": "the person who brings a case to court",
+   "example": "The plaintiff asked for damages.",
+   "syn": [
+    "claimant",
+    "complainant"
+   ],
+   "ant": [
+    "defendant"
+   ],
+   "col": [
+    "the plaintiff alleges"
+   ],
+   "fam": [
+    "plaintiffs"
+   ]
+  },
+  {
+   "word": "custody",
+   "pos": "noun",
+   "level": "B2",
+   "ar": "حضانة أو احتجاز",
+   "def": "legal care of a child or control of a person",
+   "example": "The court granted custody to the mother.",
+   "syn": [
+    "guardianship",
+    "care"
+   ],
+   "ant": [
+    "release"
+   ],
+   "col": [
+    "joint custody",
+    "award custody"
+   ],
+   "fam": [
+    "custodial"
+   ]
+  },
+  {
+   "word": "affidavit",
+   "pos": "noun",
+   "level": "C1",
+   "ar": "إفادة مشفوعة بقسم",
+   "def": "a written statement confirmed by oath",
+   "example": "He signed an affidavit describing the events.",
+   "syn": [
+    "statement",
+    "declaration"
+   ],
+   "ant": [
+    "hearsay"
+   ],
+   "col": [
+    "swear an affidavit",
+    "file an affidavit"
+   ],
+   "fam": []
+  },
+  {
+   "word": "water",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "ماء",
+   "def": "the clear liquid you drink",
+   "example": "Can I have a glass of water?",
+   "syn": [
+    "liquid"
+   ],
+   "ant": [],
+   "col": [
+    "drink water",
+    "bottle of water"
+   ],
+   "fam": []
+  },
+  {
+   "word": "food",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "طعام",
+   "def": "what people eat",
+   "example": "The food in this restaurant is good.",
+   "syn": [
+    "meal",
+    "foodstuff"
+   ],
+   "ant": [],
+   "col": [
+    "fast food",
+    "fresh food"
+   ],
+   "fam": []
+  },
+  {
+   "word": "family",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "عائلة",
+   "def": "parents, children and relatives",
+   "example": "My family lives in Fayoum.",
+   "syn": [
+    "relatives",
+    "household"
+   ],
+   "ant": [],
+   "col": [
+    "close family",
+    "family member"
+   ],
+   "fam": []
+  },
+  {
+   "word": "morning",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "صباح",
+   "def": "the early part of the day",
+   "example": "I study English in the morning.",
+   "syn": [
+    "dawn",
+    "forenoon"
+   ],
+   "ant": [
+    "evening"
+   ],
+   "col": [
+    "early morning",
+    "good morning"
+   ],
+   "fam": []
+  },
+  {
+   "word": "work",
+   "pos": "verb",
+   "level": "A1",
+   "ar": "يعمل",
+   "def": "to do a job",
+   "example": "I work in a small office.",
+   "syn": [
+    "labour",
+    "operate"
+   ],
+   "ant": [
+    "rest"
+   ],
+   "col": [
+    "work hard",
+    "work from home"
+   ],
+   "fam": []
+  },
+  {
+   "word": "school",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "مدرسة",
+   "def": "a place where children learn",
+   "example": "The school opens at eight.",
+   "syn": [
+    "academy",
+    "institution"
+   ],
+   "ant": [],
+   "col": [
+    "go to school",
+    "primary school"
+   ],
+   "fam": []
+  },
+  {
+   "word": "book",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "كتاب",
+   "def": "a set of printed pages",
+   "example": "I read a book on the bus.",
+   "syn": [
+    "volume",
+    "text"
+   ],
+   "ant": [
+    "ebook"
+   ],
+   "col": [
+    "read a book",
+    "text book"
+   ],
+   "fam": []
+  },
+  {
+   "word": "friend",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "صديق",
+   "def": "a person you like and know well",
+   "example": "My friend works with me.",
+   "syn": [
+    "companion",
+    "pal"
+   ],
+   "ant": [
+    "enemy"
+   ],
+   "col": [
+    "best friend",
+    "close friend"
+   ],
+   "fam": [
+    "friendship",
+    "friendly"
+   ]
+  },
+  {
+   "word": "time",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "وقت",
+   "def": "the thing measured in minutes and hours",
+   "example": "I do not have time today.",
+   "syn": [
+    "period",
+    "duration"
+   ],
+   "ant": [],
+   "col": [
+    "free time",
+    "on time"
+   ],
+   "fam": [
+    "timely"
+   ]
+  },
+  {
+   "word": "city",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "مدينة",
+   "def": "a large town",
+   "example": "Cairo is a very big city.",
+   "syn": [
+    "town",
+    "metropolis"
+   ],
+   "ant": [
+    "village"
+   ],
+   "col": [
+    "city centre",
+    "big city"
+   ],
+   "fam": []
+  },
+  {
+   "word": "house",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "منزل",
+   "def": "a building where people live",
+   "example": "Their house is near the river.",
+   "syn": [
+    "home",
+    "residence"
+   ],
+   "ant": [],
+   "col": [
+    "family house",
+    "buy a house"
+   ],
+   "fam": [
+    "housing"
+   ]
+  },
+  {
+   "word": "cheap",
+   "pos": "adj",
+   "level": "A1",
+   "ar": "رخيص",
+   "def": "costing little money",
+   "example": "The tickets are cheaper in the morning.",
+   "syn": [
+    "inexpensive",
+    "affordable"
+   ],
+   "ant": [
+    "expensive"
+   ],
+   "col": [
+    "cheap price",
+    "cheap ticket"
+   ],
+   "fam": [
+    "cheaper",
+    "cheapest"
+   ]
+  },
+  {
+   "word": "expensive",
+   "pos": "adj",
+   "level": "A2",
+   "ar": "غالي",
+   "def": "costing a lot of money",
+   "example": "The meal was more expensive than we expected.",
+   "syn": [
+    "costly",
+    "pricey"
+   ],
+   "ant": [
+    "cheap"
+   ],
+   "col": [
+    "expensive car",
+    "too expensive"
+   ],
+   "fam": [
+    "expense"
+   ]
+  },
+  {
+   "word": "travel",
+   "pos": "verb",
+   "level": "A2",
+   "ar": "يسافر",
+   "def": "to go from one place to another",
+   "example": "I travel to Cairo twice a week.",
+   "syn": [
+    "journey",
+    "commute"
+   ],
+   "ant": [
+    "stay"
+   ],
+   "col": [
+    "travel abroad",
+    "travel by train"
+   ],
+   "fam": [
+    "traveller",
+    "traveling"
+   ]
+  },
+  {
+   "word": "ticket",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "تذكرة",
+   "def": "a paper or digital pass for travel or entry",
+   "example": "I bought two tickets for the train.",
+   "syn": [
+    "pass",
+    "fare"
+   ],
+   "ant": [],
+   "col": [
+    "train ticket",
+    "return ticket"
+   ],
+   "fam": []
+  },
+  {
+   "word": "arrive",
+   "pos": "verb",
+   "level": "A2",
+   "ar": "يصل",
+   "def": "to reach a place",
+   "example": "We arrived at the hotel at midnight.",
+   "syn": [
+    "reach",
+    "land"
+   ],
+   "ant": [
+    "depart"
+   ],
+   "col": [
+    "arrive at",
+    "arrive late"
+   ],
+   "fam": [
+    "arrival"
+   ]
+  },
+  {
+   "word": "depart",
+   "pos": "verb",
+   "level": "B1",
+   "ar": "يغادر",
+   "def": "to leave a place",
+   "example": "The train departs from platform three.",
+   "syn": [
+    "leave",
+    "set off"
+   ],
+   "ant": [
+    "arrive"
+   ],
+   "col": [
+    "depart from",
+    "departure time"
+   ],
+   "fam": [
+    "departure"
+   ]
+  },
+  {
+   "word": "luggage",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "أمتعة",
+   "def": "the bags you take when travelling",
+   "example": "My luggage was too heavy.",
+   "syn": [
+    "baggage",
+    "belongings"
+   ],
+   "ant": [],
+   "col": [
+    "hand luggage",
+    "lose luggage"
+   ],
+   "fam": []
+  },
+  {
+   "word": "symptom",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "عَرَض مرضي",
+   "def": "a sign of illness",
+   "example": "Fever is a common symptom.",
+   "syn": [
+    "sign",
+    "indication"
+   ],
+   "ant": [
+    "cause"
+   ],
+   "col": [
+    "mild symptom",
+    "develop symptoms"
+   ],
+   "fam": [
+    "symptomatic"
+   ]
+  },
+  {
+   "word": "treatment",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "علاج",
+   "def": "medical care for an illness",
+   "example": "The treatment lasted three weeks.",
+   "syn": [
+    "therapy",
+    "care"
+   ],
+   "ant": [
+    "neglect"
+   ],
+   "col": [
+    "receive treatment",
+    "effective treatment"
+   ],
+   "fam": [
+    "treat"
+   ]
+  },
+  {
+   "word": "recover",
+   "pos": "verb",
+   "level": "B1",
+   "ar": "يتعافى",
+   "def": "to become healthy again",
+   "example": "He recovered after two weeks.",
+   "syn": [
+    "heal",
+    "improve"
+   ],
+   "ant": [
+    "worsen"
+   ],
+   "col": [
+    "recover from",
+    "fully recover"
+   ],
+   "fam": [
+    "recovery"
+   ]
+  },
+  {
+   "word": "sleep",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "نوم",
+   "def": "the state of resting with eyes closed",
+   "example": "I need eight hours of sleep.",
+   "syn": [
+    "rest",
+    "slumber"
+   ],
+   "ant": [
+    "wakefulness"
+   ],
+   "col": [
+    "deep sleep",
+    "go to sleep"
+   ],
+   "fam": [
+    "sleepy",
+    "sleepless"
+   ]
+  },
+  {
+   "word": "tired",
+   "pos": "adj",
+   "level": "A1",
+   "ar": "متعب",
+   "def": "needing rest",
+   "example": "I was tired after the journey.",
+   "syn": [
+    "exhausted",
+    "weary"
+   ],
+   "ant": [
+    "energetic"
+   ],
+   "col": [
+    "feel tired",
+    "too tired"
+   ],
+   "fam": [
+    "tiring"
+   ]
+  },
+  {
+   "word": "advice",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "نصيحة",
+   "def": "an opinion about what someone should do",
+   "example": "My doctor gave me some advice.",
+   "syn": [
+    "guidance",
+    "recommendation"
+   ],
+   "ant": [],
+   "col": [
+    "give advice",
+    "good advice"
+   ],
+   "fam": [
+    "advise",
+    "adviser"
+   ]
+  },
+  {
+   "word": "improve",
+   "pos": "verb",
+   "level": "A2",
+   "ar": "يحسّن",
+   "def": "to become or make better",
+   "example": "My English improved after two months.",
+   "syn": [
+    "enhance",
+    "develop"
+   ],
+   "ant": [
+    "worsen"
+   ],
+   "col": [
+    "improve performance",
+    "improve slowly"
+   ],
+   "fam": [
+    "improvement"
+   ]
+  },
+  {
+   "word": "practice",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "تدريب",
+   "def": "doing something repeatedly to get better",
+   "example": "Practice is more useful than theory.",
+   "syn": [
+    "training",
+    "exercise"
+   ],
+   "ant": [
+    "theory"
+   ],
+   "col": [
+    "daily practice",
+    "put into practice"
+   ],
+   "fam": [
+    "practise"
+   ]
+  },
+  {
+   "word": "mistake",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "خطأ",
+   "def": "something done incorrectly",
+   "example": "I made two mistakes in the sentence.",
+   "syn": [
+    "error",
+    "slip"
+   ],
+   "ant": [
+    "correction"
+   ],
+   "col": [
+    "make a mistake",
+    "common mistake"
+   ],
+   "fam": [
+    "mistaken"
+   ]
+  },
+  {
+   "word": "progress",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "تقدّم",
+   "def": "movement towards a better state",
+   "example": "Your progress is visible in the numbers.",
+   "syn": [
+    "advance",
+    "development"
+   ],
+   "ant": [
+    "decline"
+   ],
+   "col": [
+    "make progress",
+    "slow progress"
+   ],
+   "fam": [
+    "progressive"
+   ]
+  },
+  {
+   "word": "goal",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "هدف",
+   "def": "something you want to achieve",
+   "example": "My goal is to speak for ten minutes.",
+   "syn": [
+    "aim",
+    "target"
+   ],
+   "ant": [],
+   "col": [
+    "set a goal",
+    "achieve a goal"
+   ],
+   "fam": []
+  },
+  {
+   "word": "habit",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "عادة",
+   "def": "something you do regularly",
+   "example": "Reading every day is a good habit.",
+   "syn": [
+    "routine",
+    "custom"
+   ],
+   "ant": [],
+   "col": [
+    "form a habit",
+    "break a habit"
+   ],
+   "fam": [
+    "habitual"
+   ]
+  },
+  {
+   "word": "focus",
+   "pos": "verb",
+   "level": "B1",
+   "ar": "يركّز",
+   "def": "to give attention to one thing",
+   "example": "Focus on the verbs first.",
+   "syn": [
+    "concentrate",
+    "centre"
+   ],
+   "ant": [
+    "distract"
+   ],
+   "col": [
+    "focus on",
+    "focus attention"
+   ],
+   "fam": [
+    "focused"
+   ]
+  },
+  {
+   "word": "remember",
+   "pos": "verb",
+   "level": "A1",
+   "ar": "يتذكر",
+   "def": "to keep something in your mind",
+   "example": "I remember the word but not the meaning.",
+   "syn": [
+    "recall",
+    "recollect"
+   ],
+   "ant": [
+    "forget"
+   ],
+   "col": [
+    "remember clearly",
+    "try to remember"
+   ],
+   "fam": [
+    "memory"
+   ]
+  },
+  {
+   "word": "forget",
+   "pos": "verb",
+   "level": "A1",
+   "ar": "ينسى",
+   "def": "to fail to remember",
+   "example": "I forget new words quickly.",
+   "syn": [
+    "overlook",
+    "omit"
+   ],
+   "ant": [
+    "remember"
+   ],
+   "col": [
+    "forget a name",
+    "never forget"
+   ],
+   "fam": [
+    "forgetful"
+   ]
+  },
+  {
+   "word": "decide",
+   "pos": "verb",
+   "level": "A2",
+   "ar": "يقرر",
+   "def": "to choose after thinking",
+   "example": "We decided to leave early.",
+   "syn": [
+    "choose",
+    "determine"
+   ],
+   "ant": [
+    "hesitate"
+   ],
+   "col": [
+    "decide to",
+    "decide quickly"
+   ],
+   "fam": [
+    "decision",
+    "decisive"
+   ]
+  },
+  {
+   "word": "choose",
+   "pos": "verb",
+   "level": "A1",
+   "ar": "يختار",
+   "def": "to pick one thing from several",
+   "example": "Choose the correct answer.",
+   "syn": [
+    "select",
+    "pick"
+   ],
+   "ant": [
+    "reject"
+   ],
+   "col": [
+    "choose between",
+    "choose carefully"
+   ],
+   "fam": [
+    "choice"
+   ]
+  },
+  {
+   "word": "explain",
+   "pos": "verb",
+   "level": "A2",
+   "ar": "يشرح",
+   "def": "to make something clear",
+   "example": "Can you explain the rule again?",
+   "syn": [
+    "clarify",
+    "describe"
+   ],
+   "ant": [
+    "confuse"
+   ],
+   "col": [
+    "explain clearly",
+    "explain why"
+   ],
+   "fam": [
+    "explanation"
+   ]
+  },
+  {
+   "word": "describe",
+   "pos": "verb",
+   "level": "A2",
+   "ar": "يصف",
+   "def": "to say what something is like",
+   "example": "Describe your last holiday in five sentences.",
+   "syn": [
+    "depict",
+    "portray"
+   ],
+   "ant": [],
+   "col": [
+    "describe in detail",
+    "briefly describe"
+   ],
+   "fam": [
+    "description",
+    "descriptive"
+   ]
+  },
+  {
+   "word": "compare",
+   "pos": "verb",
+   "level": "B1",
+   "ar": "يقارن",
+   "def": "to look at differences and similarities",
+   "example": "Compare this year with last year.",
+   "syn": [
+    "contrast",
+    "weigh"
+   ],
+   "ant": [],
+   "col": [
+    "compare with",
+    "compare prices"
+   ],
+   "fam": [
+    "comparison",
+    "comparable"
+   ]
+  },
+  {
+   "word": "opinion",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "رأي",
+   "def": "what you think about something",
+   "example": "In my opinion, the second option is better.",
+   "syn": [
+    "view",
+    "belief"
+   ],
+   "ant": [
+    "fact"
+   ],
+   "col": [
+    "give an opinion",
+    "strong opinion"
+   ],
+   "fam": [
+    "opinionated"
+   ]
+  },
+  {
+   "word": "argue",
+   "pos": "verb",
+   "level": "B1",
+   "ar": "يجادل",
+   "def": "to give reasons for or against something",
+   "example": "She argued that the clause was unfair.",
+   "syn": [
+    "contend",
+    "debate"
+   ],
+   "ant": [
+    "agree"
+   ],
+   "col": [
+    "argue that",
+    "argue about"
+   ],
+   "fam": [
+    "argument"
+   ]
+  },
+  {
+   "word": "persuade",
+   "pos": "verb",
+   "level": "B2",
+   "ar": "يقنع",
+   "def": "to make someone agree",
+   "example": "He persuaded the client to wait.",
+   "syn": [
+    "convince",
+    "influence"
+   ],
+   "ant": [
+    "dissuade"
+   ],
+   "col": [
+    "persuade someone to",
+    "hard to persuade"
+   ],
+   "fam": [
+    "persuasion",
+    "persuasive"
+   ]
+  },
+  {
+   "word": "convince",
+   "pos": "verb",
+   "level": "B2",
+   "ar": "يقنع",
+   "def": "to make someone believe something",
+   "example": "The data convinced the board.",
+   "syn": [
+    "persuade",
+    "satisfy"
+   ],
+   "ant": [
+    "doubt"
+   ],
+   "col": [
+    "convince someone of",
+    "fully convinced"
+   ],
+   "fam": [
+    "convincing"
+   ]
+  },
+  {
+   "word": "propose",
+   "pos": "verb",
+   "level": "B1",
+   "ar": "يقترح",
+   "def": "to suggest a plan",
+   "example": "We propose a two-week trial.",
+   "syn": [
+    "suggest",
+    "recommend"
+   ],
+   "ant": [
+    "oppose"
+   ],
+   "col": [
+    "propose a plan",
+    "propose changes"
+   ],
+   "fam": [
+    "proposal"
+   ]
+  },
+  {
+   "word": "approve",
+   "pos": "verb",
+   "level": "B1",
+   "ar": "يوافق على",
+   "def": "to officially agree",
+   "example": "The manager approved the budget.",
+   "syn": [
+    "authorise",
+    "endorse"
+   ],
+   "ant": [
+    "reject"
+   ],
+   "col": [
+    "approve a request",
+    "formally approve"
+   ],
+   "fam": [
+    "approval",
+    "approved"
+   ]
+  },
+  {
+   "word": "reject",
+   "pos": "verb",
+   "level": "B1",
+   "ar": "يرفض",
+   "def": "to refuse to accept",
+   "example": "The court rejected the claim.",
+   "syn": [
+    "refuse",
+    "decline"
+   ],
+   "ant": [
+    "accept"
+   ],
+   "col": [
+    "reject an offer",
+    "reject a claim"
+   ],
+   "fam": [
+    "rejection"
+   ]
+  },
+  {
+   "word": "delay",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "تأخير",
+   "def": "a period of waiting before something happens",
+   "example": "The delay cost us two days.",
+   "syn": [
+    "hold-up",
+    "postponement"
+   ],
+   "ant": [
+    "speed"
+   ],
+   "col": [
+    "long delay",
+    "without delay"
+   ],
+   "fam": [
+    "delayed"
+   ]
+  },
+  {
+   "word": "risk",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "خطر",
+   "def": "the possibility that something bad will happen",
+   "example": "There is a risk of losing the client.",
+   "syn": [
+    "danger",
+    "hazard"
+   ],
+   "ant": [
+    "safety"
+   ],
+   "col": [
+    "take a risk",
+    "reduce risk"
+   ],
+   "fam": [
+    "risky"
+   ]
+  },
+  {
+   "word": "opportunity",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "فرصة",
+   "def": "a chance to do something good",
+   "example": "This is a good opportunity to practise.",
+   "syn": [
+    "chance",
+    "opening"
+   ],
+   "ant": [
+    "obstacle"
+   ],
+   "col": [
+    "miss an opportunity",
+    "seize an opportunity"
+   ],
+   "fam": []
+  },
+  {
+   "word": "challenge",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "تحدٍّ",
+   "def": "a difficult task",
+   "example": "Speaking without notes is a real challenge.",
+   "syn": [
+    "difficulty",
+    "test"
+   ],
+   "ant": [
+    "ease"
+   ],
+   "col": [
+    "face a challenge",
+    "real challenge"
+   ],
+   "fam": [
+    "challenging"
+   ]
+  },
+  {
+   "word": "solution",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "حل",
+   "def": "a way to fix a problem",
+   "example": "The simplest solution is to ask.",
+   "syn": [
+    "answer",
+    "remedy"
+   ],
+   "ant": [
+    "problem"
+   ],
+   "col": [
+    "find a solution",
+    "practical solution"
+   ],
+   "fam": [
+    "solve"
+   ]
+  },
+  {
+   "word": "problem",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "مشكلة",
+   "def": "a difficult situation",
+   "example": "There is a problem with my card.",
+   "syn": [
+    "issue",
+    "difficulty"
+   ],
+   "ant": [
+    "solution"
+   ],
+   "col": [
+    "solve a problem",
+    "serious problem"
+   ],
+   "fam": []
+  },
+  {
+   "word": "question",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "سؤال",
+   "def": "something you ask",
+   "example": "I have three questions about the contract.",
+   "syn": [
+    "query",
+    "inquiry"
+   ],
+   "ant": [
+    "answer"
+   ],
+   "col": [
+    "ask a question",
+    "difficult question"
+   ],
+   "fam": []
+  },
+  {
+   "word": "answer",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "إجابة",
+   "def": "what you say to a question",
+   "example": "Your answer was correct.",
+   "syn": [
+    "reply",
+    "response"
+   ],
+   "ant": [
+    "question"
+   ],
+   "col": [
+    "correct answer",
+    "give an answer"
+   ],
+   "fam": [
+    "answered"
+   ]
+  },
+  {
+   "word": "email",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "بريد إلكتروني",
+   "def": "a message sent electronically",
+   "example": "I sent the email this morning.",
+   "syn": [
+    "message",
+    "mail"
+   ],
+   "ant": [
+    "call"
+   ],
+   "col": [
+    "send an email",
+    "reply to an email"
+   ],
+   "fam": []
+  },
+  {
+   "word": "attach",
+   "pos": "verb",
+   "level": "B1",
+   "ar": "يرفق",
+   "def": "to add a file to a message",
+   "example": "Please attach the invoice.",
+   "syn": [
+    "append",
+    "include"
+   ],
+   "ant": [
+    "detach"
+   ],
+   "col": [
+    "attach a file",
+    "attached document"
+   ],
+   "fam": [
+    "attachment"
+   ]
+  },
+  {
+   "word": "forward",
+   "pos": "verb",
+   "level": "B1",
+   "ar": "يحوّل",
+   "def": "to send a message you received to someone else",
+   "example": "Forward the email to the manager.",
+   "syn": [
+    "pass on",
+    "redirect"
+   ],
+   "ant": [
+    "withhold"
+   ],
+   "col": [
+    "forward a message",
+    "forward to"
+   ],
+   "fam": [
+    "forwarded"
+   ]
+  },
+  {
+   "word": "reply",
+   "pos": "verb",
+   "level": "A2",
+   "ar": "يرد",
+   "def": "to answer",
+   "example": "She replied within an hour.",
+   "syn": [
+    "respond",
+    "answer"
+   ],
+   "ant": [
+    "ignore"
+   ],
+   "col": [
+    "reply to",
+    "reply quickly"
+   ],
+   "fam": [
+    "reply"
+   ]
+  },
+  {
+   "word": "draft",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "مسودة",
+   "def": "an early version of a document",
+   "example": "Send me a draft before Friday.",
+   "syn": [
+    "outline",
+    "sketch"
+   ],
+   "ant": [
+    "final version"
+   ],
+   "col": [
+    "first draft",
+    "draft version"
+   ],
+   "fam": [
+    "drafted"
+   ]
+  },
+  {
+   "word": "final",
+   "pos": "adj",
+   "level": "A2",
+   "ar": "نهائي",
+   "def": "last, not to be changed",
+   "example": "The final report is ready.",
+   "syn": [
+    "concluding",
+    "ultimate"
+   ],
+   "ant": [
+    "initial"
+   ],
+   "col": [
+    "final version",
+    "final decision"
+   ],
+   "fam": [
+    "finalise"
+   ]
+  },
+  {
+   "word": "accurate",
+   "pos": "adj",
+   "level": "B1",
+   "ar": "دقيق",
+   "def": "correct in every detail",
+   "example": "Make sure the numbers are accurate.",
+   "syn": [
+    "precise",
+    "exact"
+   ],
+   "ant": [
+    "wrong",
+    "inaccurate"
+   ],
+   "col": [
+    "highly accurate",
+    "accurate figure"
+   ],
+   "fam": [
+    "accuracy",
+    "accurately"
+   ]
+  },
+  {
+   "word": "estimate",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "تقدير",
+   "def": "an approximate calculation",
+   "example": "The estimate was ten percent too low.",
+   "syn": [
+    "approximation",
+    "projection"
+   ],
+   "ant": [
+    "exact figure"
+   ],
+   "col": [
+    "rough estimate",
+    "cost estimate"
+   ],
+   "fam": [
+    "estimated"
+   ]
+  },
+  {
+   "word": "figure",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "رقم",
+   "def": "a number or amount",
+   "example": "The figures do not match.",
+   "syn": [
+    "number",
+    "amount"
+   ],
+   "ant": [],
+   "col": [
+    "sales figures",
+    "exact figure"
+   ],
+   "fam": []
+  },
+  {
+   "word": "increase",
+   "pos": "verb",
+   "level": "A2",
+   "ar": "يزيد",
+   "def": "to become larger",
+   "example": "Prices increased by eight percent.",
+   "syn": [
+    "rise",
+    "grow"
+   ],
+   "ant": [
+    "decrease",
+    "reduce"
+   ],
+   "col": [
+    "increase sharply",
+    "increase by"
+   ],
+   "fam": [
+    "increasing"
+   ]
+  },
+  {
+   "word": "reduce",
+   "pos": "verb",
+   "level": "A2",
+   "ar": "يقلل",
+   "def": "to make smaller",
+   "example": "We reduced the cost by half.",
+   "syn": [
+    "cut",
+    "lower"
+   ],
+   "ant": [
+    "increase"
+   ],
+   "col": [
+    "reduce costs",
+    "reduce risk"
+   ],
+   "fam": [
+    "reduction"
+   ]
+  },
+  {
+   "word": "profit",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "ربح",
+   "def": "money gained after costs",
+   "example": "The profit was small in the first year.",
+   "syn": [
+    "gain",
+    "earnings"
+   ],
+   "ant": [
+    "loss"
+   ],
+   "col": [
+    "make a profit",
+    "profit margin"
+   ],
+   "fam": [
+    "profitable"
+   ]
+  },
+  {
+   "word": "loss",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "خسارة",
+   "def": "money lost or the state of losing",
+   "example": "The company reported a loss.",
+   "syn": [
+    "deficit",
+    "damage"
+   ],
+   "ant": [
+    "profit"
+   ],
+   "col": [
+    "suffer a loss",
+    "net loss"
+   ],
+   "fam": []
+  },
+  {
+   "word": "customer",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "عميل",
+   "def": "a person who buys something",
+   "example": "Customers asked for a simpler app.",
+   "syn": [
+    "client",
+    "buyer"
+   ],
+   "ant": [
+    "seller"
+   ],
+   "col": [
+    "regular customer",
+    "customer service"
+   ],
+   "fam": []
+  },
+  {
+   "word": "client",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "موكل أو عميل",
+   "def": "a person using professional services",
+   "example": "The client wants the contract by Friday.",
+   "syn": [
+    "customer",
+    "patron"
+   ],
+   "ant": [],
+   "col": [
+    "meet a client",
+    "long-term client"
+   ],
+   "fam": []
+  },
+  {
+   "word": "supplier",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "مورّد",
+   "def": "a company that provides goods",
+   "example": "The supplier confirmed the shipment.",
+   "syn": [
+    "provider",
+    "vendor"
+   ],
+   "ant": [
+    "buyer"
+   ],
+   "col": [
+    "main supplier",
+    "choose a supplier"
+   ],
+   "fam": [
+    "supply"
+   ]
+  },
+  {
+   "word": "delivery",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "توصيل",
+   "def": "the act of bringing goods",
+   "example": "The delivery arrived two days late.",
+   "syn": [
+    "shipment",
+    "drop-off"
+   ],
+   "ant": [
+    "collection"
+   ],
+   "col": [
+    "on delivery",
+    "delivery date"
+   ],
+   "fam": [
+    "deliver"
+   ]
+  },
+  {
+   "word": "quality",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "جودة",
+   "def": "how good something is",
+   "example": "The quality of the report was high.",
+   "syn": [
+    "standard",
+    "grade"
+   ],
+   "ant": [
+    "inferiority"
+   ],
+   "col": [
+    "high quality",
+    "poor quality"
+   ],
+   "fam": []
+  },
+  {
+   "word": "service",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "خدمة",
+   "def": "work done for a customer",
+   "example": "The service was slow but polite.",
+   "syn": [
+    "assistance",
+    "support"
+   ],
+   "ant": [],
+   "col": [
+    "customer service",
+    "provide a service"
+   ],
+   "fam": []
+  },
+  {
+   "word": "price",
+   "pos": "noun",
+   "level": "A1",
+   "ar": "سعر",
+   "def": "the money you pay for something",
+   "example": "The price includes delivery.",
+   "syn": [
+    "cost",
+    "rate"
+   ],
+   "ant": [],
+   "col": [
+    "low price",
+    "agree a price"
+   ],
+   "fam": [
+    "pricing"
+   ]
+  },
+  {
+   "word": "offer",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "عرض",
+   "def": "something proposed to you",
+   "example": "They made an offer of 4,000 pounds.",
+   "syn": [
+    "proposal",
+    "bid"
+   ],
+   "ant": [
+    "refusal"
+   ],
+   "col": [
+    "accept an offer",
+    "special offer"
+   ],
+   "fam": [
+    "offered"
+   ]
+  },
+  {
+   "word": "agree",
+   "pos": "verb",
+   "level": "A1",
+   "ar": "يوافق",
+   "def": "to say yes to something",
+   "example": "We agreed on the date.",
+   "syn": [
+    "accept",
+    "consent"
+   ],
+   "ant": [
+    "refuse",
+    "disagree"
+   ],
+   "col": [
+    "agree with",
+    "agree to"
+   ],
+   "fam": [
+    "agreement"
+   ]
+  },
+  {
+   "word": "refuse",
+   "pos": "verb",
+   "level": "A2",
+   "ar": "يرفض",
+   "def": "to say no",
+   "example": "He refused to sign.",
+   "syn": [
+    "decline",
+    "reject"
+   ],
+   "ant": [
+    "accept"
+   ],
+   "col": [
+    "refuse to",
+    "flatly refuse"
+   ],
+   "fam": [
+    "refusal"
+   ]
+  },
+  {
+   "word": "allow",
+   "pos": "verb",
+   "level": "A2",
+   "ar": "يسمح",
+   "def": "to permit",
+   "example": "The contract does not allow early termination.",
+   "syn": [
+    "permit",
+    "authorise"
+   ],
+   "ant": [
+    "forbid"
+   ],
+   "col": [
+    "allow access",
+    "not allow"
+   ],
+   "fam": [
+    "allowed",
+    "permission"
+   ]
+  },
+  {
+   "word": "require",
+   "pos": "verb",
+   "level": "B1",
+   "ar": "يتطلب",
+   "def": "to need or demand",
+   "example": "The job requires good English.",
+   "syn": [
+    "need",
+    "demand"
+   ],
+   "ant": [
+    "exclude"
+   ],
+   "col": [
+    "require attention",
+    "as required"
+   ],
+   "fam": [
+    "requirement"
+   ]
+  },
+  {
+   "word": "provide",
+   "pos": "verb",
+   "level": "B1",
+   "ar": "يوفر",
+   "def": "to give something needed",
+   "example": "We provide the documents by email.",
+   "syn": [
+    "supply",
+    "offer"
+   ],
+   "ant": [
+    "withhold"
+   ],
+   "col": [
+    "provide information",
+    "provide support"
+   ],
+   "fam": [
+    "provision",
+    "provider"
+   ]
+  },
+  {
+   "word": "receive",
+   "pos": "verb",
+   "level": "A2",
+   "ar": "يستلم",
+   "def": "to get something",
+   "example": "I received your message.",
+   "syn": [
+    "get",
+    "obtain"
+   ],
+   "ant": [
+    "send"
+   ],
+   "col": [
+    "receive a payment",
+    "receive an answer"
+   ],
+   "fam": [
+    "receipt",
+    "recipient"
+   ]
+  },
+  {
+   "word": "send",
+   "pos": "verb",
+   "level": "A1",
+   "ar": "يرسل",
+   "def": "to make something go to someone",
+   "example": "Send me the file today.",
+   "syn": [
+    "dispatch",
+    "forward"
+   ],
+   "ant": [
+    "receive"
+   ],
+   "col": [
+    "send by email",
+    "send back"
+   ],
+   "fam": [
+    "sender"
+   ]
+  },
+  {
+   "word": "technology",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "تكنولوجيا",
+   "def": "machines and systems based on science",
+   "example": "Technology changes quickly.",
+   "syn": [
+    "tech",
+    "engineering"
+   ],
+   "ant": [],
+   "col": [
+    "new technology",
+    "digital technology"
+   ],
+   "fam": [
+    "technological"
+   ]
+  },
+  {
+   "word": "device",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "جهاز",
+   "def": "a machine or tool",
+   "example": "The app works on any device.",
+   "syn": [
+    "gadget",
+    "unit"
+   ],
+   "ant": [],
+   "col": [
+    "mobile device",
+    "connected device"
+   ],
+   "fam": []
+  },
+  {
+   "word": "app",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "تطبيق",
+   "def": "a program on a phone",
+   "example": "The app stores your progress.",
+   "syn": [
+    "application",
+    "program"
+   ],
+   "ant": [],
+   "col": [
+    "download an app",
+    "mobile app"
+   ],
+   "fam": []
+  },
+  {
+   "word": "software",
+   "pos": "noun",
+   "level": "A2",
+   "ar": "برمجيات",
+   "def": "programs used by a computer",
+   "example": "The software needs an update.",
+   "syn": [
+    "programs",
+    "systems"
+   ],
+   "ant": [
+    "hardware"
+   ],
+   "col": [
+    "install software",
+    "update software"
+   ],
+   "fam": []
+  },
+  {
+   "word": "data",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "بيانات",
+   "def": "facts and numbers collected together",
+   "example": "The data shows a clear pattern.",
+   "syn": [
+    "information",
+    "figures"
+   ],
+   "ant": [],
+   "col": [
+    "collect data",
+    "raw data"
+   ],
+   "fam": []
+  },
+  {
+   "word": "algorithm",
+   "pos": "noun",
+   "level": "B2",
+   "ar": "خوارزمية",
+   "def": "a set of steps a computer follows",
+   "example": "The algorithm recommends content.",
+   "syn": [
+    "procedure",
+    "formula"
+   ],
+   "ant": [],
+   "col": [
+    "train an algorithm",
+    "recommendation algorithm"
+   ],
+   "fam": [
+    "algorithmic"
+   ]
+  },
+  {
+   "word": "model",
+   "pos": "noun",
+   "level": "B2",
+   "ar": "نموذج",
+   "def": "a simplified representation used for prediction",
+   "example": "The model predicts demand.",
+   "syn": [
+    "representation",
+    "framework"
+   ],
+   "ant": [],
+   "col": [
+    "train a model",
+    "statistical model"
+   ],
+   "fam": [
+    "modelling"
+   ]
+  },
+  {
+   "word": "training",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "تدريب",
+   "def": "teaching or learning a skill",
+   "example": "The model needs more training data.",
+   "syn": [
+    "instruction",
+    "coaching"
+   ],
+   "ant": [],
+   "col": [
+    "training data",
+    "staff training"
+   ],
+   "fam": [
+    "train",
+    "trainer"
+   ]
+  },
+  {
+   "word": "privacy",
+   "pos": "noun",
+   "level": "B2",
+   "ar": "خصوصية",
+   "def": "the state of keeping personal information private",
+   "example": "Privacy matters when data is stored.",
+   "syn": [
+    "confidentiality",
+    "secrecy"
+   ],
+   "ant": [
+    "exposure"
+   ],
+   "col": [
+    "data privacy",
+    "protect privacy"
+   ],
+   "fam": [
+    "private"
+   ]
+  },
+  {
+   "word": "secure",
+   "pos": "adj",
+   "level": "B2",
+   "ar": "آمن",
+   "def": "safe from attack or loss",
+   "example": "Keep the files in a secure place.",
+   "syn": [
+    "safe",
+    "protected"
+   ],
+   "ant": [
+    "vulnerable"
+   ],
+   "col": [
+    "secure system",
+    "secure storage"
+   ],
+   "fam": [
+    "security",
+    "securely"
+   ]
+  },
+  {
+   "word": "encrypt",
+   "pos": "verb",
+   "level": "C1",
+   "ar": "يشفّر",
+   "def": "to convert data into a code",
+   "example": "The backup is encrypted.",
+   "syn": [
+    "encode",
+    "scramble"
+   ],
+   "ant": [
+    "decrypt"
+   ],
+   "col": [
+    "encrypted file",
+    "end-to-end encrypted"
+   ],
+   "fam": [
+    "encryption"
+   ]
+  },
+  {
+   "word": "offline",
+   "pos": "adj",
+   "level": "B2",
+   "ar": "بدون إنترنت",
+   "def": "working without an internet connection",
+   "example": "The lessons work offline.",
+   "syn": [
+    "disconnected",
+    "local"
+   ],
+   "ant": [
+    "online"
+   ],
+   "col": [
+    "work offline",
+    "offline mode"
+   ],
+   "fam": []
+  },
+  {
+   "word": "sync",
+   "pos": "verb",
+   "level": "B2",
+   "ar": "يزامن",
+   "def": "to make two copies match",
+   "example": "The app syncs when you are online.",
+   "syn": [
+    "synchronise",
+    "update"
+   ],
+   "ant": [],
+   "col": [
+    "sync data",
+    "sync automatically"
+   ],
+   "fam": [
+    "synchronisation"
+   ]
+  },
+  {
+   "word": "update",
+   "pos": "verb",
+   "level": "A2",
+   "ar": "يحدّث",
+   "def": "to make something current",
+   "example": "Update the app once a month.",
+   "syn": [
+    "refresh",
+    "revise"
+   ],
+   "ant": [],
+   "col": [
+    "update the software",
+    "latest update"
+   ],
+   "fam": [
+    "updated"
+   ]
+  },
+  {
+   "word": "measure",
+   "pos": "verb",
+   "level": "B1",
+   "ar": "يقيس",
+   "def": "to find the size or amount of something",
+   "example": "The app measures how long you speak.",
+   "syn": [
+    "gauge",
+    "assess"
+   ],
+   "ant": [],
+   "col": [
+    "measure progress",
+    "measured in minutes"
+   ],
+   "fam": [
+    "measurement"
+   ]
+  },
+  {
+   "word": "pattern",
+   "pos": "noun",
+   "level": "B1",
+   "ar": "نمط",
+   "def": "a repeated or regular way something happens",
+   "example": "I keep making the same pattern of mistakes.",
+   "syn": [
+    "trend",
+    "structure"
+   ],
+   "ant": [],
+   "col": [
+    "recognise a pattern",
+    "repeated pattern"
+   ],
+   "fam": []
+  },
+  {
+   "word": "repeat",
+   "pos": "verb",
+   "level": "A1",
+   "ar": "يكرر",
+   "def": "to say or do again",
+   "example": "Repeat the sentence after the audio.",
+   "syn": [
+    "reiterate",
+    "redo"
+   ],
+   "ant": [],
+   "col": [
+    "repeat a word",
+    "repeat after me"
+   ],
+   "fam": [
+    "repetition",
+    "repeated"
+   ]
+  }
+ ]
+}

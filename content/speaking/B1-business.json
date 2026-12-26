@@ -1,0 +1,1 @@
+{"prompts":[{"id":"s_b1_3","mode":"Meeting","level":"B1","topic":"Business","title":"Giving an update","prompt":"In a team meeting, give a one-minute update on a task: what is done, what is blocked, and what you need.","seconds":75,"hints":["So far we have…","The problem is…","I need…"],"__file":"speaking-seed.json","__kind":"prompts"}]}

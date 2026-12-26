@@ -1,0 +1,1429 @@
+{
+ "passages": [
+  {
+   "id": "r_a1_1",
+   "level": "A1",
+   "topic": "Daily life",
+   "title": "My Morning",
+   "minutes": 2,
+   "text": "I get up at six o’clock. I drink water, then I make coffee. My sister does not drink coffee; she drinks tea.\n\nI walk to the bus stop. The bus comes at seven. I read a book on the bus. The book is about a small village in Italy.\n\nI work in a shop in the city. I start at eight and finish at four. After work, I go home and cook dinner. In the evening I study English for twenty minutes. Then I sleep.",
+   "glossary": [
+    {
+     "w": "get up",
+     "ar": "يستيقظ",
+     "def": "leave your bed in the morning"
+    },
+    {
+     "w": "bus stop",
+     "ar": "موقف الأتوبيس",
+     "def": "the place where you wait for a bus"
+    },
+    {
+     "w": "village",
+     "ar": "قرية",
+     "def": "a small town in the countryside"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What time does the bus come?",
+     "options": [
+      "Six o’clock",
+      "Seven o’clock",
+      "Eight o’clock",
+      "Four o’clock"
+     ],
+     "answer": 1,
+     "explain": "“The bus comes at seven.”"
+    },
+    {
+     "type": "mcq",
+     "q": "What does his sister drink?",
+     "options": [
+      "Coffee",
+      "Water",
+      "Tea",
+      "Milk"
+     ],
+     "answer": 2,
+     "explain": "“she drinks tea.”"
+    },
+    {
+     "type": "tf",
+     "q": "He works in the morning and finishes at four.",
+     "answer": true,
+     "explain": "“I start at eight and finish at four.”"
+    },
+    {
+     "type": "mcq",
+     "q": "The book is about …",
+     "options": [
+      "a city in Italy",
+      "a small village in Italy",
+      "a shop",
+      "his sister"
+     ],
+     "answer": 1,
+     "explain": "“a small village in Italy.”"
+    },
+    {
+     "type": "short",
+     "q": "In one sentence, what do you do in the morning? (Write your own answer.)",
+     "accept": [
+      "get up",
+      "wake"
+     ],
+     "model": "I get up at … , I have breakfast, and I go to work.",
+     "explain": "Any real sentence with a morning routine is fine. Check: present simple, and a time."
+    }
+   ]
+  },
+  {
+   "id": "r_a2_1",
+   "level": "A2",
+   "topic": "Work",
+   "title": "The New Assistant",
+   "minutes": 3,
+   "text": "Sara started her new job on Monday. She works as an assistant in a small office near the river. On her first day, the manager showed her the meeting room, the coffee machine and the cupboard where the files are kept.\n\n“Everything is digital now,” he said, “but we still print important papers.”\n\nSara’s first task was simple: call three clients and confirm their appointments for next week. She was nervous, so she wrote a short script before she called. The first client was friendly. The second was in a hurry and asked her to send an email instead. The third did not answer, so she left a message.\n\nAt five o’clock the manager asked her how it went. “Two confirmed, one message,” she said. He smiled. “Good. Tomorrow you can prepare the meeting room.”",
+   "glossary": [
+    {
+     "w": "appointment",
+     "ar": "موعد",
+     "def": "an arranged meeting at a fixed time"
+    },
+    {
+     "w": "confirm",
+     "ar": "يؤكد",
+     "def": "say that something is definitely true or will happen"
+    },
+    {
+     "w": "cupboard",
+     "ar": "دولاب",
+     "def": "a piece of furniture with doors, used for storage"
+    },
+    {
+     "w": "in a hurry",
+     "ar": "مستعجل",
+     "def": "needing to move or act quickly"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What was Sara’s first task?",
+     "options": [
+      "Printing papers",
+      "Calling clients",
+      "Preparing the meeting room",
+      "Buying coffee"
+     ],
+     "answer": 1,
+     "explain": "“call three clients and confirm their appointments”."
+    },
+    {
+     "type": "mcq",
+     "q": "Why did she write a script?",
+     "options": [
+      "Because the manager asked her",
+      "Because she was nervous",
+      "Because the clients were angry",
+      "Because she forgot English"
+     ],
+     "answer": 1,
+     "explain": "“She was nervous, so she wrote a short script.”"
+    },
+    {
+     "type": "tf",
+     "q": "The second client asked her to send an email.",
+     "answer": true,
+     "explain": "“The second was in a hurry and asked her to send an email instead.”"
+    },
+    {
+     "type": "mcq",
+     "q": "How many appointments were confirmed?",
+     "options": [
+      "One",
+      "Two",
+      "Three",
+      "None"
+     ],
+     "answer": 1,
+     "explain": "“Two confirmed, one message.”"
+    },
+    {
+     "type": "short",
+     "q": "Why did she leave a message for the third client?",
+     "accept": [
+      "did not answer",
+      "didn’t answer",
+      "no answer"
+     ],
+     "model": "Because the third client did not answer the phone.",
+     "explain": "The text says “The third did not answer, so she left a message.”"
+    }
+   ]
+  },
+  {
+   "id": "r_a2_2",
+   "level": "A2",
+   "topic": "Travel",
+   "title": "Two Days in Alexandria",
+   "minutes": 3,
+   "text": "Last month I spent two days in Alexandria with my cousin. We took the early train from Cairo because the tickets are cheaper in the morning. The journey took about two and a half hours.\n\nOn the first day we walked along the sea. The wind was strong and the water was grey, but we did not mind. We ate fish in a small restaurant near the library. It was more expensive than we expected, but the food was excellent.\n\nOn the second day it rained, so we visited the library instead of the beach. The library is enormous; it has space for eight million books. We stayed there for four hours. I read about the old lighthouse, one of the seven wonders of the ancient world.\n\nWe came back on Sunday night. I was tired, but I felt happy.",
+   "glossary": [
+    {
+     "w": "journey",
+     "ar": "رحلة",
+     "def": "the act of travelling from one place to another"
+    },
+    {
+     "w": "enormous",
+     "ar": "ضخم",
+     "def": "very big"
+    },
+    {
+     "w": "instead of",
+     "ar": "بدلًا من",
+     "def": "in the place of something else"
+    },
+    {
+     "w": "ancient",
+     "ar": "قديم",
+     "def": "from a time long ago"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Why did they take the early train?",
+     "options": [
+      "It was faster",
+      "The tickets were cheaper",
+      "They liked the view",
+      "There was no other train"
+     ],
+     "answer": 1,
+     "explain": "“because the tickets are cheaper in the morning.”"
+    },
+    {
+     "type": "mcq",
+     "q": "What did they do when it rained?",
+     "options": [
+      "They went to the beach",
+      "They stayed in the hotel",
+      "They visited the library",
+      "They went home"
+     ],
+     "answer": 2,
+     "explain": "“it rained, so we visited the library instead of the beach.”"
+    },
+    {
+     "type": "tf",
+     "q": "The restaurant was cheaper than they expected.",
+     "answer": false,
+     "explain": "The text says “more expensive than we expected.”"
+    },
+    {
+     "type": "mcq",
+     "q": "The library has space for …",
+     "options": [
+      "eight thousand books",
+      "eight million books",
+      "eight hundred books",
+      "eight billion books"
+     ],
+     "answer": 1,
+     "explain": "“space for eight million books.”"
+    },
+    {
+     "type": "short",
+     "q": "What did the writer read about in the library?",
+     "accept": [
+      "lighthouse",
+      "wonder"
+     ],
+     "model": "The old lighthouse, one of the seven wonders of the ancient world.",
+     "explain": "The answer is in the last paragraph."
+    }
+   ]
+  },
+  {
+   "id": "r_a2_3",
+   "level": "A2",
+   "topic": "Law",
+   "title": "A Letter from the Court",
+   "minutes": 3,
+   "text": "Omar found a white envelope in his letterbox. The address was correct, and the name on it was his. Inside there was a single page. At the top it said “Family Court”.\n\nHe read it twice because the language was difficult. The letter told him that a hearing would take place on 14 March at nine in the morning. He had to bring his identity card and any documents about his rent. It also said that he could come with a lawyer, but that a lawyer was not required.\n\nOmar called his uncle, who works in an office and understands official letters. His uncle explained the important part: if Omar did not come, the court could decide without him.\n\n“So I must go,” Omar said.\n\n“Yes,” his uncle said. “And take copies of everything. Keep the originals in a safe place.”",
+   "glossary": [
+    {
+     "w": "hearing",
+     "ar": "جلسة",
+     "def": "a meeting in a court where a case is discussed"
+    },
+    {
+     "w": "required",
+     "ar": "مطلوب",
+     "def": "needed; necessary by rule"
+    },
+    {
+     "w": "originals",
+     "ar": "الأصول",
+     "def": "the first, real documents, not copies"
+    },
+    {
+     "w": "identity card",
+     "ar": "بطاقة الهوية",
+     "def": "an official card that shows who you are"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What did the letter say about a lawyer?",
+     "options": [
+      "He must bring one",
+      "He could bring one but did not have to",
+      "He could not bring one",
+      "He had to pay for one"
+     ],
+     "answer": 1,
+     "explain": "“he could come with a lawyer, but that a lawyer was not required.”"
+    },
+    {
+     "type": "mcq",
+     "q": "When is the hearing?",
+     "options": [
+      "14 March at 9 am",
+      "4 March at 9 pm",
+      "14 May at 9 am",
+      "14 March at 9 pm"
+     ],
+     "answer": 0,
+     "explain": "“14 March at nine in the morning.”"
+    },
+    {
+     "type": "tf",
+     "q": "If Omar does not go, the court cannot decide.",
+     "answer": false,
+     "explain": "His uncle says the opposite: “the court could decide without him.”"
+    },
+    {
+     "type": "mcq",
+     "q": "What should he keep in a safe place?",
+     "options": [
+      "The envelope",
+      "The copies",
+      "The originals",
+      "His phone"
+     ],
+     "answer": 2,
+     "explain": "“Keep the originals in a safe place.”"
+    },
+    {
+     "type": "short",
+     "q": "Which two things must Omar bring to the court?",
+     "accept": [
+      "identity card",
+      "documents",
+      "rent"
+     ],
+     "model": "His identity card and documents about his rent.",
+     "explain": "Both are named in the letter."
+    }
+   ]
+  },
+  {
+   "id": "r_b1_1",
+   "level": "B1",
+   "topic": "Business",
+   "title": "The Meeting That Changed the Plan",
+   "minutes": 4,
+   "text": "For three months, the team had been building a feature that nobody wanted. The numbers were clear: only four percent of users opened it, and most of them closed it within a minute.\n\nOn Thursday the product manager, Nadia, called a meeting. She did not begin with the numbers. She began with a question: “What problem were we trying to solve?” Nobody answered immediately. Finally, a junior developer said, “We thought people wanted to organise their files. But when we watched them, they didn’t organise anything. They just searched.”\n\nThat sentence changed the plan. The team stopped building the organiser and started improving search. It took two weeks instead of three months, and usage rose to thirty-one percent.\n\nAfterwards Nadia wrote a short note to the whole company. It contained one line that people still quote: “We were not wrong about the feature. We were wrong about the problem.”",
+   "glossary": [
+    {
+     "w": "feature",
+     "ar": "ميزة",
+     "def": "a part of a product that does something"
+    },
+    {
+     "w": "usage",
+     "ar": "معدل الاستخدام",
+     "def": "how much something is used"
+    },
+    {
+     "w": "junior",
+     "ar": "مبتدئ",
+     "def": "with less experience, usually newer in a job"
+    },
+    {
+     "w": "quote",
+     "ar": "يقتبس",
+     "def": "repeat someone’s words exactly"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What was the problem with the first feature?",
+     "options": [
+      "It was too expensive",
+      "Almost nobody used it",
+      "It was illegal",
+      "It was too slow"
+     ],
+     "answer": 1,
+     "explain": "“only four percent of users opened it”."
+    },
+    {
+     "type": "mcq",
+     "q": "What did watching users show?",
+     "options": [
+      "They wanted to organise files",
+      "They only searched",
+      "They did not understand the app",
+      "They wanted a new feature"
+     ],
+     "answer": 1,
+     "explain": "“they didn’t organise anything. They just searched.”"
+    },
+    {
+     "type": "tf",
+     "q": "The new plan took longer than the original one.",
+     "answer": false,
+     "explain": "“It took two weeks instead of three months.”"
+    },
+    {
+     "type": "mcq",
+     "q": "Nadia’s note says the team was wrong about …",
+     "options": [
+      "the price",
+      "the problem",
+      "the users’ age",
+      "the design"
+     ],
+     "answer": 1,
+     "explain": "“We were wrong about the problem.”"
+    },
+    {
+     "type": "short",
+     "q": "Why did the meeting start with a question instead of numbers?",
+     "accept": [
+      "problem",
+      "think",
+      "understand"
+     ],
+     "model": "To make the team think about the real problem, not only the data.",
+     "explain": "Open question: any answer that explains the purpose of the question is acceptable."
+    }
+   ]
+  },
+  {
+   "id": "r_b1_2",
+   "level": "B1",
+   "topic": "Law",
+   "title": "What a Contract Really Says",
+   "minutes": 4,
+   "text": "Most people believe that a contract is a document you sign at the end of a negotiation. In fact, a contract is an agreement, and the document is only the evidence of it. This difference matters more than it sounds.\n\nConsider a simple example. A shop agrees to deliver fifty chairs on Monday. On Sunday night the shop calls to say the chairs will arrive on Wednesday. Is the shop in breach? It depends on whether “Monday” was a term of the agreement or only a hope. If the contract says “delivery on Monday”, the shop has broken a promise. If it says “delivery as soon as possible”, the answer is less clear.\n\nLawyers spend a great deal of time on this kind of question, not because they enjoy details, but because details decide who pays. A well-drafted contract does not remove the possibility of a dispute. It reduces the number of things people can honestly disagree about.",
+   "glossary": [
+    {
+     "w": "breach",
+     "ar": "إخلال",
+     "def": "the act of breaking a rule or a promise in an agreement"
+    },
+    {
+     "w": "term",
+     "ar": "بند",
+     "def": "a condition written in a contract"
+    },
+    {
+     "w": "well-drafted",
+     "ar": "محكم الصياغة",
+     "def": "written carefully and clearly"
+    },
+    {
+     "w": "dispute",
+     "ar": "نزاع",
+     "def": "a serious disagreement"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "According to the text, what is a contract?",
+     "options": [
+      "A signed document",
+      "An agreement",
+      "A court decision",
+      "A promise to pay"
+     ],
+     "answer": 1,
+     "explain": "“a contract is an agreement, and the document is only the evidence of it.”"
+    },
+    {
+     "type": "mcq",
+     "q": "Whether the shop is in breach depends on …",
+     "options": [
+      "the price of the chairs",
+      "whether “Monday” was a term",
+      "the size of the shop",
+      "who called whom"
+     ],
+     "answer": 1,
+     "explain": "“It depends on whether ‘Monday’ was a term of the agreement”."
+    },
+    {
+     "type": "tf",
+     "q": "The text says a good contract makes disputes impossible.",
+     "answer": false,
+     "explain": "“does not remove the possibility of a dispute. It reduces…”"
+    },
+    {
+     "type": "mcq",
+     "q": "“Delivery as soon as possible” is …",
+     "options": [
+      "clearer than a date",
+      "less clear than a date",
+      "illegal",
+      "a breach"
+     ],
+     "answer": 1,
+     "explain": "The text says the answer is “less clear” with that wording."
+    },
+    {
+     "type": "short",
+     "q": "In your own words: why do lawyers care about small details?",
+     "accept": [
+      "pay",
+      "decide",
+      "dispute",
+      "responsib"
+     ],
+     "model": "Because details decide who is responsible and who pays when people disagree.",
+     "explain": "Any answer that links details to responsibility or cost is fine."
+    }
+   ]
+  },
+  {
+   "id": "r_b1_3",
+   "level": "B1",
+   "topic": "Technology",
+   "title": "Why Your Phone Slows Down",
+   "minutes": 4,
+   "text": "Your phone does not become slower because it is old. It becomes slower because the software it runs is written for newer hardware, and because the storage inside it fills up.\n\nFlash storage has a limited number of write cycles. Every photo, message and update is written and rewritten. Over two or three years, some cells stop working and the phone must work harder to find free space. When storage is more than about ninety percent full, the effect becomes obvious: apps open slowly, and the camera takes longer to save a picture.\n\nThere is a second cause that people rarely notice. Apps that run in the background keep the processor awake. Most phones let you see which apps used the battery; that list is also a list of the apps that keep the phone busy when you are not using it.\n\nThe practical advice is unglamorous: delete what you do not need, and stop apps from running when you are not using them.",
+   "glossary": [
+    {
+     "w": "hardware",
+     "ar": "العَتاد",
+     "def": "the physical parts of a device"
+    },
+    {
+     "w": "storage",
+     "ar": "مساحة التخزين",
+     "def": "the space where data is kept"
+    },
+    {
+     "w": "background",
+     "ar": "في الخلفية",
+     "def": "running while you are not looking at it"
+    },
+    {
+     "w": "unglamorous",
+     "ar": "غير جذاب",
+     "def": "plain and not exciting"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is one cause of a slow phone?",
+     "options": [
+      "Old screens",
+      "Full storage",
+      "Weak signal",
+      "Small battery"
+     ],
+     "answer": 1,
+     "explain": "“the storage inside it fills up.”"
+    },
+    {
+     "type": "mcq",
+     "q": "When does the effect become obvious?",
+     "options": [
+      "At 50% full",
+      "At 70% full",
+      "Above about 90% full",
+      "Only when empty"
+     ],
+     "answer": 2,
+     "explain": "“When storage is more than about ninety percent full”."
+    },
+    {
+     "type": "tf",
+     "q": "The text says the main cause is the age of the phone.",
+     "answer": false,
+     "explain": "“does not become slower because it is old.”"
+    },
+    {
+     "type": "mcq",
+     "q": "The battery list on your phone also shows …",
+     "options": [
+      "which apps run in the background",
+      "how old the phone is",
+      "how much storage is free",
+      "the screen quality"
+     ],
+     "answer": 0,
+     "explain": "“that list is also a list of the apps that keep the phone busy”."
+    },
+    {
+     "type": "short",
+     "q": "Give the two pieces of advice at the end.",
+     "accept": [
+      "delete",
+      "stop apps",
+      "background"
+     ],
+     "model": "Delete what you do not need, and stop apps running in the background.",
+     "explain": "Both are in the last line."
+    }
+   ]
+  },
+  {
+   "id": "r_a2_4",
+   "level": "A2",
+   "topic": "Health",
+   "title": "The Night Shift",
+   "minutes": 3,
+   "text": "Hana is a nurse. She works at night, from ten in the evening until seven in the morning. When most people go to bed, she puts on her uniform and takes the bus to the hospital.\n\nAt the beginning, night work was very difficult. She felt tired all the time and she could not sleep during the day. Her doctor gave her some advice: keep the bedroom dark, do not drink coffee after four in the morning, and go to bed at the same time every day.\n\nNow she likes the night shift. The hospital is quieter, and she has more time to talk to each patient. The only problem is her family. They eat lunch when she is sleeping.\n\n“On Friday I wake up early,” she says. “Then we have dinner together. One normal day every week is enough for me.”",
+   "glossary": [
+    {
+     "w": "night shift",
+     "ar": "وردية ليلية",
+     "def": "a period of work at night"
+    },
+    {
+     "w": "uniform",
+     "ar": "زي رسمي",
+     "def": "special clothes you wear for work"
+    },
+    {
+     "w": "quieter",
+     "ar": "أهدأ",
+     "def": "less noisy"
+    },
+    {
+     "w": "patient",
+     "ar": "مريض",
+     "def": "a person who is receiving medical care"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What time does Hana finish work?",
+     "options": [
+      "Ten in the evening",
+      "Seven in the morning",
+      "Four in the morning",
+      "Twelve at night"
+     ],
+     "answer": 1,
+     "explain": "“until seven in the morning.”"
+    },
+    {
+     "type": "tf",
+     "q": "Her doctor told her to drink coffee at night.",
+     "answer": false,
+     "explain": "The advice was “do not drink coffee after four in the morning.”"
+    },
+    {
+     "type": "mcq",
+     "q": "What does she like about the night shift?",
+     "options": [
+      "The money",
+      "The hospital is quieter",
+      "She sleeps more",
+      "The bus is free"
+     ],
+     "answer": 1,
+     "explain": "“The hospital is quieter, and she has more time to talk to each patient.”"
+    },
+    {
+     "type": "short",
+     "q": "Why is Friday important for her family?",
+     "accept": [
+      "dinner",
+      "wake up early",
+      "together",
+      "normal"
+     ],
+     "model": "Because she wakes up early and they have dinner together — one normal day a week.",
+     "explain": "The last paragraph gives the reason."
+    }
+   ]
+  },
+  {
+   "id": "r_a2_5",
+   "level": "A2",
+   "topic": "Money",
+   "title": "A Phone Call to the Bank",
+   "minutes": 3,
+   "text": "On Tuesday morning, Youssef’s card stopped working. He tried to pay for his coffee three times, and each time the machine said “declined”.\n\nHe called the bank. First, the machine asked him to enter his card number. Then he waited for eight minutes and listened to music. Finally, a woman answered.\n\n“Can I have your name and the last four numbers of your card?” she asked.\n\nYoussef answered. She checked his account and said, “There is nothing wrong with your card. There was a payment of four hundred pounds this morning. We stopped the card because we thought it was not you.”\n\n“But it was me! I paid my rent.”\n\n“I understand,” she said. “I have opened the card again. Please try it in ten minutes. I am sorry for the problem.”",
+   "glossary": [
+    {
+     "w": "declined",
+     "ar": "مرفوض",
+     "def": "refused by the bank or the machine"
+    },
+    {
+     "w": "account",
+     "ar": "حساب",
+     "def": "an arrangement with a bank to keep your money"
+    },
+    {
+     "w": "payment",
+     "ar": "دفعة",
+     "def": "money you pay for something"
+    },
+    {
+     "w": "rent",
+     "ar": "إيجار",
+     "def": "money you pay to live in a place"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Why did the card stop working?",
+     "options": [
+      "It was old",
+      "The bank thought a payment was not him",
+      "He had no money",
+      "He forgot his PIN"
+     ],
+     "answer": 1,
+     "explain": "“We stopped the card because we thought it was not you.”"
+    },
+    {
+     "type": "tf",
+     "q": "The payment was a mistake.",
+     "answer": false,
+     "explain": "“But it was me! I paid my rent.”"
+    },
+    {
+     "type": "mcq",
+     "q": "What did the bank do at the end?",
+     "options": [
+      "Sent a new card",
+      "Opened the card again",
+      "Closed the account",
+      "Asked for money"
+     ],
+     "answer": 1,
+     "explain": "“I have opened the card again.”"
+    },
+    {
+     "type": "short",
+     "q": "How long did he wait before someone answered?",
+     "accept": [
+      "eight",
+      "8"
+     ],
+     "model": "Eight minutes.",
+     "explain": "“he waited for eight minutes”."
+    }
+   ]
+  },
+  {
+   "id": "r_b1_4",
+   "level": "B1",
+   "topic": "Work",
+   "title": "The Interview Question",
+   "minutes": 4,
+   "text": "“Tell me about a time you failed,” the interviewer said.\n\nMost candidates hate this question. They hear the word “failed” and try to describe a success instead. That is the mistake the question is designed to catch.\n\nThe interviewer is not looking for a confession. She is testing three things: whether you can see your own work honestly, whether you learn from it, and whether you can talk about a difficult moment without blaming other people.\n\nA good answer has four parts. It describes a specific situation, not a general one. It says clearly what went wrong. It shows what you changed afterwards. And it ends with the result of that change.\n\nOne candidate answered: “I promised a client a report on Friday and delivered it on Monday. I had not checked the data early enough. Now I check the numbers on Wednesday, not Thursday night.” That answer took twenty seconds and told the interviewer more than a page of adjectives.",
+   "glossary": [
+    {
+     "w": "candidate",
+     "ar": "متقدم للوظيفة",
+     "def": "a person being considered for a job"
+    },
+    {
+     "w": "confession",
+     "ar": "اعتراف",
+     "def": "admitting something you did wrong"
+    },
+    {
+     "w": "blame",
+     "ar": "يلوم",
+     "def": "say that someone else is responsible for a problem"
+    },
+    {
+     "w": "afterwards",
+     "ar": "بعد ذلك",
+     "def": "after that time"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What mistake do most candidates make?",
+     "options": [
+      "They talk too long",
+      "They describe a success instead of a failure",
+      "They refuse to answer",
+      "They blame the interviewer"
+     ],
+     "answer": 1,
+     "explain": "“They hear the word ‘failed’ and try to describe a success instead.”"
+    },
+    {
+     "type": "tf",
+     "q": "The interviewer wants a long, detailed story.",
+     "answer": false,
+     "explain": "The example answer “took twenty seconds” and was better than “a page of adjectives.”"
+    },
+    {
+     "type": "mcq",
+     "q": "Which is NOT one of the four parts of a good answer?",
+     "options": [
+      "A specific situation",
+      "What went wrong",
+      "The name of the company",
+      "What you changed afterwards"
+     ],
+     "answer": 2,
+     "explain": "The four parts are: situation, what went wrong, the change, the result."
+    },
+    {
+     "type": "short",
+     "q": "What did the candidate change after the missed deadline?",
+     "accept": [
+      "wednesday",
+      "check"
+     ],
+     "model": "He started checking the numbers on Wednesday instead of Thursday night.",
+     "explain": "The example answer says exactly this."
+    }
+   ]
+  },
+  {
+   "id": "r_b1_5",
+   "level": "B1",
+   "topic": "Media",
+   "title": "Reading the News",
+   "minutes": 4,
+   "text": "A headline is not a summary. It is a sale. The person who writes it is trying to make you open the page, and the most reliable way to do that is to make you feel something: fear, surprise, or anger.\n\nThis does not mean that the article is false. It means that the headline may emphasise the most dramatic part of a story that is, in fact, quite ordinary.\n\nHere is a useful habit. Read the first three paragraphs, then ask two questions. First: which numbers are given, and compared to what? “Crime has doubled” means very little without the base figure. Second: who is speaking, and who is not? An article about a new law usually quotes the people who wrote it. It rarely quotes the people who will have to obey it.\n\nNone of this requires you to distrust everything. It requires you to read the article, not only the title.",
+   "glossary": [
+    {
+     "w": "headline",
+     "ar": "عنوان الخبر",
+     "def": "the title of a news story"
+    },
+    {
+     "w": "emphasise",
+     "ar": "يبرز",
+     "def": "give special importance to something"
+    },
+    {
+     "w": "base figure",
+     "ar": "الرقم الأساسي",
+     "def": "the original number you compare against"
+    },
+    {
+     "w": "distrust",
+     "ar": "لا يثق",
+     "def": "not believe or not trust"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "According to the text, what is a headline for?",
+     "options": [
+      "To summarise the article",
+      "To make you open the page",
+      "To give the numbers",
+      "To quote the law"
+     ],
+     "answer": 1,
+     "explain": "“It is a sale… trying to make you open the page.”"
+    },
+    {
+     "type": "mcq",
+     "q": "“Crime has doubled” is weak without …",
+     "options": [
+      "a photo",
+      "the base figure",
+      "the journalist’s name",
+      "a second headline"
+     ],
+     "answer": 1,
+     "explain": "“means very little without the base figure.”"
+    },
+    {
+     "type": "tf",
+     "q": "The text says dramatic headlines are usually false.",
+     "answer": false,
+     "explain": "“This does not mean that the article is false.”"
+    },
+    {
+     "type": "short",
+     "q": "Name the two questions the text suggests asking.",
+     "accept": [
+      "numbers",
+      "who is speaking",
+      "base"
+     ],
+     "model": "Which numbers are given, and compared to what? And who is speaking, and who is not?",
+     "explain": "Both are in the third paragraph."
+    }
+   ]
+  },
+  {
+   "id": "r_b2_1",
+   "level": "B2",
+   "topic": "Law",
+   "title": "The Clause Nobody Reads",
+   "minutes": 5,
+   "text": "Every contract contains at least one clause that both parties accepted without understanding it. Usually it concerns what happens when things go wrong, which is precisely the moment the clause matters.\n\nTake a limitation of liability clause. It might say that the supplier’s total liability “shall not exceed the fees paid in the preceding twelve months”. At signature, this reads like a technicality. At the moment a faulty delivery costs the buyer three times the annual contract value, it becomes the most important sentence in the document.\n\nCourts generally enforce such clauses, but not absolutely. Where the clause is unusual, buried, or written in language the other party could not reasonably have understood, a court may refuse to apply it, or may interpret it narrowly against the party who wrote it. The underlying principle is old and simple: a person should not be able to hide an important term where nobody expects to find it.\n\nFor the practitioner, the lesson is practical rather than theoretical. Read the clauses that describe failure, not only the ones that describe performance.",
+   "glossary": [
+    {
+     "w": "liability",
+     "ar": "مسؤولية قانونية",
+     "def": "legal responsibility for damage or loss"
+    },
+    {
+     "w": "clause",
+     "ar": "بند",
+     "def": "a section of a legal document"
+    },
+    {
+     "w": "technicality",
+     "ar": "تفصيلة شكلية",
+     "def": "a small detail that seems unimportant"
+    },
+    {
+     "w": "narrowly",
+     "ar": "بشكل ضيق",
+     "def": "in a limited way"
+    },
+    {
+     "w": "practitioner",
+     "ar": "ممارس مهني",
+     "def": "a person working in a profession"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "When does a limitation of liability clause matter most?",
+     "options": [
+      "At signature",
+      "When something goes wrong",
+      "When the price rises",
+      "When the contract ends"
+     ],
+     "answer": 1,
+     "explain": "“the moment a faulty delivery costs the buyer three times…”"
+    },
+    {
+     "type": "mcq",
+     "q": "When may a court refuse to apply such a clause?",
+     "options": [
+      "Always",
+      "Never",
+      "If it is unusual, buried or hard to understand",
+      "If the buyer is a company"
+     ],
+     "answer": 2,
+     "explain": "“Where the clause is unusual, buried, or written in language the other party could not reasonably have understood”."
+    },
+    {
+     "type": "tf",
+     "q": "Courts interpret unclear clauses in favour of the party who wrote them.",
+     "answer": false,
+     "explain": "“may interpret it narrowly against the party who wrote it.”"
+    },
+    {
+     "type": "short",
+     "q": "What is the practical lesson for a lawyer?",
+     "accept": [
+      "failure",
+      "read the clauses",
+      "performance"
+     ],
+     "model": "Read the clauses that describe failure, not only the ones that describe performance.",
+     "explain": "The final sentence."
+    }
+   ]
+  },
+  {
+   "id": "r_b2_2",
+   "level": "B2",
+   "topic": "Business",
+   "title": "Why Prices End in Nine",
+   "minutes": 5,
+   "text": "A shirt costs 499 pounds rather than 500. The difference is one pound, and almost nobody believes it changes their decision. Yet retailers have used the ending for a century, and they are not sentimental.\n\nThe standard explanation is that we read from left to right and stop at the first digit, so 499 is filed as “four hundred something”. This is true but incomplete. The stronger effect appears when the price is compared: 499 next to 549 looks like a bargain, while 500 next to 550 looks like two ordinary prices.\n\nThere is a subtler reason too. Round prices are treated as estimates; precise prices are treated as calculations. A price of 497 signals that somebody added up costs and arrived at a figure. Buyers negotiate less with a number that looks computed.\n\nWhere the ending backfires is in premium goods. A luxury watch priced at 4,999 invites suspicion, because the buyer is purchasing certainty and the ending signals a discount. In that market, the round number is the expensive-looking one.",
+   "glossary": [
+    {
+     "w": "retailer",
+     "ar": "تاجر تجزئة",
+     "def": "a business that sells goods to the public"
+    },
+    {
+     "w": "sentimental",
+     "ar": "عاطفي",
+     "def": "acting from feeling rather than reason"
+    },
+    {
+     "w": "bargain",
+     "ar": "صفقة رخيصة",
+     "def": "something bought for less than its value"
+    },
+    {
+     "w": "backfires",
+     "ar": "يأتي بنتيجة عكسية",
+     "def": "has the opposite effect to the one intended"
+    },
+    {
+     "w": "premium",
+     "ar": "فاخر",
+     "def": "high quality and expensive"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "The “left to right” explanation is described as …",
+     "options": [
+      "false",
+      "true but incomplete",
+      "the main reason",
+      "irrelevant"
+     ],
+     "answer": 1,
+     "explain": "“This is true but incomplete.”"
+    },
+    {
+     "type": "mcq",
+     "q": "A precise price like 497 suggests …",
+     "options": [
+      "a discount",
+      "a calculated figure",
+      "poor quality",
+      "a mistake"
+     ],
+     "answer": 1,
+     "explain": "“somebody added up costs and arrived at a figure.”"
+    },
+    {
+     "type": "tf",
+     "q": "The nine ending works equally well for luxury goods.",
+     "answer": false,
+     "explain": "“Where the ending backfires is in premium goods.”"
+    },
+    {
+     "type": "short",
+     "q": "Why does a round price suit a luxury watch?",
+     "accept": [
+      "certainty",
+      "suspicion",
+      "discount",
+      "premium"
+     ],
+     "model": "Because the buyer wants certainty, and the nine ending signals a discount.",
+     "explain": "The last paragraph explains it."
+    }
+   ]
+  },
+  {
+   "id": "r_b2_3",
+   "level": "B2",
+   "topic": "Technology",
+   "title": "The Algorithm Decides",
+   "minutes": 5,
+   "text": "A hospital introduces a system that predicts which patients will need extra care. It performs well on average: it is right more often than the doctors it was designed to assist. Within a year, however, nurses begin to complain that it is unfair.\n\nThey are not wrong. The system was trained on ten years of hospital records, and those records contain a history: some groups of patients were admitted less often, tested less often, and sent home earlier. The model learned the pattern accurately. It simply learned the wrong thing — it learned how the hospital had behaved, not how sick the patients were.\n\nThis is the central difficulty of applied machine learning, and it is not solved by better mathematics. A model is a mirror. If the data describes an unequal world, an accurate model will reproduce that inequality with great efficiency and considerable authority, because numbers are persuasive.\n\nThe practical response is procedural, not technical: ask what the training data describes, test the model separately on each group it will serve, and keep a human being responsible for the decision. The last of these is the least fashionable and the most important.",
+   "glossary": [
+    {
+     "w": "on average",
+     "ar": "في المتوسط",
+     "def": "generally, considering everything"
+    },
+    {
+     "w": "trained",
+     "ar": "مُدرَّب",
+     "def": "taught using data"
+    },
+    {
+     "w": "reproduce",
+     "ar": "يعيد إنتاج",
+     "def": "create the same thing again"
+    },
+    {
+     "w": "procedural",
+     "ar": "إجرائي",
+     "def": "relating to a process or set of steps"
+    },
+    {
+     "w": "fashionable",
+     "ar": "رائج",
+     "def": "popular at the moment"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What did the model actually learn?",
+     "options": [
+      "How sick patients were",
+      "How the hospital had behaved",
+      "How to replace doctors",
+      "How to read scans"
+     ],
+     "answer": 1,
+     "explain": "“it learned how the hospital had behaved, not how sick the patients were.”"
+    },
+    {
+     "type": "mcq",
+     "q": "The text says a model is …",
+     "options": [
+      "a mirror",
+      "a doctor",
+      "a law",
+      "a mistake"
+     ],
+     "answer": 0,
+     "explain": "“A model is a mirror.”"
+    },
+    {
+     "type": "tf",
+     "q": "Better mathematics would solve the problem described.",
+     "answer": false,
+     "explain": "“it is not solved by better mathematics.”"
+    },
+    {
+     "type": "short",
+     "q": "Which of the three responses does the writer call most important?",
+     "accept": [
+      "human",
+      "responsible",
+      "decision"
+     ],
+     "model": "Keeping a human being responsible for the decision.",
+     "explain": "“the least fashionable and the most important.”"
+    }
+   ]
+  },
+  {
+   "id": "r_b2_4",
+   "level": "B2",
+   "topic": "Cities",
+   "title": "The City That Removed Its Parking",
+   "minutes": 5,
+   "text": "In 2019 a mid-sized European city removed four hundred parking spaces from its centre and replaced them with trees, benches and bicycle racks. Shopkeepers predicted disaster. Three years later, most of them supported the change.\n\nThe mechanism was not mysterious. Cars had occupied roughly a third of the street’s surface, and almost all of that space was used by people who were passing through rather than stopping. Removing the spaces made the street narrower for cars and wider for people, and foot traffic rose. A shop on a street with more pedestrians sells more, even if fewer of those pedestrians arrive by car.\n\nThe transition was not painless. Deliveries became harder, and two businesses closed in the first year. The city responded with loading bays at fixed hours, which cost less than the revenue the shops had been losing.\n\nThe lesson is uncomfortable for both sides of the argument. Removing cars is not automatically good; nor is it automatically harmful. What decides the outcome is whether the space that is freed is given to something people actually use.",
+   "glossary": [
+    {
+     "w": "racks",
+     "ar": "حوامل",
+     "def": "frames for holding bicycles"
+    },
+    {
+     "w": "foot traffic",
+     "ar": "حركة المشاة",
+     "def": "the number of people walking in a place"
+    },
+    {
+     "w": "loading bay",
+     "ar": "منطقة تحميل",
+     "def": "a space where vehicles can load and unload"
+    },
+    {
+     "w": "revenue",
+     "ar": "إيرادات",
+     "def": "the money a business receives"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What happened to foot traffic after the change?",
+     "options": [
+      "It fell",
+      "It rose",
+      "It stayed the same",
+      "It was not measured"
+     ],
+     "answer": 1,
+     "explain": "“foot traffic rose.”"
+    },
+    {
+     "type": "mcq",
+     "q": "What problem did the city have to solve?",
+     "options": [
+      "Noise",
+      "Deliveries",
+      "Rain",
+      "Parking fines"
+     ],
+     "answer": 1,
+     "explain": "“Deliveries became harder… loading bays at fixed hours.”"
+    },
+    {
+     "type": "tf",
+     "q": "All shopkeepers opposed the change three years later.",
+     "answer": false,
+     "explain": "“most of them supported the change.”"
+    },
+    {
+     "type": "short",
+     "q": "What decides whether removing parking helps or harms?",
+     "accept": [
+      "use",
+      "freed",
+      "space",
+      "something people"
+     ],
+     "model": "Whether the freed space is given to something people actually use.",
+     "explain": "The final sentence."
+    }
+   ]
+  },
+  {
+   "id": "r_c1_1",
+   "level": "C1",
+   "topic": "Law",
+   "title": "How Courts Borrow Authority",
+   "minutes": 6,
+   "text": "A precedent is not a rule. It is a decision that later courts treat as though it were a rule, for reasons that are as much institutional as logical. The doctrine of stare decisis rests on a claim about consistency rather than truth: the same facts should produce the same outcome, not because the first outcome was necessarily correct, but because predictability is itself a public good.\n\nWhat makes precedent slippery is the distinction between the ratio decidendi and the obiter dicta. The ratio is the reasoning necessary to the decision; the obiter is everything else the judge happened to say. In practice the boundary is contested, and skilful advocates spend their careers arguing about which side of it a particular sentence falls on. A judge who wishes to avoid an inconvenient precedent has two respectable routes: distinguish the facts, or reclassify the reasoning.\n\nNeither route is dishonest. Both reflect a deeper truth about legal systems: authority is not found in the text alone, but in the ongoing agreement of institutions to treat certain texts as authoritative. That agreement is stable, but it is not fixed, which is why the law can change without the words changing at all.",
+   "glossary": [
+    {
+     "w": "stare decisis",
+     "ar": "قاعدة السابقة القضائية",
+     "def": "the principle that courts follow earlier decisions"
+    },
+    {
+     "w": "ratio decidendi",
+     "ar": "سبب الحكم",
+     "def": "the reasoning essential to a court’s decision"
+    },
+    {
+     "w": "obiter dicta",
+     "ar": "أقوال جانبية",
+     "def": "remarks not essential to the decision"
+    },
+    {
+     "w": "distinguish",
+     "ar": "يميّز الوقائع",
+     "def": "show the facts are different, so a precedent does not apply"
+    },
+    {
+     "w": "advocate",
+     "ar": "محامٍ مرافع",
+     "def": "a lawyer who argues a case"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Stare decisis rests primarily on …",
+     "options": [
+      "the truth of earlier decisions",
+      "consistency and predictability",
+      "the authority of parliament",
+      "the judge’s reputation"
+     ],
+     "answer": 1,
+     "explain": "“rests on a claim about consistency rather than truth… predictability is itself a public good.”"
+    },
+    {
+     "type": "mcq",
+     "q": "A judge who wants to avoid a precedent may …",
+     "options": [
+      "ignore it",
+      "distinguish the facts or reclassify the reasoning",
+      "appeal to parliament",
+      "refuse to hear the case"
+     ],
+     "answer": 1,
+     "explain": "“distinguish the facts, or reclassify the reasoning.”"
+    },
+    {
+     "type": "tf",
+     "q": "The writer says both routes are dishonest.",
+     "answer": false,
+     "explain": "“Neither route is dishonest.”"
+    },
+    {
+     "type": "short",
+     "q": "In your own words, why can the law change without the words changing?",
+     "accept": [
+      "agreement",
+      "institution",
+      "interpret",
+      "authorit"
+     ],
+     "model": "Because authority depends on institutions agreeing to treat texts as authoritative, and that agreement can shift.",
+     "explain": "Open question: look for the idea of institutional agreement, not a memorised phrase."
+    }
+   ]
+  },
+  {
+   "id": "r_c1_2",
+   "level": "C1",
+   "topic": "Science",
+   "title": "Memory Is a Reconstruction",
+   "minutes": 6,
+   "text": "The intuition that memory works like a recording is almost universal and almost entirely wrong. Recollection is closer to reconstruction: each time a memory is retrieved, it is rebuilt from fragments, expectations and later knowledge, and then stored again, slightly altered by the act of remembering.\n\nThis has an uncomfortable consequence. Confidence and accuracy are only loosely related. In controlled studies, participants who are certain about a detail are frequently wrong about it, and the certainty itself tends to increase after the detail has been repeated, whether or not the repetition was true. The feeling of familiarity is produced by fluency, not by verification.\n\nFor institutions that depend on testimony — courts, inquiries, journalism — the implications are serious and largely unaddressed. A witness who has been interviewed five times does not simply repeat a memory five times; on each occasion the memory is rewritten. The fifth account may be more coherent than the first and less accurate.\n\nThe remedy is procedural rather than psychological: record the earliest account, ask open questions before specific ones, and treat consistency across interviews as evidence of a stable story rather than proof of a true one.",
+   "glossary": [
+    {
+     "w": "recollection",
+     "ar": "التذكر",
+     "def": "the act of remembering something"
+    },
+    {
+     "w": "retrieved",
+     "ar": "يُستدعى",
+     "def": "brought back from memory"
+    },
+    {
+     "w": "testimony",
+     "ar": "شهادة",
+     "def": "a formal statement given as evidence"
+    },
+    {
+     "w": "coherent",
+     "ar": "متماسك",
+     "def": "clear and logically connected"
+    },
+    {
+     "w": "remedy",
+     "ar": "علاج",
+     "def": "a way of correcting a problem"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "According to the text, each act of remembering …",
+     "options": [
+      "copies the original exactly",
+      "alters the memory slightly",
+      "deletes the memory",
+      "creates a new person"
+     ],
+     "answer": 1,
+     "explain": "“stored again, slightly altered by the act of remembering.”"
+    },
+    {
+     "type": "mcq",
+     "q": "Certainty about a detail is …",
+     "options": [
+      "proof of accuracy",
+      "only loosely related to accuracy",
+      "always wrong",
+      "irrelevant"
+     ],
+     "answer": 1,
+     "explain": "“Confidence and accuracy are only loosely related.”"
+    },
+    {
+     "type": "tf",
+     "q": "The text says repeated interviews make a memory more accurate.",
+     "answer": false,
+     "explain": "“on each occasion the memory is rewritten… less accurate.”"
+    },
+    {
+     "type": "short",
+     "q": "Give one of the procedural remedies the text recommends.",
+     "accept": [
+      "record",
+      "open questions",
+      "earliest"
+     ],
+     "model": "Record the earliest account, or ask open questions before specific ones.",
+     "explain": "The last paragraph lists three."
+    }
+   ]
+  },
+  {
+   "id": "r_c1_3",
+   "level": "C1",
+   "topic": "Business",
+   "title": "The Cost of Saying Yes",
+   "minutes": 6,
+   "text": "Organisations rarely fail because they refuse too much. They fail because they accept work that nobody has priced, in meetings where the only currency is enthusiasm.\n\nThe mechanism is well documented in operations research: a system running at ninety-five percent utilisation is not five percent less resilient than one running at eighty; it is dramatically less resilient, because queueing delays grow non-linearly as capacity approaches its limit. A team that is always slightly busy absorbs a new request. A team that is fully busy does not absorb it; it delays everything behind it, and the delay is attributed to whoever asked last.\n\nWhat makes this difficult to manage is that the cost is invisible at the moment of commitment. The person who says yes is rewarded for flexibility, while the cost appears weeks later, in a different department, as a missed date that seems to have no cause.\n\nThe practical remedy is not to say no more often. It is to make the cost visible before the decision: state what will not be done, name the deadline that will move, and let the person requesting the work choose.",
+   "glossary": [
+    {
+     "w": "utilisation",
+     "ar": "نسبة الاستغلال",
+     "def": "how much of the available capacity is used"
+    },
+    {
+     "w": "resilient",
+     "ar": "مرن",
+     "def": "able to recover from pressure"
+    },
+    {
+     "w": "queueing",
+     "ar": "الاصطفاف",
+     "def": "waiting in line for a resource"
+    },
+    {
+     "w": "commitment",
+     "ar": "التزام",
+     "def": "a promise to do something"
+    },
+    {
+     "w": "remedy",
+     "ar": "حل",
+     "def": "a way of fixing a problem"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Why is a system at 95% utilisation a problem?",
+     "options": [
+      "It costs more",
+      "Delays grow non-linearly near the limit",
+      "It needs more staff",
+      "It cannot be measured"
+     ],
+     "answer": 1,
+     "explain": "“queueing delays grow non-linearly as capacity approaches its limit.”"
+    },
+    {
+     "type": "mcq",
+     "q": "When does the cost of an accepted request appear?",
+     "options": [
+      "At the meeting",
+      "Weeks later, elsewhere",
+      "Never",
+      "Immediately"
+     ],
+     "answer": 1,
+     "explain": "“the cost appears weeks later, in a different department”."
+    },
+    {
+     "type": "tf",
+     "q": "The writer recommends saying no more often.",
+     "answer": false,
+     "explain": "“The practical remedy is not to say no more often.”"
+    },
+    {
+     "type": "short",
+     "q": "What should happen before the decision to accept work?",
+     "accept": [
+      "visible",
+      "what will not be done",
+      "deadline",
+      "choose"
+     ],
+     "model": "Make the cost visible: say what will not be done and which deadline will move, then let the requester choose.",
+     "explain": "The final sentence."
+    }
+   ]
+  }
+ ]
+}

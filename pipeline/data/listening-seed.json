@@ -1,0 +1,858 @@
+{
+ "scripts": [
+  {
+   "id": "l_a1_1",
+   "level": "A1",
+   "topic": "Daily life",
+   "title": "Ordering Coffee",
+   "minutes": 2,
+   "lines": [
+    {
+     "who": "Barista",
+     "text": "Good morning. What can I get you?"
+    },
+    {
+     "who": "Customer",
+     "text": "Hi. A coffee, please. A small one."
+    },
+    {
+     "who": "Barista",
+     "text": "Milk and sugar?"
+    },
+    {
+     "who": "Customer",
+     "text": "Milk, yes. No sugar, thank you."
+    },
+    {
+     "who": "Barista",
+     "text": "Anything to eat?"
+    },
+    {
+     "who": "Customer",
+     "text": "How much is the cake?"
+    },
+    {
+     "who": "Barista",
+     "text": "Forty pounds."
+    },
+    {
+     "who": "Customer",
+     "text": "Okay, one cake too."
+    },
+    {
+     "who": "Barista",
+     "text": "That is sixty-five pounds, please."
+    },
+    {
+     "who": "Customer",
+     "text": "Here you are."
+    },
+    {
+     "who": "Barista",
+     "text": "Thank you. Your coffee is ready in two minutes."
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What does the customer order to drink?",
+     "options": [
+      "Tea",
+      "A small coffee",
+      "Water",
+      "Juice"
+     ],
+     "answer": 1,
+     "explain": "“A coffee, please. A small one.”"
+    },
+    {
+     "type": "mcq",
+     "q": "Does the customer want sugar?",
+     "options": [
+      "Yes",
+      "No",
+      "Only a little",
+      "He does not say"
+     ],
+     "answer": 1,
+     "explain": "“No sugar, thank you.”"
+    },
+    {
+     "type": "mcq",
+     "q": "How much is the cake?",
+     "options": [
+      "Forty pounds",
+      "Sixty-five pounds",
+      "Twenty pounds",
+      "Fifteen pounds"
+     ],
+     "answer": 0,
+     "explain": "“Forty pounds.” The total is sixty-five."
+    },
+    {
+     "type": "tf",
+     "q": "The total is sixty-five pounds.",
+     "answer": true,
+     "explain": "“That is sixty-five pounds, please.”"
+    }
+   ],
+   "glossary": [
+    {
+     "w": "Anything to eat",
+     "ar": "أي حاجة تاكلها",
+     "def": "a question offering food"
+    },
+    {
+     "w": "Here you are",
+     "ar": "اتفضل",
+     "def": "what you say when you give something"
+    }
+   ]
+  },
+  {
+   "id": "l_a2_1",
+   "level": "A2",
+   "topic": "Work",
+   "title": "A First Interview",
+   "minutes": 3,
+   "lines": [
+    {
+     "who": "Interviewer",
+     "text": "Come in, please. Sit down. So, your name is Layla?"
+    },
+    {
+     "who": "Layla",
+     "text": "Yes, that is right."
+    },
+    {
+     "who": "Interviewer",
+     "text": "Tell me a little about your work."
+    },
+    {
+     "who": "Layla",
+     "text": "I finished university last year. I studied law. For six months I worked in a small office. I answered the phone and wrote letters for the lawyers."
+    },
+    {
+     "who": "Interviewer",
+     "text": "Why did you leave?"
+    },
+    {
+     "who": "Layla",
+     "text": "The office was very small. I want to learn more. I want to work with clients."
+    },
+    {
+     "who": "Interviewer",
+     "text": "Do you speak any other languages?"
+    },
+    {
+     "who": "Layla",
+     "text": "Arabic and English. My English is not perfect, but I read very well."
+    },
+    {
+     "who": "Interviewer",
+     "text": "That is fine. We can start next Sunday. Is nine o’clock good for you?"
+    },
+    {
+     "who": "Layla",
+     "text": "Yes, nine is perfect. Thank you very much."
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What did Layla study?",
+     "options": [
+      "Medicine",
+      "Law",
+      "English",
+      "Business"
+     ],
+     "answer": 1,
+     "explain": "“I studied law.”"
+    },
+    {
+     "type": "mcq",
+     "q": "Why did she leave her first job?",
+     "options": [
+      "The money was bad",
+      "The office was small and she wanted to learn more",
+      "She moved to another city",
+      "She did not like the lawyers"
+     ],
+     "answer": 1,
+     "explain": "“The office was very small. I want to learn more.”"
+    },
+    {
+     "type": "tf",
+     "q": "She says her English is perfect.",
+     "answer": false,
+     "explain": "“My English is not perfect, but I read very well.”"
+    },
+    {
+     "type": "mcq",
+     "q": "When does she start?",
+     "options": [
+      "Next Sunday at nine",
+      "Tomorrow at nine",
+      "Next Monday at ten",
+      "Sunday at noon"
+     ],
+     "answer": 0,
+     "explain": "“We can start next Sunday… nine is perfect.”"
+    }
+   ],
+   "glossary": [
+    {
+     "w": "Tell me a little about",
+     "ar": "كلمني شوية عن",
+     "def": "a polite way to ask for information"
+    },
+    {
+     "w": "perfect",
+     "ar": "ممتاز",
+     "def": "as good as possible"
+    }
+   ]
+  },
+  {
+   "id": "l_a2_2",
+   "level": "A2",
+   "topic": "Travel",
+   "title": "Booking a Table by Phone",
+   "minutes": 3,
+   "lines": [
+    {
+     "who": "Restaurant",
+     "text": "Good evening, Bella Restaurant. How can I help you?"
+    },
+    {
+     "who": "Caller",
+     "text": "Hello. I would like to book a table for four people."
+    },
+    {
+     "who": "Restaurant",
+     "text": "When would you like it?"
+    },
+    {
+     "who": "Caller",
+     "text": "Friday night. Around eight o’clock."
+    },
+    {
+     "who": "Restaurant",
+     "text": "I am sorry, eight is full. I can offer you seven thirty or nine."
+    },
+    {
+     "who": "Caller",
+     "text": "Seven thirty is fine. Is it inside or outside?"
+    },
+    {
+     "who": "Restaurant",
+     "text": "Inside. It is next to the window."
+    },
+    {
+     "who": "Caller",
+     "text": "Good. The name is Hassan."
+    },
+    {
+     "who": "Restaurant",
+     "text": "Hassan. Four people, Friday at seven thirty. Can I take a phone number?"
+    },
+    {
+     "who": "Caller",
+     "text": "Yes, it is 012 555 8890."
+    },
+    {
+     "who": "Restaurant",
+     "text": "Thank you. We will send you a message to confirm."
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "How many people is the table for?",
+     "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Seven"
+     ],
+     "answer": 2,
+     "explain": "“a table for four people.”"
+    },
+    {
+     "type": "mcq",
+     "q": "Why does the caller change the time?",
+     "options": [
+      "He is late",
+      "Eight o’clock is full",
+      "The restaurant is closed",
+      "He wants to eat earlier"
+     ],
+     "answer": 1,
+     "explain": "“I am sorry, eight is full.”"
+    },
+    {
+     "type": "tf",
+     "q": "The table is outside.",
+     "answer": false,
+     "explain": "“Inside. It is next to the window.”"
+    },
+    {
+     "type": "mcq",
+     "q": "What will the restaurant send?",
+     "options": [
+      "An email",
+      "A message to confirm",
+      "A menu",
+      "A bill"
+     ],
+     "answer": 1,
+     "explain": "“We will send you a message to confirm.”"
+    }
+   ],
+   "glossary": [
+    {
+     "w": "book a table",
+     "ar": "يحجز ترابيزة",
+     "def": "reserve a table at a restaurant"
+    },
+    {
+     "w": "offer",
+     "ar": "يعرض",
+     "def": "say that something is available"
+    }
+   ]
+  },
+  {
+   "id": "l_a2_3",
+   "level": "A2",
+   "topic": "Daily life",
+   "title": "Asking for Directions",
+   "minutes": 3,
+   "lines": [
+    {
+     "who": "Tourist",
+     "text": "Excuse me. Is the museum near here?"
+    },
+    {
+     "who": "Local",
+     "text": "Yes. It is about ten minutes on foot. Go straight, then turn left at the traffic lights."
+    },
+    {
+     "who": "Tourist",
+     "text": "Straight, then left at the lights. And then?"
+    },
+    {
+     "who": "Local",
+     "text": "You will see a big square. The museum is behind the bank, on the right side."
+    },
+    {
+     "who": "Tourist",
+     "text": "Behind the bank. Is it open today?"
+    },
+    {
+     "who": "Local",
+     "text": "Not today. It is closed on Mondays. It opens at nine tomorrow."
+    },
+    {
+     "who": "Tourist",
+     "text": "Ah, that is a problem. We leave tomorrow morning."
+    },
+    {
+     "who": "Local",
+     "text": "There is a small gallery near the station. It is open every day, and it is free."
+    },
+    {
+     "who": "Tourist",
+     "text": "That is a good idea. Thank you very much."
+    },
+    {
+     "who": "Local",
+     "text": "You are welcome. Enjoy your day."
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "How far is the museum?",
+     "options": [
+      "Two minutes",
+      "Ten minutes on foot",
+      "Ten minutes by car",
+      "One hour"
+     ],
+     "answer": 1,
+     "explain": "“about ten minutes on foot.”"
+    },
+    {
+     "type": "mcq",
+     "q": "Where is the museum?",
+     "options": [
+      "Next to the station",
+      "Behind the bank",
+      "In the square",
+      "Opposite the lights"
+     ],
+     "answer": 1,
+     "explain": "“The museum is behind the bank, on the right side.”"
+    },
+    {
+     "type": "tf",
+     "q": "The museum is open today.",
+     "answer": false,
+     "explain": "“Not today. It is closed on Mondays.”"
+    },
+    {
+     "type": "mcq",
+     "q": "What does the local suggest instead?",
+     "options": [
+      "A gallery near the station",
+      "A restaurant",
+      "A park",
+      "The bank"
+     ],
+     "answer": 0,
+     "explain": "“There is a small gallery near the station… and it is free.”"
+    }
+   ],
+   "glossary": [
+    {
+     "w": "on foot",
+     "ar": "سيرًا على القدم",
+     "def": "walking"
+    },
+    {
+     "w": "traffic lights",
+     "ar": "إشارة المرور",
+     "def": "the red, yellow and green lights on a road"
+    }
+   ]
+  },
+  {
+   "id": "l_b1_1",
+   "level": "B1",
+   "topic": "Business",
+   "title": "The Monday Meeting",
+   "minutes": 4,
+   "lines": [
+    {
+     "who": "Manager",
+     "text": "Right, let us start. Three things today: the delivery, the new client, and the budget. Karim, the delivery?"
+    },
+    {
+     "who": "Karim",
+     "text": "The supplier confirmed the shipment on Friday, but they did not confirm the date. I have asked twice. If I do not have an answer by Wednesday, I will call their manager."
+    },
+    {
+     "who": "Manager",
+     "text": "Good. And the new client?"
+    },
+    {
+     "who": "Sara",
+     "text": "They want the contract by the end of the month. But they also want two changes: a shorter payment period and a penalty clause if we are late."
+    },
+    {
+     "who": "Manager",
+     "text": "The payment period is possible. The penalty clause is not my decision. I will speak to legal today."
+    },
+    {
+     "who": "Sara",
+     "text": "One more thing. They asked if we can start before signing."
+    },
+    {
+     "who": "Manager",
+     "text": "No. We do not start work without a signed contract. That is a rule, not a preference."
+    },
+    {
+     "who": "Karim",
+     "text": "Agreed. Last time we started early and it took four months to get paid."
+    },
+    {
+     "who": "Manager",
+     "text": "Exactly. Now the budget."
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What is Karim waiting for?",
+     "options": [
+      "A price",
+      "A delivery date",
+      "A contract",
+      "A new client"
+     ],
+     "answer": 1,
+     "explain": "“they did not confirm the date.”"
+    },
+    {
+     "type": "mcq",
+     "q": "Which client request can the manager decide today?",
+     "options": [
+      "The shorter payment period",
+      "The penalty clause",
+      "Starting early",
+      "None of them"
+     ],
+     "answer": 0,
+     "explain": "“The payment period is possible. The penalty clause is not my decision.”"
+    },
+    {
+     "type": "tf",
+     "q": "The manager agrees to start work before signing.",
+     "answer": false,
+     "explain": "“We do not start work without a signed contract.”"
+    },
+    {
+     "type": "mcq",
+     "q": "Why is Karim sure about the rule?",
+     "options": [
+      "It is in the budget",
+      "Last time they waited four months to be paid",
+      "The client asked for it",
+      "Sara wrote it"
+     ],
+     "answer": 1,
+     "explain": "“Last time we started early and it took four months to get paid.”"
+    }
+   ],
+   "glossary": [
+    {
+     "w": "shipment",
+     "ar": "شحنة",
+     "def": "goods sent from one place to another"
+    },
+    {
+     "w": "penalty clause",
+     "ar": "شرط جزائي",
+     "def": "a contract term that makes one side pay if they are late"
+    },
+    {
+     "w": "preference",
+     "ar": "تفضيل",
+     "def": "something you would like, not a rule"
+    }
+   ]
+  },
+  {
+   "id": "l_b1_2",
+   "level": "B1",
+   "topic": "Law",
+   "title": "A First Consultation",
+   "minutes": 4,
+   "lines": [
+    {
+     "who": "Lawyer",
+     "text": "Good morning. Before we begin, I should explain that everything you tell me is confidential."
+    },
+    {
+     "who": "Client",
+     "text": "Thank you. My landlord wants me to leave the flat in two weeks."
+    },
+    {
+     "who": "Lawyer",
+     "text": "Two weeks. Do you have a written contract?"
+    },
+    {
+     "who": "Client",
+     "text": "Yes, a one-year contract. It finishes in August."
+    },
+    {
+     "who": "Lawyer",
+     "text": "Then he cannot simply ask you to leave. He must give you notice according to the contract and the law. How did he tell you?"
+    },
+    {
+     "who": "Client",
+     "text": "By phone. He said the flat is sold."
+    },
+    {
+     "who": "Lawyer",
+     "text": "By phone is not enough. Do you have anything in writing?"
+    },
+    {
+     "who": "Client",
+     "text": "Nothing."
+    },
+    {
+     "who": "Lawyer",
+     "text": "Then we will write to him today. Keep paying your rent, and keep every receipt. Do not stop paying, even if he asks you to."
+    },
+    {
+     "who": "Client",
+     "text": "And if he changes the locks?"
+    },
+    {
+     "who": "Lawyer",
+     "text": "Then call me immediately. Do not break the door. Come to the office first."
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What does the lawyer say first?",
+     "options": [
+      "The price",
+      "That the conversation is confidential",
+      "That the case is lost",
+      "That she needs documents"
+     ],
+     "answer": 1,
+     "explain": "“everything you tell me is confidential.”"
+    },
+    {
+     "type": "mcq",
+     "q": "Why can the landlord not simply ask the client to leave?",
+     "options": [
+      "The flat is not sold",
+      "There is a one-year written contract",
+      "The client is a lawyer",
+      "The rent is high"
+     ],
+     "answer": 1,
+     "explain": "“Then he cannot simply ask you to leave… according to the contract and the law.”"
+    },
+    {
+     "type": "tf",
+     "q": "The lawyer tells the client to stop paying rent.",
+     "answer": false,
+     "explain": "“Keep paying your rent… Do not stop paying.”"
+    },
+    {
+     "type": "mcq",
+     "q": "What should the client do if the locks are changed?",
+     "options": [
+      "Break the door",
+      "Call the lawyer immediately",
+      "Pay more rent",
+      "Move out"
+     ],
+     "answer": 1,
+     "explain": "“Then call me immediately. Do not break the door.”"
+    }
+   ],
+   "glossary": [
+    {
+     "w": "confidential",
+     "ar": "سري",
+     "def": "private and not to be shared"
+    },
+    {
+     "w": "notice",
+     "ar": "إخطار",
+     "def": "a formal warning that something will end"
+    },
+    {
+     "w": "receipt",
+     "ar": "إيصال",
+     "def": "a document proving you paid"
+    }
+   ]
+  },
+  {
+   "id": "l_b2_1",
+   "level": "B2",
+   "topic": "Work",
+   "title": "The Competency Interview",
+   "minutes": 5,
+   "lines": [
+    {
+     "who": "Interviewer",
+     "text": "This role involves a lot of negotiation with suppliers. Can you give me an example of a negotiation you handled yourself?"
+    },
+    {
+     "who": "Candidate",
+     "text": "Yes. Last year we had a supplier who wanted a fifteen percent increase mid-contract. Our budget could not absorb it."
+    },
+    {
+     "who": "Interviewer",
+     "text": "And what did you do?"
+    },
+    {
+     "who": "Candidate",
+     "text": "First I checked the contract. It allowed an increase only once a year, and the year was not finished. So legally we could refuse. But refusing would have damaged the relationship, and we needed them in the spring."
+    },
+    {
+     "who": "Interviewer",
+     "text": "So you negotiated."
+    },
+    {
+     "who": "Candidate",
+     "text": "I offered a smaller increase, eight percent, starting three months later, in exchange for a two-year commitment. They accepted. We paid less this year, and they kept the account."
+    },
+    {
+     "who": "Interviewer",
+     "text": "What would you do differently?"
+    },
+    {
+     "who": "Candidate",
+     "text": "I would have asked for the two-year commitment in the original contract. I solved the problem, but I created it first by not reading the renewal terms carefully enough."
+    },
+    {
+     "who": "Interviewer",
+     "text": "That is a fair answer. Most people do not admit that part."
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Why could the candidate refuse the increase?",
+     "options": [
+      "The supplier was late",
+      "The contract allowed one increase a year",
+      "The budget was large",
+      "The manager agreed"
+     ],
+     "answer": 1,
+     "explain": "“It allowed an increase only once a year, and the year was not finished.”"
+    },
+    {
+     "type": "mcq",
+     "q": "What did the candidate offer?",
+     "options": [
+      "Fifteen percent now",
+      "Eight percent later plus a two-year commitment",
+      "No increase at all",
+      "A new supplier"
+     ],
+     "answer": 1,
+     "explain": "“a smaller increase, eight percent, starting three months later, in exchange for a two-year commitment.”"
+    },
+    {
+     "type": "tf",
+     "q": "The candidate says he would change nothing.",
+     "answer": false,
+     "explain": "“I would have asked for the two-year commitment in the original contract.”"
+    },
+    {
+     "type": "short",
+     "q": "What mistake does the candidate admit?",
+     "accept": [
+      "renewal",
+      "read",
+      "contract"
+     ],
+     "model": "He did not read the renewal terms carefully when the contract was first written.",
+     "explain": "His last answer says this directly."
+    }
+   ],
+   "glossary": [
+    {
+     "w": "absorb",
+     "ar": "يستوعب",
+     "def": "take in or bear a cost"
+    },
+    {
+     "w": "renewal terms",
+     "ar": "شروط التجديد",
+     "def": "the conditions for extending a contract"
+    },
+    {
+     "w": "commitment",
+     "ar": "التزام",
+     "def": "a promise to do something for a period"
+    }
+   ]
+  },
+  {
+   "id": "l_b2_2",
+   "level": "B2",
+   "topic": "Business",
+   "title": "Negotiating the Deadline",
+   "minutes": 5,
+   "lines": [
+    {
+     "who": "Client",
+     "text": "We need the report by Friday. Our board meets on Monday and I cannot go in without it."
+    },
+    {
+     "who": "Consultant",
+     "text": "I understand the pressure. Realistically, a full report in three days means cutting the testing stage."
+    },
+    {
+     "who": "Client",
+     "text": "Then cut it. We have used you before; we trust the numbers."
+    },
+    {
+     "who": "Consultant",
+     "text": "That is kind, but the testing is where we found the two problems last time. If I cut it, I can give you a draft with a clear list of what is unverified. I cannot give you a final report I would sign."
+    },
+    {
+     "who": "Client",
+     "text": "So what are my options?"
+    },
+    {
+     "who": "Consultant",
+     "text": "Two. A draft on Friday, clearly marked, with the final on Wednesday. Or a shorter report on Friday covering only the two regions that matter to the board."
+    },
+    {
+     "who": "Client",
+     "text": "The second one. Can you also add one page on the risks?"
+    },
+    {
+     "who": "Consultant",
+     "text": "Yes, if you accept that the other regions are not covered. Put that in writing and I will start today."
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "Why does the client need the report by Friday?",
+     "options": [
+      "The board meets on Monday",
+      "The contract ends",
+      "A supplier is visiting",
+      "He is travelling"
+     ],
+     "answer": 0,
+     "explain": "“Our board meets on Monday.”"
+    },
+    {
+     "type": "mcq",
+     "q": "What does the consultant refuse to do?",
+     "options": [
+      "Work on Friday",
+      "Sign a final report without testing",
+      "Write about risks",
+      "Meet the board"
+     ],
+     "answer": 1,
+     "explain": "“I cannot give you a final report I would sign.”"
+    },
+    {
+     "type": "tf",
+     "q": "The client chooses the draft option.",
+     "answer": false,
+     "explain": "“The second one” — the shorter report on Friday."
+    },
+    {
+     "type": "short",
+     "q": "What does the consultant want in writing?",
+     "accept": [
+      "accept",
+      "not covered",
+      "regions"
+     ],
+     "model": "The client’s acceptance that the other regions are not covered.",
+     "explain": "“if you accept that the other regions are not covered. Put that in writing.”"
+    }
+   ],
+   "glossary": [
+    {
+     "w": "realistically",
+     "ar": "على نحو واقعي",
+     "def": "in a practical, honest way"
+    },
+    {
+     "w": "unverified",
+     "ar": "غير مؤكد",
+     "def": "not yet checked"
+    },
+    {
+     "w": "in writing",
+     "ar": "كتابةً",
+     "def": "in a written form, not only spoken"
+    }
+   ]
+  }
+ ]
+}

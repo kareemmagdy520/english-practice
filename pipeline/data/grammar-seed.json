@@ -1,0 +1,1539 @@
+{
+ "topics": [
+  {
+   "id": "verb-be",
+   "name": "Be and basic sentences",
+   "ar": "فعل الكينونة والجمل الأساسية",
+   "level": "A1"
+  },
+  {
+   "id": "articles",
+   "name": "Articles a / an / the",
+   "ar": "أدوات التعريف والتنكير",
+   "level": "A1"
+  },
+  {
+   "id": "plurals",
+   "name": "Plurals",
+   "ar": "الجمع",
+   "level": "A1"
+  },
+  {
+   "id": "present-simple",
+   "name": "Present simple",
+   "ar": "المضارع البسيط",
+   "level": "A1"
+  },
+  {
+   "id": "prepositions-time",
+   "name": "Prepositions of time",
+   "ar": "حروف الجر للزمن",
+   "level": "A1"
+  },
+  {
+   "id": "prepositions-place",
+   "name": "Prepositions of place",
+   "ar": "حروف الجر للمكان",
+   "level": "A2"
+  },
+  {
+   "id": "questions",
+   "name": "Questions and word order",
+   "ar": "السؤال وترتيب الكلمات",
+   "level": "A1"
+  },
+  {
+   "id": "there-is",
+   "name": "There is / there are",
+   "ar": "يوجد",
+   "level": "A1"
+  },
+  {
+   "id": "can",
+   "name": "Can and ability",
+   "ar": "القدرة",
+   "level": "A1"
+  },
+  {
+   "id": "possessives",
+   "name": "Possessives",
+   "ar": "الملكية",
+   "level": "A1"
+  },
+  {
+   "id": "past-simple",
+   "name": "Past simple",
+   "ar": "الماضي البسيط",
+   "level": "A2"
+  },
+  {
+   "id": "present-continuous",
+   "name": "Present continuous",
+   "ar": "المضارع المستمر",
+   "level": "A2"
+  },
+  {
+   "id": "past-continuous",
+   "name": "Past continuous",
+   "ar": "الماضي المستمر",
+   "level": "A2"
+  },
+  {
+   "id": "present-perfect",
+   "name": "Present perfect",
+   "ar": "المضارع التام",
+   "level": "B1"
+  },
+  {
+   "id": "comparatives",
+   "name": "Comparatives and superlatives",
+   "ar": "المقارنة والتفضيل",
+   "level": "A2"
+  },
+  {
+   "id": "modals",
+   "name": "Modal verbs",
+   "ar": "الأفعال الناقصة",
+   "level": "A2"
+  },
+  {
+   "id": "quantifiers",
+   "name": "Countable and uncountable",
+   "ar": "المعدود وغير المعدود",
+   "level": "A2"
+  },
+  {
+   "id": "some-any",
+   "name": "Some / any",
+   "ar": "some و any",
+   "level": "A2"
+  },
+  {
+   "id": "adverbs",
+   "name": "Adverbs",
+   "ar": "الظروف",
+   "level": "A2"
+  },
+  {
+   "id": "infinitive-purpose",
+   "name": "Infinitives of purpose",
+   "ar": "المصدر للغرض",
+   "level": "A2"
+  },
+  {
+   "id": "want-to",
+   "name": "Verb + to + verb",
+   "ar": "فعل + to + فعل",
+   "level": "A2"
+  },
+  {
+   "id": "go-home",
+   "name": "Go home and similar phrases",
+   "ar": "تعبيرات ثابتة",
+   "level": "A2"
+  },
+  {
+   "id": "future-forms",
+   "name": "Future forms",
+   "ar": "صيغ المستقبل",
+   "level": "A2"
+  },
+  {
+   "id": "conditionals-1",
+   "name": "First conditional",
+   "ar": "الشرط الأول",
+   "level": "B1"
+  },
+  {
+   "id": "conditionals-2",
+   "name": "Second conditional",
+   "ar": "الشرط الثاني",
+   "level": "B1"
+  },
+  {
+   "id": "conditionals-3",
+   "name": "Third conditional",
+   "ar": "الشرط الثالث",
+   "level": "B2"
+  },
+  {
+   "id": "mixed-conditionals",
+   "name": "Mixed conditionals",
+   "ar": "الشرط المختلط",
+   "level": "B2"
+  },
+  {
+   "id": "passive",
+   "name": "Passive voice",
+   "ar": "المبني للمجهول",
+   "level": "B1"
+  },
+  {
+   "id": "passive-modals",
+   "name": "Passive with modals",
+   "ar": "المجهول مع الأفعال الناقصة",
+   "level": "B2"
+  },
+  {
+   "id": "reported-speech",
+   "name": "Reported speech",
+   "ar": "الكلام المنقول",
+   "level": "B1"
+  },
+  {
+   "id": "reported-questions",
+   "name": "Reported questions",
+   "ar": "السؤال المنقول",
+   "level": "B2"
+  },
+  {
+   "id": "relative-clauses",
+   "name": "Relative clauses",
+   "ar": "الجمل الوصلية",
+   "level": "B1"
+  },
+  {
+   "id": "used-to",
+   "name": "Used to",
+   "ar": "التعبير عن عادة سابقة",
+   "level": "B1"
+  },
+  {
+   "id": "modals-deduction",
+   "name": "Modals of deduction",
+   "ar": "أفعال الاستنتاج",
+   "level": "B1"
+  },
+  {
+   "id": "gerund-infinitive",
+   "name": "Gerund or infinitive",
+   "ar": "المصدر أم الاسم الفعلي",
+   "level": "B1"
+  },
+  {
+   "id": "so-such",
+   "name": "So / such",
+   "ar": "so و such",
+   "level": "B1"
+  },
+  {
+   "id": "enough-too",
+   "name": "Enough / too",
+   "ar": "enough و too",
+   "level": "B1"
+  },
+  {
+   "id": "phrasal-verbs",
+   "name": "Phrasal verbs",
+   "ar": "الأفعال المركبة",
+   "level": "B1"
+  },
+  {
+   "id": "linking",
+   "name": "Linking words",
+   "ar": "أدوات الربط",
+   "level": "B1"
+  },
+  {
+   "id": "inversion",
+   "name": "Inversion",
+   "ar": "التقديم والتأخير",
+   "level": "B2"
+  },
+  {
+   "id": "wish",
+   "name": "Wish / regret",
+   "ar": "wish والتحسر",
+   "level": "B2"
+  },
+  {
+   "id": "participle-clauses",
+   "name": "Participle clauses",
+   "ar": "الجمل الوصفية بالمشتقات",
+   "level": "B2"
+  },
+  {
+   "id": "articles-advanced",
+   "name": "Articles: advanced",
+   "ar": "أدوات التعريف: متقدم",
+   "level": "B2"
+  },
+  {
+   "id": "prepositions-dependent",
+   "name": "Dependent prepositions",
+   "ar": "حروف الجر الملازمة",
+   "level": "B2"
+  },
+  {
+   "id": "register",
+   "name": "Register: formal and professional",
+   "ar": "المستوى الرسمي والمهني",
+   "level": "B2"
+  },
+  {
+   "id": "causative",
+   "name": "Causative have",
+   "ar": "have something done",
+   "level": "B2"
+  },
+  {
+   "id": "hedging",
+   "name": "Hedging and softening",
+   "ar": "التلطيف في الكلام",
+   "level": "B2"
+  },
+  {
+   "id": "cohesion",
+   "name": "Cohesion and connectors",
+   "ar": "التماسك",
+   "level": "B2"
+  },
+  {
+   "id": "cleft",
+   "name": "Cleft sentences",
+   "ar": "جمل التركيز",
+   "level": "B2"
+  },
+  {
+   "id": "subjunctive",
+   "name": "Subjunctive",
+   "ar": "صيغة الشرط",
+   "level": "C1"
+  },
+  {
+   "id": "nominalisation",
+   "name": "Nominalisation",
+   "ar": "الاسمية",
+   "level": "C1"
+  },
+  {
+   "id": "concession",
+   "name": "Concession clauses",
+   "ar": "جمل المخالفة",
+   "level": "C1"
+  },
+  {
+   "id": "distancing",
+   "name": "Distancing and hedging",
+   "ar": "الإبعاد والتلطيف",
+   "level": "C1"
+  },
+  {
+   "id": "legal-conditionals",
+   "name": "Conditionals in legal drafting",
+   "ar": "الشرط في الصياغة القانونية",
+   "level": "C1"
+  },
+  {
+   "id": "modal-perfect",
+   "name": "Modal perfect",
+   "ar": "الناقص التام",
+   "level": "C1"
+  },
+  {
+   "id": "precision",
+   "name": "Precision and ambiguity",
+   "ar": "الدقة وتجنب الغموض",
+   "level": "C1"
+  },
+  {
+   "id": "ellipsis",
+   "name": "Ellipsis and substitution",
+   "ar": "الحذف والاستبدال",
+   "level": "C1"
+  },
+  {
+   "id": "passive-reporting",
+   "name": "Passive reporting structures",
+   "ar": "المجهول التقليدي",
+   "level": "C1"
+  },
+  {
+   "id": "past-be",
+   "name": "Past of be (was / were)",
+   "ar": "فعل الكينونة في الماضي",
+   "level": "A1"
+  },
+  {
+   "id": "future",
+   "name": "Future with will",
+   "ar": "المستقبل بـ will",
+   "level": "A1"
+  },
+  {
+   "id": "imperatives",
+   "name": "Imperatives",
+   "ar": "صيغة الأمر",
+   "level": "A1"
+  }
+ ],
+ "items": [
+  {
+   "id": "g_a1_01",
+   "level": "A1",
+   "topic": "verb-be",
+   "tags": [
+    "verb-be"
+   ],
+   "q": "___ a lawyer. He works in Cairo.",
+   "options": [
+    "He",
+    "He is",
+    "He are",
+    "He be"
+   ],
+   "answer": 1,
+   "explain": "Use am/is/are with a job: “He is a lawyer.”"
+  },
+  {
+   "id": "g_a1_02",
+   "level": "A1",
+   "topic": "articles",
+   "tags": [
+    "article-a-an"
+   ],
+   "q": "She is ___ engineer.",
+   "options": [
+    "a",
+    "an",
+    "the",
+    "—"
+   ],
+   "answer": 1,
+   "explain": "Use “an” before a vowel sound: an engineer."
+  },
+  {
+   "id": "g_a1_03",
+   "level": "A1",
+   "topic": "plurals",
+   "tags": [
+    "plural"
+   ],
+   "q": "There are three ___ in the office.",
+   "options": [
+    "woman",
+    "womans",
+    "women",
+    "womens"
+   ],
+   "answer": 2,
+   "explain": "Irregular plural: woman → women."
+  },
+  {
+   "id": "g_a1_04",
+   "level": "A1",
+   "topic": "present-simple",
+   "tags": [
+    "third-person-s"
+   ],
+   "q": "My brother ___ to work by bus.",
+   "options": [
+    "go",
+    "goes",
+    "going",
+    "is go"
+   ],
+   "answer": 1,
+   "explain": "Third person singular adds -s: he goes."
+  },
+  {
+   "id": "g_a1_05",
+   "level": "A1",
+   "topic": "prepositions-time",
+   "tags": [
+    "preposition-time"
+   ],
+   "q": "The meeting is ___ Monday morning.",
+   "options": [
+    "in",
+    "on",
+    "at",
+    "by"
+   ],
+   "answer": 1,
+   "explain": "Days take “on”: on Monday morning."
+  },
+  {
+   "id": "g_a1_06",
+   "level": "A1",
+   "topic": "questions",
+   "tags": [
+    "word-order"
+   ],
+   "q": "___ you like coffee?",
+   "options": [
+    "Are",
+    "Do",
+    "Does",
+    "Is"
+   ],
+   "answer": 1,
+   "explain": "Present simple questions with “you” use do."
+  },
+  {
+   "id": "g_a1_07",
+   "level": "A1",
+   "topic": "there-is",
+   "tags": [
+    "there-is-are"
+   ],
+   "q": "___ a bank near here?",
+   "options": [
+    "Is there",
+    "There is",
+    "Are there",
+    "Has there"
+   ],
+   "answer": 0,
+   "explain": "Question form: Is there a bank near here?"
+  },
+  {
+   "id": "g_a1_08",
+   "level": "A1",
+   "topic": "can",
+   "tags": [
+    "modal"
+   ],
+   "q": "I ___ speak a little English.",
+   "options": [
+    "can",
+    "can to",
+    "am can",
+    "cans"
+   ],
+   "answer": 0,
+   "explain": "can + base verb, no “to”."
+  },
+  {
+   "id": "g_a1_09",
+   "level": "A1",
+   "topic": "possessives",
+   "tags": [
+    "possessive"
+   ],
+   "q": "This is ___ car. (Sara)",
+   "options": [
+    "Sara",
+    "Sara’s",
+    "Saras",
+    "of Sara"
+   ],
+   "answer": 1,
+   "explain": "Possessive ’s: Sara’s car."
+  },
+  {
+   "id": "g_a1_10",
+   "level": "A1",
+   "topic": "past-be",
+   "tags": [
+    "tense-past"
+   ],
+   "q": "We ___ at home yesterday.",
+   "options": [
+    "was",
+    "were",
+    "are",
+    "be"
+   ],
+   "answer": 1,
+   "explain": "Past of be with we/you/they: were."
+  },
+  {
+   "id": "g_a1_11",
+   "level": "A1",
+   "topic": "future",
+   "tags": [
+    "future"
+   ],
+   "q": "I ___ visit my family next week.",
+   "options": [
+    "am going to",
+    "going to",
+    "go to",
+    "am go to"
+   ],
+   "answer": 0,
+   "explain": "Future plan: am/is/are going to + verb."
+  },
+  {
+   "id": "g_a1_12",
+   "level": "A1",
+   "topic": "imperatives",
+   "tags": [
+    "word-order"
+   ],
+   "q": "___ the door, please.",
+   "options": [
+    "Close",
+    "You close",
+    "Closing",
+    "To close"
+   ],
+   "answer": 0,
+   "explain": "Imperative uses the base verb."
+  },
+  {
+   "id": "g_a2_01",
+   "level": "A2",
+   "topic": "past-simple",
+   "tags": [
+    "tense-past"
+   ],
+   "q": "I ___ my keys yesterday.",
+   "options": [
+    "lose",
+    "lost",
+    "losed",
+    "was lose"
+   ],
+   "answer": 1,
+   "explain": "Irregular past: lose → lost."
+  },
+  {
+   "id": "g_a2_02",
+   "level": "A2",
+   "topic": "past-simple",
+   "tags": [
+    "tense-past",
+    "auxiliary"
+   ],
+   "q": "She ___ come to the meeting.",
+   "options": [
+    "didn’t",
+    "don’t",
+    "doesn’t",
+    "wasn’t"
+   ],
+   "answer": 0,
+   "explain": "Past negative: didn’t + base verb."
+  },
+  {
+   "id": "g_a2_03",
+   "level": "A2",
+   "topic": "present-continuous",
+   "tags": [
+    "tense-continuous"
+   ],
+   "q": "Please be quiet. The baby ___ .",
+   "options": [
+    "sleeps",
+    "is sleeping",
+    "sleep",
+    "sleeping"
+   ],
+   "answer": 1,
+   "explain": "Action happening now: is sleeping."
+  },
+  {
+   "id": "g_a2_04",
+   "level": "A2",
+   "topic": "comparatives",
+   "tags": [
+    "comparative"
+   ],
+   "q": "This exam is ___ than the last one.",
+   "options": [
+    "more easy",
+    "easier",
+    "easyer",
+    "most easy"
+   ],
+   "answer": 1,
+   "explain": "Short adjectives: easy → easier."
+  },
+  {
+   "id": "g_a2_05",
+   "level": "A2",
+   "topic": "present-perfect",
+   "tags": [
+    "present-perfect"
+   ],
+   "q": "Have you ever ___ to Turkey?",
+   "options": [
+    "go",
+    "went",
+    "been",
+    "going"
+   ],
+   "answer": 2,
+   "explain": "Experience: have/has been to a place."
+  },
+  {
+   "id": "g_a2_06",
+   "level": "A2",
+   "topic": "modals",
+   "tags": [
+    "modal"
+   ],
+   "q": "You ___ smoke here. It is forbidden.",
+   "options": [
+    "mustn’t",
+    "don’t have to",
+    "shouldn’t",
+    "can"
+   ],
+   "answer": 0,
+   "explain": "mustn’t = it is prohibited. “Don’t have to” means it is not necessary."
+  },
+  {
+   "id": "g_a2_07",
+   "level": "A2",
+   "topic": "quantifiers",
+   "tags": [
+    "countability"
+   ],
+   "q": "How ___ money do you need?",
+   "options": [
+    "many",
+    "much",
+    "few",
+    "number"
+   ],
+   "answer": 1,
+   "explain": "money is uncountable → much."
+  },
+  {
+   "id": "g_a2_08",
+   "level": "A2",
+   "topic": "some-any",
+   "tags": [
+    "determiner"
+   ],
+   "q": "I don’t have ___ questions.",
+   "options": [
+    "some",
+    "any",
+    "much",
+    "a"
+   ],
+   "answer": 1,
+   "explain": "Negative sentences use any."
+  },
+  {
+   "id": "g_a2_09",
+   "level": "A2",
+   "topic": "adverbs",
+   "tags": [
+    "adverb"
+   ],
+   "q": "He drives very ___ .",
+   "options": [
+    "careful",
+    "carefully",
+    "carefuly",
+    "care"
+   ],
+   "answer": 1,
+   "explain": "Adverb of manner: carefully."
+  },
+  {
+   "id": "g_a2_10",
+   "level": "A2",
+   "topic": "prepositions-place",
+   "tags": [
+    "preposition"
+   ],
+   "q": "I arrived ___ the airport at six.",
+   "options": [
+    "to",
+    "at",
+    "in",
+    "on"
+   ],
+   "answer": 1,
+   "explain": "arrive at a place; arrive in a city or country."
+  },
+  {
+   "id": "g_a2_11",
+   "level": "A2",
+   "topic": "infinitive-purpose",
+   "tags": [
+    "gerund-infinitive"
+   ],
+   "q": "I called ___ the appointment.",
+   "options": [
+    "confirm",
+    "to confirm",
+    "confirming",
+    "for confirm"
+   ],
+   "answer": 1,
+   "explain": "Purpose: to + verb."
+  },
+  {
+   "id": "g_a2_12",
+   "level": "A2",
+   "topic": "past-continuous",
+   "tags": [
+    "tense-continuous",
+    "tense-past"
+   ],
+   "q": "While I ___ , the phone rang.",
+   "options": [
+    "cooked",
+    "was cooking",
+    "am cooking",
+    "cook"
+   ],
+   "answer": 1,
+   "explain": "Long action interrupted: was cooking."
+  },
+  {
+   "id": "g_a2_13",
+   "level": "A2",
+   "topic": "want-to",
+   "tags": [
+    "gerund-infinitive"
+   ],
+   "q": "She wants ___ a lawyer.",
+   "options": [
+    "become",
+    "to become",
+    "becoming",
+    "becomes"
+   ],
+   "answer": 1,
+   "explain": "want + to + verb."
+  },
+  {
+   "id": "g_a2_14",
+   "level": "A2",
+   "topic": "go-home",
+   "tags": [
+    "preposition"
+   ],
+   "q": "After work I went ___ .",
+   "options": [
+    "to home",
+    "home",
+    "at home",
+    "in home"
+   ],
+   "answer": 1,
+   "explain": "go home, with no preposition."
+  },
+  {
+   "id": "g_a2_15",
+   "level": "A2",
+   "topic": "future-forms",
+   "tags": [
+    "future"
+   ],
+   "q": "The phone is ringing. I ___ answer it.",
+   "options": [
+    "will",
+    "am going to",
+    "am answering",
+    "answer"
+   ],
+   "answer": 0,
+   "explain": "Decision made at the moment of speaking: will."
+  },
+  {
+   "id": "g_b1_01",
+   "level": "B1",
+   "topic": "present-perfect",
+   "tags": [
+    "present-perfect",
+    "preposition-time"
+   ],
+   "q": "I have lived here ___ three years.",
+   "options": [
+    "since",
+    "for",
+    "from",
+    "during"
+   ],
+   "answer": 1,
+   "explain": "for + period; since + starting point."
+  },
+  {
+   "id": "g_b1_02",
+   "level": "B1",
+   "topic": "conditionals-1",
+   "tags": [
+    "conditionals"
+   ],
+   "q": "If it ___ tomorrow, we will cancel the meeting.",
+   "options": [
+    "rains",
+    "will rain",
+    "rained",
+    "is raining"
+   ],
+   "answer": 0,
+   "explain": "First conditional: if + present simple, will + verb."
+  },
+  {
+   "id": "g_b1_03",
+   "level": "B1",
+   "topic": "passive",
+   "tags": [
+    "passive"
+   ],
+   "q": "The contract ___ by both parties last week.",
+   "options": [
+    "signed",
+    "was signed",
+    "is signed",
+    "has signed"
+   ],
+   "answer": 1,
+   "explain": "Past passive: was/were + past participle."
+  },
+  {
+   "id": "g_b1_04",
+   "level": "B1",
+   "topic": "reported-speech",
+   "tags": [
+    "reported-speech"
+   ],
+   "q": "She said she ___ the report the day before.",
+   "options": [
+    "finishes",
+    "finished",
+    "has finished",
+    "will finish"
+   ],
+   "answer": 1,
+   "explain": "Reported speech shifts the tense back: finished."
+  },
+  {
+   "id": "g_b1_05",
+   "level": "B1",
+   "topic": "relative-clauses",
+   "tags": [
+    "relative"
+   ],
+   "q": "The lawyer ___ handled my case has left the firm.",
+   "options": [
+    "which",
+    "who",
+    "whose",
+    "whom"
+   ],
+   "answer": 1,
+   "explain": "who refers to a person as the subject."
+  },
+  {
+   "id": "g_b1_06",
+   "level": "B1",
+   "topic": "used-to",
+   "tags": [
+    "past-habit"
+   ],
+   "q": "I ___ play tennis, but I stopped two years ago.",
+   "options": [
+    "use to",
+    "used to",
+    "am used to",
+    "used"
+   ],
+   "answer": 1,
+   "explain": "Past habit: used to + base verb."
+  },
+  {
+   "id": "g_b1_07",
+   "level": "B1",
+   "topic": "modals-deduction",
+   "tags": [
+    "modal"
+   ],
+   "q": "He is not answering. He ___ be in a meeting.",
+   "options": [
+    "must",
+    "can",
+    "should",
+    "would"
+   ],
+   "answer": 0,
+   "explain": "Strong deduction: must be."
+  },
+  {
+   "id": "g_b1_08",
+   "level": "B1",
+   "topic": "gerund-infinitive",
+   "tags": [
+    "gerund-infinitive"
+   ],
+   "q": "I suggest ___ a lawyer before you sign.",
+   "options": [
+    "to consult",
+    "consulting",
+    "consult",
+    "you consult"
+   ],
+   "answer": 1,
+   "explain": "suggest + -ing form."
+  },
+  {
+   "id": "g_b1_09",
+   "level": "B1",
+   "topic": "so-such",
+   "tags": [
+    "intensifier"
+   ],
+   "q": "It was ___ a difficult case that we needed two lawyers.",
+   "options": [
+    "so",
+    "such",
+    "very",
+    "too"
+   ],
+   "answer": 1,
+   "explain": "such + (a) + adjective + noun."
+  },
+  {
+   "id": "g_b1_10",
+   "level": "B1",
+   "topic": "enough-too",
+   "tags": [
+    "intensifier"
+   ],
+   "q": "The room was ___ small for the meeting.",
+   "options": [
+    "enough",
+    "too",
+    "so much",
+    "very much"
+   ],
+   "answer": 1,
+   "explain": "too + adjective (+ for someone)."
+  },
+  {
+   "id": "g_b1_11",
+   "level": "B1",
+   "topic": "conditionals-2",
+   "tags": [
+    "conditionals"
+   ],
+   "q": "If I ___ you, I would ask for a second opinion.",
+   "options": [
+    "am",
+    "was",
+    "were",
+    "will be"
+   ],
+   "answer": 2,
+   "explain": "Second conditional with “I were” (formal and standard)."
+  },
+  {
+   "id": "g_b1_12",
+   "level": "B1",
+   "topic": "phrasal-verbs",
+   "tags": [
+    "phrasal"
+   ],
+   "q": "We need to ___ the meeting until next week.",
+   "options": [
+    "put off",
+    "put on",
+    "put up",
+    "put out"
+   ],
+   "answer": 0,
+   "explain": "put off = postpone."
+  },
+  {
+   "id": "g_b1_13",
+   "level": "B1",
+   "topic": "linking",
+   "tags": [
+    "linking"
+   ],
+   "q": "___ the delay, the client accepted the report.",
+   "options": [
+    "Despite",
+    "Although",
+    "However",
+    "Because"
+   ],
+   "answer": 0,
+   "explain": "Despite + noun phrase; although + clause."
+  },
+  {
+   "id": "g_b1_14",
+   "level": "B1",
+   "topic": "comparatives",
+   "tags": [
+    "comparative"
+   ],
+   "q": "Her second answer was ___ than her first.",
+   "options": [
+    "much clearer",
+    "more clear",
+    "clearest",
+    "clearer much"
+   ],
+   "answer": 0,
+   "explain": "much + comparative for emphasis."
+  },
+  {
+   "id": "g_b2_01",
+   "level": "B2",
+   "topic": "conditionals-3",
+   "tags": [
+    "conditionals"
+   ],
+   "q": "If we ___ the risk earlier, we would not have lost the account.",
+   "options": [
+    "identified",
+    "had identified",
+    "would identify",
+    "have identified"
+   ],
+   "answer": 1,
+   "explain": "Third conditional: if + past perfect, would have + participle."
+  },
+  {
+   "id": "g_b2_02",
+   "level": "B2",
+   "topic": "mixed-conditionals",
+   "tags": [
+    "conditionals"
+   ],
+   "q": "If he had taken the job, he ___ in London now.",
+   "options": [
+    "would live",
+    "would have lived",
+    "lived",
+    "will live"
+   ],
+   "answer": 0,
+   "explain": "Mixed conditional: past cause, present result → would + verb."
+  },
+  {
+   "id": "g_b2_03",
+   "level": "B2",
+   "topic": "passive-modals",
+   "tags": [
+    "passive",
+    "modal"
+   ],
+   "q": "All documents must ___ before Friday.",
+   "options": [
+    "submit",
+    "be submitted",
+    "have submitted",
+    "be submitting"
+   ],
+   "answer": 1,
+   "explain": "Modal passive: must be + past participle."
+  },
+  {
+   "id": "g_b2_04",
+   "level": "B2",
+   "topic": "reported-questions",
+   "tags": [
+    "reported-speech"
+   ],
+   "q": "He asked me ___ the contract had been signed.",
+   "options": [
+    "if",
+    "that",
+    "whether or not",
+    "did"
+   ],
+   "answer": 0,
+   "explain": "Reported yes/no question: asked if / asked whether."
+  },
+  {
+   "id": "g_b2_05",
+   "level": "B2",
+   "topic": "inversion",
+   "tags": [
+    "word-order",
+    "inversion"
+   ],
+   "q": "Rarely ___ such a clear breach of the agreement.",
+   "options": [
+    "I have seen",
+    "have I seen",
+    "I saw",
+    "did I saw"
+   ],
+   "answer": 1,
+   "explain": "After a negative adverb, invert subject and auxiliary: have I seen."
+  },
+  {
+   "id": "g_b2_06",
+   "level": "B2",
+   "topic": "wish",
+   "tags": [
+    "wish"
+   ],
+   "q": "I wish I ___ more carefully before signing.",
+   "options": [
+    "read",
+    "had read",
+    "have read",
+    "would read"
+   ],
+   "answer": 1,
+   "explain": "Regret about the past: wish + had + participle."
+  },
+  {
+   "id": "g_b2_07",
+   "level": "B2",
+   "topic": "participle-clauses",
+   "tags": [
+    "participle"
+   ],
+   "q": "___ the documents, she called the client.",
+   "options": [
+    "Having reviewed",
+    "Reviewing having",
+    "Reviewed",
+    "To review"
+   ],
+   "answer": 0,
+   "explain": "Perfect participle clause: Having + past participle."
+  },
+  {
+   "id": "g_b2_08",
+   "level": "B2",
+   "topic": "articles-advanced",
+   "tags": [
+    "article"
+   ],
+   "q": "___ law is a demanding profession.",
+   "options": [
+    "A",
+    "The",
+    "—",
+    "An"
+   ],
+   "answer": 2,
+   "explain": "No article for a subject or field in general: Law is…"
+  },
+  {
+   "id": "g_b2_09",
+   "level": "B2",
+   "topic": "prepositions-dependent",
+   "tags": [
+    "preposition"
+   ],
+   "q": "The decision depends ___ the board.",
+   "options": [
+    "of",
+    "on",
+    "from",
+    "in"
+   ],
+   "answer": 1,
+   "explain": "depend on."
+  },
+  {
+   "id": "g_b2_10",
+   "level": "B2",
+   "topic": "register",
+   "tags": [
+    "register"
+   ],
+   "q": "Which sentence is most appropriate in a formal letter?",
+   "options": [
+    "I wanna ask about the contract.",
+    "I am writing to enquire about the contract.",
+    "Hey, quick question about the contract.",
+    "Tell me about the contract."
+   ],
+   "answer": 1,
+   "explain": "Formal register: “I am writing to enquire…”"
+  },
+  {
+   "id": "g_b2_11",
+   "level": "B2",
+   "topic": "causative",
+   "tags": [
+    "causative"
+   ],
+   "q": "We had the contract ___ by an external lawyer.",
+   "options": [
+    "review",
+    "reviewed",
+    "reviewing",
+    "to review"
+   ],
+   "answer": 1,
+   "explain": "have something done: had the contract reviewed."
+  },
+  {
+   "id": "g_b2_12",
+   "level": "B2",
+   "topic": "hedging",
+   "tags": [
+    "register",
+    "modal"
+   ],
+   "q": "In a professional email, which is the best way to soften a refusal?",
+   "options": [
+    "No.",
+    "That is impossible.",
+    "I am afraid we are not in a position to agree to that.",
+    "You are wrong."
+   ],
+   "answer": 2,
+   "explain": "Hedged refusal, formal and polite."
+  },
+  {
+   "id": "g_b2_13",
+   "level": "B2",
+   "topic": "relative-clauses",
+   "tags": [
+    "relative"
+   ],
+   "q": "The clause, ___ wording was unclear, caused the dispute.",
+   "options": [
+    "which",
+    "that",
+    "whose",
+    "who"
+   ],
+   "answer": 2,
+   "explain": "whose + noun for possession."
+  },
+  {
+   "id": "g_b2_14",
+   "level": "B2",
+   "topic": "cohesion",
+   "tags": [
+    "linking"
+   ],
+   "q": "The report was late. ___ , the client accepted it.",
+   "options": [
+    "Nevertheless",
+    "Therefore",
+    "Moreover",
+    "Meanwhile"
+   ],
+   "answer": 0,
+   "explain": "Contrast: Nevertheless."
+  },
+  {
+   "id": "g_b2_15",
+   "level": "B2",
+   "topic": "cleft",
+   "tags": [
+    "word-order"
+   ],
+   "q": "It was the missing signature ___ delayed the payment.",
+   "options": [
+    "which",
+    "that",
+    "what",
+    "who"
+   ],
+   "answer": 1,
+   "explain": "Cleft sentence: It was X that…"
+  },
+  {
+   "id": "g_c1_01",
+   "level": "C1",
+   "topic": "subjunctive",
+   "tags": [
+    "subjunctive",
+    "register"
+   ],
+   "q": "The board recommended that the policy ___ reviewed annually.",
+   "options": [
+    "is",
+    "be",
+    "was",
+    "will be"
+   ],
+   "answer": 1,
+   "explain": "Mandative subjunctive: recommended that it be reviewed."
+  },
+  {
+   "id": "g_c1_02",
+   "level": "C1",
+   "topic": "inversion",
+   "tags": [
+    "inversion"
+   ],
+   "q": "Not only ___ the deadline, but the report was also incomplete.",
+   "options": [
+    "they missed",
+    "did they miss",
+    "they did miss",
+    "missed they"
+   ],
+   "answer": 1,
+   "explain": "After “not only”, invert: did they miss."
+  },
+  {
+   "id": "g_c1_03",
+   "level": "C1",
+   "topic": "nominalisation",
+   "tags": [
+    "register"
+   ],
+   "q": "Which is the most formal version?",
+   "options": [
+    "They decided quickly and it helped.",
+    "The speed of their decision contributed to the outcome.",
+    "They were quick, so it was good.",
+    "Their deciding fast helped a lot."
+   ],
+   "answer": 1,
+   "explain": "Nominalisation raises the register."
+  },
+  {
+   "id": "g_c1_04",
+   "level": "C1",
+   "topic": "concession",
+   "tags": [
+    "linking"
+   ],
+   "q": "___ the wording is ambiguous, the clause is enforceable.",
+   "options": [
+    "Although",
+    "Despite",
+    "However",
+    "Whereas"
+   ],
+   "answer": 0,
+   "explain": "Although + clause; despite + noun."
+  },
+  {
+   "id": "g_c1_05",
+   "level": "C1",
+   "topic": "distancing",
+   "tags": [
+    "register",
+    "modal"
+   ],
+   "q": "The report ___ that the delay was avoidable.",
+   "options": [
+    "appears to suggest",
+    "appears suggesting",
+    "seems suggest",
+    "appear suggest"
+   ],
+   "answer": 0,
+   "explain": "Distancing: appears to suggest."
+  },
+  {
+   "id": "g_c1_06",
+   "level": "C1",
+   "topic": "legal-conditionals",
+   "tags": [
+    "conditionals",
+    "register"
+   ],
+   "q": "The agreement shall terminate ___ either party gives ninety days’ notice.",
+   "options": [
+    "provided that",
+    "unless",
+    "in case",
+    "as if"
+   ],
+   "answer": 1,
+   "explain": "“unless” = if not; here: terminates if notice is given… note the direction: unless either party gives notice means it terminates only if notice is given."
+  },
+  {
+   "id": "g_c1_07",
+   "level": "C1",
+   "topic": "modal-perfect",
+   "tags": [
+    "modal",
+    "tense-past"
+   ],
+   "q": "The letter ___ arrived yesterday; it is dated today.",
+   "options": [
+    "must not have",
+    "cannot have",
+    "should not",
+    "need not"
+   ],
+   "answer": 1,
+   "explain": "Impossibility about the past: cannot have + participle."
+  },
+  {
+   "id": "g_c1_08",
+   "level": "C1",
+   "topic": "precision",
+   "tags": [
+    "register"
+   ],
+   "q": "Which wording avoids ambiguity?",
+   "options": [
+    "Payment will be made soon.",
+    "Payment shall be made within thirty (30) days of invoice.",
+    "Payment will be made as agreed.",
+    "Payment is expected promptly."
+   ],
+   "answer": 1,
+   "explain": "Precise time and reference: within 30 days of invoice."
+  },
+  {
+   "id": "g_c1_09",
+   "level": "C1",
+   "topic": "ellipsis",
+   "tags": [
+    "cohesion"
+   ],
+   "q": "Some clauses are enforceable; others ___ .",
+   "options": [
+    "are not",
+    "are not enforceable clauses",
+    "do not",
+    "not"
+   ],
+   "answer": 0,
+   "explain": "Ellipsis after an auxiliary: others are not (enforceable)."
+  },
+  {
+   "id": "g_c1_10",
+   "level": "C1",
+   "topic": "passive-reporting",
+   "tags": [
+    "passive",
+    "register"
+   ],
+   "q": "The defendant is understood ___ the country on 3 May.",
+   "options": [
+    "to have left",
+    "to leave",
+    "leaving",
+    "having left"
+   ],
+   "answer": 0,
+   "explain": "Passive reporting: is understood to have left."
+  },
+  {
+   "id": "g_c1_11",
+   "level": "C1",
+   "topic": "cohesion",
+   "tags": [
+    "linking"
+   ],
+   "q": "The delay was minor. ___ , it had a disproportionate effect on the schedule.",
+   "options": [
+    "Nonetheless",
+    "Likewise",
+    "Accordingly",
+    "In addition"
+   ],
+   "answer": 0,
+   "explain": "Contrast between minor cause and large effect: Nonetheless."
+  },
+  {
+   "id": "g_c1_12",
+   "level": "C1",
+   "topic": "register",
+   "tags": [
+    "register"
+   ],
+   "q": "Which is the most appropriate opening for a legal letter to an opposing firm?",
+   "options": [
+    "Hi, about the case…",
+    "We refer to your letter of 12 May 2026.",
+    "Just following up on this.",
+    "You wrote to us, so…"
+   ],
+   "answer": 1,
+   "explain": "Standard formal opening: “We refer to your letter of…”"
+  }
+ ]
+}

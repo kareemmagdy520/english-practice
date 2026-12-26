@@ -1,0 +1,256 @@
+{
+ "prompts": [
+  {
+   "id": "s_a1_1",
+   "mode": "Free talk",
+   "level": "A1",
+   "topic": "Daily life",
+   "title": "About me",
+   "prompt": "Talk about yourself: your name, your city, your work or study, and what you do in the evening.",
+   "seconds": 60,
+   "hints": [
+    "My name is…",
+    "I live in…",
+    "In the evening I…"
+   ]
+  },
+  {
+   "id": "s_a2_1",
+   "mode": "Daily life",
+   "level": "A2",
+   "topic": "Daily life",
+   "title": "Your last weekend",
+   "prompt": "Tell me what you did last weekend. Use the past: where you went, who you were with, what you ate.",
+   "seconds": 75,
+   "hints": [
+    "Last weekend I…",
+    "I went to…",
+    "We ate…"
+   ]
+  },
+  {
+   "id": "s_a2_2",
+   "mode": "Phone call",
+   "level": "A2",
+   "topic": "Work",
+   "title": "Booking an appointment",
+   "prompt": "Call a clinic and book an appointment for next week. Say who you are, ask for a time, and repeat the details back.",
+   "seconds": 60,
+   "hints": [
+    "I would like to book…",
+    "Is Thursday possible?",
+    "So that is…"
+   ]
+  },
+  {
+   "id": "s_a2_3",
+   "mode": "Daily life",
+   "level": "A2",
+   "topic": "Travel",
+   "title": "Asking for directions",
+   "prompt": "You are in a city you do not know. Ask a stranger how to get to the train station, then repeat the directions.",
+   "seconds": 60,
+   "hints": [
+    "Excuse me, how do I get to…?",
+    "Is it far?",
+    "So, straight and then…"
+   ]
+  },
+  {
+   "id": "s_b1_1",
+   "mode": "Job interview",
+   "level": "B1",
+   "topic": "Work",
+   "title": "Tell me about yourself",
+   "prompt": "Answer an interview question: tell me about yourself and why you want this job. Speak for about 90 seconds.",
+   "seconds": 90,
+   "hints": [
+    "I graduated in…",
+    "I have worked as…",
+    "I want this role because…"
+   ]
+  },
+  {
+   "id": "s_b1_2",
+   "mode": "Lawyer-client",
+   "level": "B1",
+   "topic": "Law",
+   "title": "First consultation",
+   "prompt": "A client says their landlord wants them to leave in two weeks. Ask three questions to understand the situation, and explain what you need to see.",
+   "seconds": 90,
+   "hints": [
+    "Do you have a written contract?",
+    "How did he tell you?",
+    "I need to see…"
+   ]
+  },
+  {
+   "id": "s_b1_3",
+   "mode": "Meeting",
+   "level": "B1",
+   "topic": "Business",
+   "title": "Giving an update",
+   "prompt": "In a team meeting, give a one-minute update on a task: what is done, what is blocked, and what you need.",
+   "seconds": 75,
+   "hints": [
+    "So far we have…",
+    "The problem is…",
+    "I need…"
+   ]
+  },
+  {
+   "id": "s_b1_4",
+   "mode": "Free talk",
+   "level": "B1",
+   "topic": "Opinion",
+   "title": "A film you recommend",
+   "prompt": "Recommend a film or series to a friend: what it is about, why you liked it, and who should watch it.",
+   "seconds": 90,
+   "hints": [
+    "It is about…",
+    "What I liked most…",
+    "You should watch it if…"
+   ]
+  },
+  {
+   "id": "s_b2_1",
+   "mode": "Negotiation",
+   "level": "B2",
+   "topic": "Business",
+   "title": "Asking for a better price",
+   "prompt": "You are buying a service worth 50,000 EGP. Ask for a lower price, give one reason, and offer something in return. Do not simply insist.",
+   "seconds": 120,
+   "hints": [
+    "I appreciate the offer, however…",
+    "If you could…",
+    "In exchange, we could…"
+   ]
+  },
+  {
+   "id": "s_b2_2",
+   "mode": "Presentation",
+   "level": "B2",
+   "topic": "Business",
+   "title": "Two-minute proposal",
+   "prompt": "Present a short proposal to your manager: the problem, your solution, the cost, and the benefit. Structure it clearly.",
+   "seconds": 120,
+   "hints": [
+    "The problem we have is…",
+    "I propose…",
+    "The cost is… and the benefit is…"
+   ]
+  },
+  {
+   "id": "s_b2_3",
+   "mode": "Debate",
+   "level": "B2",
+   "topic": "Technology",
+   "title": "AI in your profession",
+   "prompt": "Argue for or against this statement: AI will replace most junior legal work within ten years. Give two arguments and answer one objection.",
+   "seconds": 120,
+   "hints": [
+    "I would argue that…",
+    "On the other hand…",
+    "Someone might say… but…"
+   ]
+  },
+  {
+   "id": "s_b2_4",
+   "mode": "Client meeting",
+   "level": "B2",
+   "topic": "Law",
+   "title": "Explaining a delay",
+   "prompt": "A client is angry that their case was postponed. Explain the reason calmly, apologise without admitting fault, and give a new plan.",
+   "seconds": 120,
+   "hints": [
+    "I understand your frustration…",
+    "The reason for the delay is…",
+    "What I will do now is…"
+   ]
+  },
+  {
+   "id": "s_c1_1",
+   "mode": "Debate",
+   "level": "C1",
+   "topic": "Law",
+   "title": "Justice and speed",
+   "prompt": "Argue this position: a legal system that is slow but careful is better than one that is fast but less accurate. Acknowledge the strongest opposing point.",
+   "seconds": 150,
+   "hints": [
+    "The central question is…",
+    "The counter-argument is…",
+    "Nevertheless…"
+   ]
+  },
+  {
+   "id": "s_c1_2",
+   "mode": "Presentation",
+   "level": "C1",
+   "topic": "Business",
+   "title": "Recommending a trade-off",
+   "prompt": "Recommend one of two options to a board, naming the trade-off you accept and the risk you are taking. Be concise and precise.",
+   "seconds": 150,
+   "hints": [
+    "The criterion that matters most is…",
+    "We accept the risk that…",
+    "My recommendation is…"
+   ]
+  },
+  {
+   "id": "s_a1_2",
+   "mode": "Free talk",
+   "level": "A1",
+   "topic": "Food",
+   "title": "What you eat",
+   "prompt": "Talk about food you like and food you do not like. Say what you eat in the morning.",
+   "seconds": 45,
+   "hints": [
+    "I like…",
+    "I do not like…",
+    "In the morning I eat…"
+   ]
+  },
+  {
+   "id": "s_a2_4",
+   "mode": "Daily life",
+   "level": "A2",
+   "topic": "Shopping",
+   "title": "Returning an item",
+   "prompt": "You bought a shirt and it is too small. Explain the problem to the shop assistant and ask for a bigger size or your money back.",
+   "seconds": 60,
+   "hints": [
+    "I bought this yesterday…",
+    "It is too small…",
+    "Can I…?"
+   ]
+  },
+  {
+   "id": "s_b1_5",
+   "mode": "Job interview",
+   "level": "B1",
+   "topic": "Work",
+   "title": "A time you failed",
+   "prompt": "Answer: tell me about a time something went wrong at work. Say what happened, what you changed, and what the result was.",
+   "seconds": 90,
+   "hints": [
+    "It was…",
+    "What went wrong was…",
+    "After that I…"
+   ]
+  },
+  {
+   "id": "s_b2_5",
+   "mode": "Phone call",
+   "level": "B2",
+   "topic": "Business",
+   "title": "Chasing a late payment",
+   "prompt": "Call a client whose invoice is 30 days late. Be firm but keep the relationship: state the facts, ask for a date, and offer one option.",
+   "seconds": 120,
+   "hints": [
+    "I am calling regarding…",
+    "Could you confirm a date…",
+    "One option would be…"
+   ]
+  }
+ ]
+}

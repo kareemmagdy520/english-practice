@@ -1,0 +1,289 @@
+{
+ "prompts": [
+  {
+   "id": "w_a2_1",
+   "level": "A2",
+   "topic": "Daily life",
+   "type": "paragraph",
+   "title": "Your normal day",
+   "prompt": "Write 60–90 words about a normal day in your life. Say what time you get up, what you do in the morning, and what you do in the evening.",
+   "minWords": 60,
+   "maxWords": 110,
+   "checklist": [
+    "Use the present simple",
+    "Use at least three time expressions (at, in the morning, after)",
+    "One sentence about the evening"
+   ]
+  },
+  {
+   "id": "w_a2_2",
+   "level": "A2",
+   "topic": "Work",
+   "type": "email",
+   "title": "Asking for a day off",
+   "prompt": "Write a short email to your manager asking for one day off next week. Say which day, why, and what you will finish before you go. 50–80 words.",
+   "minWords": 50,
+   "maxWords": 100,
+   "checklist": [
+    "A greeting",
+    "The reason for writing in the first sentence",
+    "The day you want",
+    "A closing line"
+   ],
+   "model": "Dear Mr Hassan,\nI am writing to ask for one day off next Tuesday, 3 March. I have a medical appointment that cannot be moved.\nI will finish the client file and send the draft report before Monday evening, so nothing will be delayed.\nThank you for considering my request.\nBest regards,\nKarim"
+  },
+  {
+   "id": "w_a2_3",
+   "level": "A2",
+   "topic": "Travel",
+   "type": "description",
+   "title": "A place you visited",
+   "prompt": "Describe a place you visited last year. Where was it, who was with you, what did you do, and what did you like most? 70–100 words.",
+   "minWords": 70,
+   "maxWords": 120,
+   "checklist": [
+    "Use the past simple",
+    "Say where and with whom",
+    "Give one reason you liked it"
+   ]
+  },
+  {
+   "id": "w_a2_4",
+   "level": "A2",
+   "topic": "Daily life",
+   "type": "sentence",
+   "title": "Five sentences about yesterday",
+   "prompt": "Write five separate sentences about what you did yesterday. Each sentence must be at least six words long and in the past.",
+   "minWords": 30,
+   "maxWords": 80,
+   "checklist": [
+    "Five sentences",
+    "Past simple verbs",
+    "No Arabic words"
+   ]
+  },
+  {
+   "id": "w_b1_1",
+   "level": "B1",
+   "topic": "Law",
+   "type": "email",
+   "title": "Replying to a client",
+   "prompt": "A client emailed to ask why their case was postponed. Write a professional reply: explain the reason briefly, say what happens next, and give a date for your next update. 90–130 words.",
+   "minWords": 90,
+   "maxWords": 150,
+   "checklist": [
+    "A formal greeting",
+    "An apology or acknowledgement",
+    "The reason",
+    "What happens next",
+    "A date for the next update",
+    "A formal closing"
+   ]
+  },
+  {
+   "id": "w_b1_2",
+   "level": "B1",
+   "topic": "Business",
+   "type": "email",
+   "title": "Declining a request politely",
+   "prompt": "A supplier asks you to accept a ten percent price increase starting next month. Write an email refusing politely, giving two reasons, and offering an alternative. 90–130 words.",
+   "minWords": 90,
+   "maxWords": 150,
+   "checklist": [
+    "Refusal is clear but polite",
+    "Two reasons",
+    "One alternative",
+    "No aggressive language"
+   ]
+  },
+  {
+   "id": "w_b1_3",
+   "level": "B1",
+   "topic": "Opinion",
+   "type": "opinion",
+   "title": "Working from home",
+   "prompt": "Some people say lawyers work better in an office than from home. Do you agree? Write 100–140 words with your opinion and two reasons.",
+   "minWords": 100,
+   "maxWords": 160,
+   "checklist": [
+    "A clear opinion in the first two sentences",
+    "Two reasons",
+    "One example",
+    "A concluding sentence"
+   ]
+  },
+  {
+   "id": "w_b1_4",
+   "level": "B1",
+   "topic": "Study",
+   "type": "paragraph",
+   "title": "How you practise English",
+   "prompt": "Describe how you practise English now. What works, what does not, and what you will change next month? 90–130 words.",
+   "minWords": 90,
+   "maxWords": 150,
+   "checklist": [
+    "Present simple for habits",
+    "One comparison (better than, more useful than)",
+    "A future plan (will / going to)"
+   ]
+  },
+  {
+   "id": "w_b2_1",
+   "level": "B2",
+   "topic": "Law",
+   "type": "legal-letter",
+   "title": "Letter before action",
+   "prompt": "A client has not been paid 40,000 EGP for work completed in November. Write a formal letter before action to the debtor: state the facts, the amount, the contractual basis, and a deadline before legal proceedings. 140–200 words.",
+   "minWords": 140,
+   "maxWords": 230,
+   "checklist": [
+    "Reference to the contract or agreement",
+    "The exact amount",
+    "A clear deadline",
+    "A statement of intended action",
+    "Formal register throughout"
+   ]
+  },
+  {
+   "id": "w_b2_2",
+   "level": "B2",
+   "topic": "Business",
+   "type": "report",
+   "title": "Short internal report",
+   "prompt": "Write a short report for your manager about a delay in a project. Include: what was delayed, why, the effect, and what you recommend. Use headings if useful. 150–200 words.",
+   "minWords": 150,
+   "maxWords": 230,
+   "checklist": [
+    "A factual tone",
+    "Cause and effect",
+    "A recommendation",
+    "No blame language"
+   ]
+  },
+  {
+   "id": "w_b2_3",
+   "level": "B2",
+   "topic": "Opinion",
+   "type": "opinion",
+   "title": "AI and legal work",
+   "prompt": "Some firms now use AI to draft first versions of contracts. Discuss the advantages and the risks, and give your own conclusion. 160–220 words.",
+   "minWords": 160,
+   "maxWords": 250,
+   "checklist": [
+    "Two advantages",
+    "Two risks",
+    "A conclusion",
+    "Linking words (however, therefore, in contrast)"
+   ]
+  },
+  {
+   "id": "w_b2_4",
+   "level": "B2",
+   "topic": "Work",
+   "type": "email",
+   "title": "Negotiating a deadline",
+   "prompt": "A client wants a report in three days. You need seven. Write an email that protects the quality of the work and keeps the client: explain the constraint, offer two options, and ask them to choose. 130–180 words.",
+   "minWords": 130,
+   "maxWords": 200,
+   "checklist": [
+    "Acknowledges the client's need",
+    "Explains the constraint without excuses",
+    "Two clear options",
+    "A question that asks them to decide"
+   ]
+  },
+  {
+   "id": "w_c1_1",
+   "level": "C1",
+   "topic": "Law",
+   "type": "legal-letter",
+   "title": "Advising on a clause",
+   "prompt": "Write a short advice note to a client explaining why a limitation of liability clause in their contract may not protect them fully. Explain the risk, the likely interpretation, and one practical step. 180–240 words, formal register.",
+   "minWords": 180,
+   "maxWords": 280,
+   "checklist": [
+    "Precise legal vocabulary",
+    "Hedged predictions (may, is likely to)",
+    "A practical recommendation",
+    "No absolute claims"
+   ]
+  },
+  {
+   "id": "w_c1_2",
+   "level": "C1",
+   "topic": "Business",
+   "type": "report",
+   "title": "Recommendation with trade-offs",
+   "prompt": "Your firm must choose between two software systems. Write a short recommendation: criteria, comparison, the trade-off you accept, and the decision. 200–260 words.",
+   "minWords": 200,
+   "maxWords": 300,
+   "checklist": [
+    "Explicit criteria",
+    "Comparison of both options",
+    "A named trade-off",
+    "A decision, not a summary"
+   ]
+  },
+  {
+   "id": "w_a1_1",
+   "level": "A1",
+   "topic": "Daily life",
+   "type": "sentence",
+   "title": "Introduce yourself",
+   "prompt": "Write four sentences about yourself: your name, your work or study, your city, and one thing you like.",
+   "minWords": 20,
+   "maxWords": 60,
+   "checklist": [
+    "Four sentences",
+    "Use am / is / are",
+    "No Arabic words"
+   ]
+  },
+  {
+   "id": "w_a1_2",
+   "level": "A1",
+   "topic": "Daily life",
+   "type": "sentence",
+   "title": "Things in your room",
+   "prompt": "Write five sentences with there is / there are about the room you are in.",
+   "minWords": 25,
+   "maxWords": 70,
+   "checklist": [
+    "Five sentences",
+    "there is / there are",
+    "One preposition of place (on, in, next to)"
+   ]
+  },
+  {
+   "id": "w_b1_5",
+   "level": "B1",
+   "topic": "Daily life",
+   "type": "diary",
+   "title": "A difficult day",
+   "prompt": "Write a diary entry about a difficult day: what happened, how you felt, and what you did about it. 100–140 words.",
+   "minWords": 100,
+   "maxWords": 160,
+   "checklist": [
+    "Past tenses",
+    "Feelings vocabulary",
+    "One thing you learned"
+   ]
+  },
+  {
+   "id": "w_b2_5",
+   "level": "B2",
+   "topic": "Technology",
+   "type": "opinion",
+   "title": "Phones and attention",
+   "prompt": "Write a short argument: does constant phone use damage our ability to concentrate? Take a position and defend it with two examples. 150–200 words.",
+   "minWords": 150,
+   "maxWords": 230,
+   "checklist": [
+    "A clear position",
+    "Two examples",
+    "A counter-argument acknowledged",
+    "A conclusion"
+   ]
+  }
+ ]
+}
