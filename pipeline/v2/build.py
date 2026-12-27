@@ -175,7 +175,12 @@ def main():
     items = {}
     def _bio_topic(it):
         """A life story is People, whatever category its source file carried."""
-        text = (it.get("text") or "").lower()
+        blob = it.get("text") or ""
+        if not blob and it.get("lines"):
+            blob = " ".join((l.get("text") or "") for l in it["lines"] if isinstance(l, dict))
+        if not blob and it.get("turns"):
+            blob = " ".join((t.get("text") or "") for t in it["turns"] if isinstance(t, dict))
+        text = blob.lower()
         title = (it.get("title") or "").strip()
         life = set(re.findall(r"\b(born|died|grew up|became|father|mother|family|parents|wife|husband|son|daughter|school|college|university)\b", text))
         years = len(re.findall(r"\b(1[5-9]\d\d|20[0-2]\d)\b", text))
@@ -183,7 +188,10 @@ def main():
         if (years >= 2 and re.search(r"\b(born|died|became)\b", text)) or (name_like and len(life) >= 2):
             return "People"
         return it.get("topic") or "Daily life"
-    for _it in read["reading"] + read.get("cloze", []):
+    _all_text = list(read["reading"]) + list(read.get("cloze", []))
+    for _k in ("listening", "writing"):
+        _all_text += list(rest.get(_k, []) or [])
+    for _it in _all_text:
         _t = _bio_topic(_it)
         if _t != _it.get("topic"):
             _it["topic"] = _t
@@ -303,8 +311,14 @@ def main():
     lib.write_json(os.path.join(OUT, "stories.json"), {"stories": stories_out[:400]})
 
     _vl = {lv: sum(1 for w in vocab_words if w.get("level") == lv) for lv in lib.LEVELS}
-    version = hashlib.sha1(json.dumps({"counts": {t: v["count"] for t, v in types.items()}, "vocab": _vl},
-                                      sort_keys=True).encode()).hexdigest()[:12]
+    _files = []
+    for _root, _dirs, _names in os.walk(OUT):
+        for _n in sorted(_names):
+            if _n.endswith(".json"):
+                _p = os.path.join(_root, _n)
+                _files.append((os.path.relpath(_p, OUT), os.path.getsize(_p)))
+    version = hashlib.sha1(json.dumps({"counts": {t: v["count"] for t, v in types.items()}, "vocab": _vl,
+                                       "files": sorted(_files)}, sort_keys=True).encode()).hexdigest()[:12]
     manifest = {
         "version": "v4-" + version,
         "generated": lib_now(),
