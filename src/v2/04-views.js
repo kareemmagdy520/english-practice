@@ -232,7 +232,7 @@ async function v2Library(root, typeId) {
       el("div", { class: "section-label" }, "Library"),
       el("h1", { style: "font-size:1.3rem" }, "Every kind of practice"),
       el("p", { class: "tiny faint" }, ((await cx2.totals()) || {}).activities + " activities in the library across four levels"),
-      el("p", { class: "small muted" }, "Sixteen types. The session mixes them; here you can pick one.")));
+      el("p", { class: "small muted" }, Object.keys(types).length + " types. The session mixes them; here you can pick one.")));
     for (const [id, meta] of Object.entries(types)) {
       const lvls = Object.keys(meta.levels || {}).sort((a, b) => PATH_LEVELS.indexOf(a) - PATH_LEVELS.indexOf(b));
       const locked = !lvls.some((l) => open.includes(l));

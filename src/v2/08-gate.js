@@ -265,6 +265,9 @@ async function v2UpgradeTest(root) {
     return;
   }
   /* build the test */
+  root.innerHTML = "";
+  root.append(el("div", { class: "card stack" }, el("div", { class: "section-label" }, "Promotion test"),
+    el("div", { class: "small muted" }, "Building " + PROMO.skills.length * PROMO.perSkill + " questions at " + lv + " and " + target + "\u2026")));
   const items = [];
   for (const skill of PROMO.skills) {
     const type = PROMO.typeFor[skill];

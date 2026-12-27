@@ -84,6 +84,8 @@ async function v2Exam(root) {
     const it = await cx2.pick(t, lv, { exclude: items.map((x) => x.item && x.item.id) });
     if (it) items.push({ type: t, item: t === "reading" ? Object.assign({}, it, { questions: (it.questions || []).slice(0, 1) }) : it });
   }
+  root.innerHTML = "";
+  root.append(el("div", { class: "card stack" }, el("div", { class: "section-label" }, "Weekly exam"), el("div", { class: "small muted" }, "Picking " + items.length + " questions at " + lv + "\u2026")));
   const store = (await db.get("meta", "exams")) || { k: "exams", v: [] };
   const last = store.v.length ? store.v[store.v.length - 1] : null;
   let i = 0, correct = 0, total = 0;
@@ -181,7 +183,7 @@ async function v2AudioMode(root) {
   root.append(el("div", { class: "card stack" },
     el("div", { class: "section-label" }, "Hands free"),
     el("h1", { style: "font-size:1.25rem" }, "Listen while you move"),
-    el("div", { class: "small muted" }, "Eight items at your level play one after another. The lock screen shows what is playing; the next button on your headphones moves on."),
+    el("div", { class: "small muted" }, "Eight items at your level play one after another with the voice built into your browser. The lock screen shows what is playing; the next button on your headphones moves on."),
     el("div", { class: "row wrap", style: "gap:8px" }, btn, nextBtn, stopBtn), status),
     nowBox,
     el("div", { class: "card stack" }, sectionTitle("Queue"),
