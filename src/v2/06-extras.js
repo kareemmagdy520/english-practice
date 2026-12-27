@@ -77,6 +77,9 @@ async function v2Report(root) {
 /* ---------- weekly mini exam ---------- */
 async function v2Exam(root) {
   const lv = await currentLevel();
+  root.innerHTML = "";
+  root.append(el("div", { class: "card stack" }, el("div", { class: "section-label" }, "Weekly exam"),
+    el("div", { class: "small muted" }, "Picking twenty questions at " + lv + "\u2026")));
   const types = ["grammar", "vgap", "reading", "lcloze", "dictation", "order", "cloze", "listening"];
   const items = [];
   for (let i = 0; i < 20; i++) {
@@ -84,8 +87,6 @@ async function v2Exam(root) {
     const it = await cx2.pick(t, lv, { exclude: items.map((x) => x.item && x.item.id) });
     if (it) items.push({ type: t, item: t === "reading" ? Object.assign({}, it, { questions: (it.questions || []).slice(0, 1) }) : it });
   }
-  root.innerHTML = "";
-  root.append(el("div", { class: "card stack" }, el("div", { class: "section-label" }, "Weekly exam"), el("div", { class: "small muted" }, "Picking " + items.length + " questions at " + lv + "\u2026")));
   const store = (await db.get("meta", "exams")) || { k: "exams", v: [] };
   const last = store.v.length ? store.v[store.v.length - 1] : null;
   let i = 0, correct = 0, total = 0;
