@@ -1,4 +1,4 @@
-const CACHE = 'engp-shell-v5';
+const CACHE = 'engp-shell-v6';
 const SHELL = [
   './',
   './index.html',
@@ -38,6 +38,21 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== location.origin) return;
+
+  /* the manifest decides which content version the app asks for, so it is
+     always read from the network first and only falls back to the cache */
+  if (url.pathname.endsWith('/content/index.json')) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
+          return response;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
 
   if (url.pathname.indexOf('/content/') !== -1) {
     event.respondWith(
