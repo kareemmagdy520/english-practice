@@ -1740,8 +1740,8 @@
     return voices;
   }
   function englishVoices() {
-    if (!voices.length) initVoices();
-    return voices;
+    if (!Array.isArray(voices) || !voices.length) initVoices();
+    return Array.isArray(voices) ? voices : [];
   }
   function ttsAvailable() {
     return "speechSynthesis" in window;
@@ -1759,27 +1759,82 @@
     const pool = list.filter((v) => !genderHint || (genderHint === "female" ? /female|samantha|karen|serena|zira|susan|fiona|moira/i.test(v.name) : /male|daniel|alex|david|george|fred|arthur/i.test(v.name)));
     return pool[0] || list[0];
   }
+  /* Speech: the app ships no recorded audio, it speaks with the browser voice.
+     iOS and Safari need the pipeline unlocked by a real tap, short utterances
+     (long text is cut off) and a resumed engine after a cancel. */
+  var ttsUnlocked = false;
+  var ttsWarned = false;
+  function ttsWarn() {
+    if (ttsWarned) return;
+    ttsWarned = true;
+    try { if (window.__APP && window.__APP.toast) window.__APP.toast("Audio did not start. Check the silent switch and tap Play again."); } catch (e) {}
+  }
+  function unlockTts() {
+    if (ttsUnlocked || !("speechSynthesis" in window)) return;
+    ttsUnlocked = true;
+    try {
+      const u = new SpeechSynthesisUtterance(" ");
+      u.volume = 0;
+      u.rate = 1;
+      window.speechSynthesis.speak(u);
+      window.speechSynthesis.resume();
+    } catch (e) {}
+  }
+  try { document.addEventListener("pointerdown", unlockTts, { passive: true }); } catch (e) {}
+  try { document.addEventListener("touchend", unlockTts, { passive: true }); } catch (e) {}
+  function speakChunks(text) {
+    const t = String(text == null ? "" : text).replace(/\s+/g, " ").trim();
+    if (!t) return [];
+    if (t.length <= 170) return [t];
+    const out = [];
+    let buf = "";
+    for (const part of t.split(/(?<=[.!?])\s+/)) {
+      const joined = buf ? buf + " " + part : part;
+      if (joined.length <= 170) { buf = joined; continue; }
+      if (buf) out.push(buf);
+      let rest = part;
+      while (rest.length > 170) {
+        let cut = rest.lastIndexOf(" ", 170);
+        if (cut < 60) cut = 170;
+        out.push(rest.slice(0, cut));
+        rest = rest.slice(cut).trim();
+      }
+      buf = rest;
+    }
+    if (buf) out.push(buf);
+    return out;
+  }
   function speak(text, { rate = 0.95, voiceURI = "", onEnd = null, onStart = null, pitch = 1 } = {}) {
-    if (!("speechSynthesis" in window)) return null;
-    stop();
-    const u = new SpeechSynthesisUtterance(text);
+    if (!("speechSynthesis" in window)) { ttsWarn(); return null; }
+    unlockTts();
+    const parts = speakChunks(text);
+    if (!parts.length) return null;
     const v = pickVoice(voiceURI);
-    if (v) u.voice = v;
-    u.rate = Math.max(0.5, Math.min(1.5, rate));
-    u.pitch = pitch;
-    u.lang = v ? v.lang : "en-US";
-    u.onend = () => {
-      currentUtt = null;
-      if (onEnd) onEnd();
+    try {
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel();
+    } catch (e) {}
+    try { window.speechSynthesis.resume(); } catch (e) {}
+    let i = 0;
+    let started = false;
+    const watchdog = setTimeout(() => { if (!started) ttsWarn(); }, 1600);
+    const next = () => {
+      if (i >= parts.length) { clearTimeout(watchdog); currentUtt = null; if (onEnd) onEnd(); return; }
+      const u = new SpeechSynthesisUtterance(parts[i++]);
+      if (v) u.voice = v;
+      u.rate = Math.max(0.5, Math.min(1.5, rate));
+      u.pitch = pitch;
+      u.lang = v ? v.lang : "en-US";
+      u.onstart = () => { started = true; clearTimeout(watchdog); if (onStart) onStart(); };
+      u.onend = next;
+      u.onerror = (e) => {
+        if (e && (e.error === "interrupted" || e.error === "canceled")) return;
+        clearTimeout(watchdog); ttsWarn(); currentUtt = null; if (onEnd) onEnd();
+      };
+      currentUtt = u;
+      try { window.speechSynthesis.speak(u); } catch (err) { clearTimeout(watchdog); ttsWarn(); currentUtt = null; if (onEnd) onEnd(); }
     };
-    u.onerror = () => {
-      currentUtt = null;
-      if (onEnd) onEnd();
-    };
-    if (onStart) u.onstart = onStart;
-    currentUtt = u;
-    window.speechSynthesis.speak(u);
-    return u;
+    next();
+    return { text: parts.join(" ") };
   }
   function stop() {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -1847,7 +1902,7 @@
       hasTranscript: words.length > 0
     };
   }
-  var voices, ready, currentUtt, Recognizer;
+  var voices = [], ready, currentUtt, Recognizer;
   var init_speech = __esm({
     "js/speech.js"() {
       voices = [];

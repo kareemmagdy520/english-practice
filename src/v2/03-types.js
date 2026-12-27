@@ -272,8 +272,12 @@ async function v2Listening(root, item, done) {
     row.append(v2Wrap(l.text, l.text, item.level));
     transcript.append(row);
   }
+  const noVoice = !(window.speechSynthesis && typeof speak === "function");
+  if (noVoice) transcript.open = true;
   root.append(v2Card(v2Pills(item, el("span", { class: "tiny faint" }, "\u2248" + (item.minutes || 2) + " min")),
-    el("h2", { style: "font-size:1.2rem" }, item.title || "Listening"), btn, status, transcript));
+    el("h2", { style: "font-size:1.2rem" }, item.title || "Listening"), btn, status,
+    noVoice ? el("div", { class: "small muted" }, "This browser has no speech voice, so the transcript is open. Read it and answer.") : null,
+    transcript));
   let correct = 0;
   const qs = item.questions || [];
   for (let i = 0; i < qs.length; i++) {
