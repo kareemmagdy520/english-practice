@@ -250,7 +250,20 @@ mark.err{background:var(--bad-soft); color:var(--bad); border-radius:4px; paddin
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </div>
 <script>
+
+/* ==== app.js ==== */
+
 (() => {
+  function sourceLine(item) {
+    const s = item && item.source;
+    if (!s || !(s.title || s.attribution)) return el("span", { style: "display:none" });
+    const text = s.attribution || [s.title, s.author, s.license].filter(Boolean).join(" \xB7 ");
+    const row = el("div", { class: "tiny faint" }, "Source: " + text);
+    if (s.url) {
+      row.append(" ", el("a", { href: s.url, target: "_blank", rel: "noopener", class: "tiny" }, "open original"));
+    }
+    return row;
+  }
   var __defProp = Object.defineProperty;
   var __getOwnPropNames = Object.getOwnPropertyNames;
   var __esm = (fn, res, err) => function __init() {
@@ -301,7 +314,7 @@ mark.err{background:var(--bad-soft); color:var(--bad); border-radius:4px; paddin
   var init_db = __esm({
     "js/db.js"() {
       DB_NAME = "engp";
-      DB_VER = 2;
+      DB_VER = 3;
       STORES = {
         meta: { keyPath: "k" },
         profiles: { keyPath: "id" },
@@ -315,7 +328,9 @@ mark.err{background:var(--bad-soft); color:var(--bad); border-radius:4px; paddin
         writing: { keyPath: "id", idx: [["byProfileTs", ["profileId", "ts"]]] },
         speaking: { keyPath: "id", idx: [["byProfileTs", ["profileId", "ts"]]] },
         levelHistory: { keyPath: "id", idx: [["byProfileTs", ["profileId", "ts"]]] },
-        content: { keyPath: "path" }
+        content: { keyPath: "path" },
+        chunks: { keyPath: "id", idx: [["byDue", ["due"]]] },
+        errors: { keyPath: "id" }
       };
       _db = null;
       reqP = (r) => new Promise((res, rej) => {
@@ -1863,6 +1878,7 @@ mark.err{background:var(--bad-soft); color:var(--bad); border-radius:4px; paddin
         el("span", { class: "tiny faint" }, "Tap an underlined word")
       ),
       el("h2", { style: "font-size:1.3rem" }, passage.title),
+      sourceLine(passage),
       passageEl
     ));
     if (passage.glossary && passage.glossary.length) {
@@ -2191,6 +2207,7 @@ mark.err{background:var(--bad-soft); color:var(--bad); border-radius:4px; paddin
         el("div", { class: "row", style: "gap:6px" }, rateSel, showTranscript)
       ),
       el("h2", { style: "font-size:1.25rem" }, script.title),
+      sourceLine(script),
       el("p", { class: "small muted" }, "Listen first without reading. Play it twice if you need to, then answer the questions."),
       el("div", { class: "row", style: "gap:10px;flex-wrap:wrap" }, playBtn, stopBtn, lineLabel),
       status,
@@ -4918,7 +4935,8 @@ mark.err{background:var(--bad-soft); color:var(--bad); border-radius:4px; paddin
       if (a.dataset.tab === tabKey) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     }
-    backBtn.hidden = !(params.back === "1");
+    backBtn.hidden = !(params.back === "1") || ["home", "practice", "run", "path", "library", "vocab", "progress", "profile", "settings"].includes(name);
+    backBtn.style.display = backBtn.hidden ? "none" : "";
     viewEl.innerHTML = "";
     window.scrollTo(0, 0);
     try {
@@ -4952,6 +4970,16 @@ mark.err{background:var(--bad-soft); color:var(--bad); border-radius:4px; paddin
     state.offline = true;
     document.getElementById("offline-pill").hidden = false;
   });
+  /* Bridge for the v2 learning layer: everything the new screens need,
+     taken from the scope that actually owns it. */
+  try {
+    window.__APP = Object.assign({}, store_exports, speech_exports, {
+      el: el, toast: toast, state: state, ROUTES: ROUTES, TAB_FOR: TAB_FOR,
+      openDb: openDb, icon: icon, lvIdx: lvIdx, lvAt: lvAt, LEVELS: LEVELS,
+      SKILLS: SKILLS, SKILL: SKILL, shuffle: shuffle, now: now, uid: uid,
+      DAY: DAY, startOfDay: startOfDay, applyTheme: applyTheme
+    });
+  } catch (e) { console.warn("bridge", e && e.message); }
   async function boot() {
     await openDb();
     await initState();
@@ -4971,6 +4999,3044 @@ mark.err{background:var(--bad-soft); color:var(--bad); border-radius:4px; paddin
   }
   boot();
 })();
+
+
+
+/* ==== v2/00-boot.js ==== */
+/* v2 layer bootstrap: the app's own utilities, or local equivalents where the
+   old bundle keeps them private. Loaded before the other v2 modules. */
+var APP = window.__APP || {};
+var el = APP.el || function (tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on") && typeof v === "function") n.addEventListener(k.slice(2), v);
+    else if (k === "html") n.innerHTML = v;
+    else n.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) n.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return n;
+};
+var toast = APP.toast || function (msg) { console.log(msg); };
+var state = APP.state;
+var now = APP.now || (() => Date.now());
+var DAY = APP.DAY || 86400000;
+var uid = APP.uid || ((p) => (p || "") + Math.random().toString(36).slice(2));
+var shuffle = APP.shuffle || ((a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; });
+var LEVELS = APP.LEVELS || ["A2", "B1", "B2", "C1"];
+var SKILLS = APP.SKILLS || [
+  { id: "listening", name: "Listening", icon: "listening" },
+  { id: "reading", name: "Reading", icon: "reading" },
+  { id: "writing", name: "Writing", icon: "writing" },
+  { id: "speaking", name: "Speaking", icon: "speaking" },
+  { id: "grammar", name: "Grammar", icon: "grammar" },
+  { id: "vocabulary", name: "Vocabulary", icon: "vocabulary" }
+];
+function lvIdx(lv) { return Math.max(0, PATH_LEVELS.indexOf(lv)); }
+function lvAt(i) { return PATH_LEVELS[Math.min(PATH_LEVELS.length - 1, Math.max(0, i))]; }
+function startOfDay() { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
+function cxNear(lv) { const i = lvIdx(lv); return [lvAt(i - 1), lvAt(i), lvAt(i + 1)].filter((v, k, a) => a.indexOf(v) === k); }
+
+/* the app's database, reached through its own opener (an IDBDatabase) */
+var __dbP = null;
+function v2db() { if (!__dbP) __dbP = window.__APP.openDb(); return __dbP; }
+function v2req(r) {
+  return new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+}
+var db = {
+  get: async (s, k) => v2req((await v2db()).transaction(s, "readonly").objectStore(s).get(k)),
+  put: async (s, v) => v2req((await v2db()).transaction(s, "readwrite").objectStore(s).put(v)),
+  del: async (s, k) => v2req((await v2db()).transaction(s, "readwrite").objectStore(s).delete(k)),
+  all: async (s) => v2req((await v2db()).transaction(s, "readonly").objectStore(s).getAll()),
+  byIndex: async (s, i, q) => v2req((await v2db()).transaction(s, "readonly").objectStore(s).index(i).getAll(q))
+};
+function appRoutes() { return (window.__APP && window.__APP.ROUTES) || []; }
+function appTabFor() { return (window.__APP && window.__APP.TAB_FOR) || {}; }
+async function v2Fetch(path) {
+  const res = await fetch(path, { cache: "no-cache" });
+  if (!res.ok) throw new Error("content " + path + " failed: " + res.status);
+  return res.json();
+}
+async function v2CacheGet(path) {
+  try { return await db.get("content", path); } catch (e) { return null; }
+}
+async function v2CachePut(path, json, version) {
+  try { await db.put("content", { path, json, version, ts: now() }); } catch (e) {}
+}
+var speak = (...a) => APP.speak(...a);
+var stop = (...a) => APP.stop && APP.stop(...a);
+var Recognizer = APP.Recognizer;
+function sttAvailable() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+function speakingMetrics(...a) { return APP.speakingMetrics(...a); }
+var recordAttempt = (...a) => APP.recordAttempt(...a);
+var recordEvent = (...a) => APP.recordEvent(...a);
+var saveResult = (...a) => APP.saveResult(...a);
+var saveAssessment = (...a) => APP.saveAssessment(...a);
+var applyAssessmentLevels = (...a) => APP.applyAssessmentLevels && APP.applyAssessmentLevels(...a);
+var allWords = (...a) => APP.allWords(...a);
+var addWord = (...a) => APP.addWord(...a);
+var gradeWord = (...a) => APP.gradeWord(...a);
+var dueWords = (...a) => APP.dueWords(...a);
+var attemptsSince = (...a) => APP.attemptsSince(...a);
+var createProfile = (...a) => APP.createProfile(...a);
+var setProfile = (...a) => APP.setProfile(...a);
+
+/* small UI pieces the old bundle keeps private */
+function sheet(node) {
+  const back = el("div", { class: "sheet-backdrop", onclick: (e) => { if (e.target === back) back.remove(); } },
+    el("div", { class: "sheet card" }, el("button", { class: "btn sm ghost", type: "button", onclick: () => back.remove() }, "Close"), node));
+  document.body.append(back);
+  return back;
+}
+function progressBar(value, max = 100) {
+  const pct = max ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
+  return el("div", { class: "bar" }, el("i", { style: "width:" + pct + "%" }));
+}
+function statTile(label, value, sub) {
+  return el("div", { class: "card flat tight stack-sm" },
+    el("div", { class: "section-label" }, label),
+    el("div", { style: "font-size:1.25rem;font-weight:650" }, value),
+    sub ? el("div", { class: "tiny faint" }, sub) : null);
+}
+function sectionTitle(text, right) {
+  return el("div", { class: "row-between" }, el("div", { class: "section-label" }, text), right || null);
+}
+/* a small rule-based writing check: only rules that are always right */
+function analyze(text) {
+  const clean = String(text || "");
+  const words = clean.trim() ? clean.trim().split(/\s+/) : [];
+  const sentences = clean.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean);
+  const issues = [];
+  const add = (m, s) => issues.push({ message: m, suggest: s || "" });
+  if (/\bi\b/.test(clean)) add("Write I with a capital letter.", clean.replace(/\bi\b/g, "I"));
+  if (/\s,|\s\./.test(clean)) add("No space before a comma or a full stop.");
+  if (/\s{2,}/.test(clean)) add("Double space: keep one.");
+  if (/\b(dont|cant|wont|isnt|didnt|doesnt|im|ive|id)\b/i.test(clean)) add("Apostrophe missing in a contraction.");
+  if (/\balot\b/i.test(clean)) add("Write a lot as two words.");
+  if (/\bmore better\b/i.test(clean)) add("more better: use better.");
+  if (/\bdiscuss about\b/i.test(clean)) add("discuss about: use discuss.");
+  if (/\bdepends of\b/i.test(clean)) add("depends of: use depends on.");
+  if (/\binformations\b|\badvices\b|\bequipments\b/i.test(clean)) add("These nouns have no plural form.");
+  if (/\bhe go\b|\bshe go\b|\bit go\b/i.test(clean)) add("Third person singular needs -s: he goes.");
+  if (/\bI am agree\b/i.test(clean)) add("I am agree: use I agree.");
+  if (/\bwent to home\b/i.test(clean)) add("go home takes no to.");
+  if (/\b(\w+) \1\b/i.test(clean)) add("A word is repeated twice.");
+  for (const s of sentences) if (/^[a-z]/.test(s)) add("A sentence starts with a small letter: " + s.slice(0, 24));
+  if (words.length && words.length < 25) add("This is short for the task. Add one more idea.");
+  return { words: words.length, sentences: sentences.length, issues };
+}
+async function todaySummary() {
+  const s = startOfDay();
+  const rows = (await attemptsSince(s)) || [];
+  return { activities: rows.length, minutes: 0, correct: rows.filter((r) => r.correct).length };
+}
+async function streak() {
+  const rows = (await attemptsSince(0)) || [];
+  const days = new Set(rows.map((r) => new Date(r.ts).toDateString()));
+  let n = 0;
+  const d = new Date();
+  for (;;) {
+    if (days.has(d.toDateString())) { n += 1; d.setDate(d.getDate() - 1); } else break;
+  }
+  return n;
+}
+
+/* ==== v2/01-content.js ==== */
+/* Content v4: compact manifest + one chunk file fetched on demand.
+   Nothing here loads the whole library: the manifest holds counts and the
+   path of every chunk, and a chunk holds at most 110 activities. */
+var CX2_BASE = "./content/";
+var cx2Idx = null;
+var cx2Cache = new Map();
+
+async function cx2Index() {
+  if (cx2Idx) return cx2Idx;
+  const path = CX2_BASE + "index.json";
+  try {
+    const fresh = await v2Fetch(path);
+    cx2Idx = fresh;
+    v2CachePut(path, fresh, fresh.version);
+    return fresh;
+  } catch (e) {
+    const hit = await v2CacheGet(path);
+    if (hit && hit.json) { cx2Idx = hit.json; return hit.json; }
+    throw e;
+  }
+}
+
+async function cx2Chunk(rel) {
+  if (cx2Cache.has(rel)) return cx2Cache.get(rel);
+  const index = await cx2Index();
+  const path = CX2_BASE + rel;
+  const hit = await v2CacheGet(path);
+  if (hit && hit.version === index.version) { cx2Cache.set(rel, hit.json); return hit.json; }
+  try {
+    const fresh = await v2Fetch(path);
+    cx2Cache.set(rel, fresh);
+    v2CachePut(path, fresh, index.version);
+    return fresh;
+  } catch (e) {
+    if (hit && hit.json) { cx2Cache.set(rel, hit.json); return hit.json; }
+    throw e;
+  }
+}
+
+var cx2 = {
+  async index() { return cx2Index(); },
+  async types() { return (await cx2Index()).types || {}; },
+  async type(id) { return (await cx2Index()).types[id] || null; },
+  async totals() { return (await cx2Index()).totals; },
+  async stories() {
+    const index = await cx2Index();
+    if (index.stories && index.stories.length) return index.stories;
+    try { return (await cx2Chunk("stories.json")).stories || []; } catch (e) { return []; }
+  },
+  /* Every chunk of a type at (or near) a level, as manifest rows. */
+  async chunks(type, level, { topics = null } = {}) {
+    const t = await cx2.type(type);
+    if (!t) return [];
+    let rows = (t.chunks || []).filter((c) => c.level === level);
+    if (!rows.length) {
+      const want = [level].concat(lvIdx(level) > 0 ? [lvAt(lvIdx(level) - 1)] : []);
+      rows = (t.chunks || []).filter((c) => want.includes(c.level));
+    }
+    if (!rows.length) rows = t.chunks || [];
+    if (topics && topics.length) {
+      const hit = rows.filter((c) => topics.includes(c.topic));
+      if (hit.length) rows = hit;
+    }
+    return rows;
+  },
+  /* One activity of a type at a level, from a random chunk of that level. */
+  async pick(type, level, { exclude = [], topics = null } = {}) {
+    const rows = await cx2.chunks(type, level, { topics });
+    if (!rows.length) return null;
+    const order = shuffle(rows.slice());
+    for (const row of order) {
+      const doc = await cx2Chunk(row.path);
+      const items = (doc.items || []).filter((it) => !exclude.includes(it.id));
+      if (!items.length) continue;
+      const near = items.filter((it) => it.level === level);
+      const pool = (near.length ? near : items).slice().sort((a, b) => (a.d || 0.5) - (b.d || 0.5));
+      const cut = Math.max(1, Math.ceil(pool.length / 2));
+      return pool[Math.floor(Math.random() * cut)];
+    }
+    return null;
+  },
+  async get(type, id) {
+    const t = await cx2.type(type);
+    if (!t) return null;
+    for (const row of t.chunks || []) {
+      if (row.ids && row.ids.indexOf(id) === -1) continue;
+      const doc = await cx2Chunk(row.path);
+      const hit = (doc.items || []).find((it) => it.id === id);
+      if (hit) return hit;
+    }
+    return null;
+  },
+  async chunkOf(type, id) {
+    const t = await cx2.type(type);
+    if (!t) return null;
+    for (const row of t.chunks || []) if (row.ids && row.ids.indexOf(id) !== -1) return row;
+    return null;
+  },
+  async vocab(level) {
+    const index = await cx2Index();
+    const want = cxNear(level).filter((lv) => (index.vocab.levels || {})[lv]);
+    const docs = await Promise.all(want.map((lv) => cx2Chunk("vocab/" + lv + ".json")));
+    return docs.reduce((all, d) => all.concat(d.words || []), []);
+  },
+  async dict() {
+    if (cx2Dict) return cx2Dict;
+    const doc = await cx2Chunk("vocab/dict.json");
+    cx2Dict = new Map((doc.words || []).map((w) => [w.word.toLowerCase(), w]));
+    return cx2Dict;
+  }
+};
+var cx2Dict = null;
+
+/* ==== v2/02-curriculum.js ==== */
+/* The curriculum: four levels, gates between them, spaced review of words and
+   chunks, and a planner that mixes types without repeating a type twice in a row. */
+var PATH_LEVELS = ["A2", "B1", "B2", "C1"];
+var LEVEL_LABEL = { A2: "Elementary", B1: "Intermediate", B2: "Upper intermediate", C1: "Advanced" };
+/* What has to be done at a level before the next one opens: per skill. */
+var GATE = {
+  A2: { need: 12, acc: 0.75 },
+  B1: { need: 16, acc: 0.78 },
+  B2: { need: 20, acc: 0.8 },
+  C1: { need: 24, acc: 0.82 }
+};
+var TYPE_SKILL = {
+  reading: "reading", cloze: "reading",
+  listening: "listening", dictation: "listening", lcloze: "listening", shadow: "listening",
+  speak: "speaking", roleplay: "speaking",
+  writing: "writing",
+  vocab: "vocabulary", vgap: "vocabulary", chunk: "vocabulary", chunkgap: "vocabulary", colloc: "vocabulary",
+  grammar: "grammar", errorfix: "grammar", order: "grammar"
+};
+var SKILL_TYPES = {
+  reading: ["reading", "cloze"],
+  listening: ["dictation", "shadow", "lcloze", "listening"],
+  speaking: ["speak", "roleplay"],
+  writing: ["writing"],
+  vocabulary: ["vgap", "chunk", "chunkgap", "colloc", "vocab"],
+  grammar: ["grammar", "errorfix", "order"]
+};
+
+function pathLevelOf(item) {
+  const lv = item && item.level;
+  return PATH_LEVELS.indexOf(lv) >= 0 ? lv : "B1";
+}
+
+async function pathState() {
+  const rows = await db.byIndex("attempts", "byProfileTs", [state.profile.id, 0]).catch(() => []) || [];
+  return rows;
+}
+
+/* Counts of distinct activities done per level+skill, and accuracy, from real attempts. */
+async function levelProgress() {
+  const all = await db.byIndex("attempts", "byProfileTs", IDBKeyRange.bound([state.profile.id, 0], [state.profile.id, Date.now() + 1e12])).catch(() => []);
+  const out = {};
+  for (const lv of PATH_LEVELS) out[lv] = {};
+  for (const s of SKILLS) for (const lv of PATH_LEVELS) out[lv][s.id] = { done: 0, total: 0, correct: 0, ids: new Set() };
+  for (const a of all || []) {
+    const lv = a.level && out[a.level] ? a.level : null;
+    if (!lv) continue;
+    const cell = out[lv][a.skill] || out[lv][TYPE_SKILL[a.itemType] || a.skill];
+    if (!cell) continue;
+    cell.total += 1;
+    if (a.correct) cell.correct += 1;
+    if (a.itemId && !cell.ids.has(a.itemId)) { cell.ids.add(a.itemId); cell.done += 1; }
+  }
+  return out;
+}
+
+function gateFor(level) { return GATE[level] || GATE.B2; }
+
+/* A level is open when every skill at the level below has enough distinct
+   activities and enough accuracy. A2 is always open. */
+function levelOpen(level, progress) {
+  const i = PATH_LEVELS.indexOf(level);
+  if (i <= 0) return true;
+  const below = PATH_LEVELS[i - 1];
+  const g = gateFor(below);
+  const cells = progress[below] || {};
+  for (const s of SKILLS) {
+    const c = cells[s.id];
+    if (!c) return false;
+    const acc = c.total ? c.correct / c.total : 0;
+    if (c.done < g.need || acc < g.acc) return false;
+  }
+  return true;
+}
+
+function openLevels(progress) {
+  const open = [];
+  for (const lv of PATH_LEVELS) if (levelOpen(lv, progress)) open.push(lv);
+  return open.length ? open : ["A2"];
+}
+
+async function currentLevel() {
+  await v2GateInit();
+  const prog = await levelProgress();
+  const open = openLevels(prog);
+  const st = await db.get("meta", "pathLevel");
+  const saved = st && st.v;
+  if (saved && open.includes(saved)) return saved;
+  return open[open.length - 1];
+}
+
+async function setCurrentLevel(lv) {
+  await db.put("meta", { k: "pathLevel", v: lv, ts: now() });
+}
+
+/* ---- spaced review of chunks (words already have SM-2 in the words store) ---- */
+async function chunkCard(id) {
+  return db.get("chunks", id);
+}
+async function chunkDeck() {
+  return (await db.all("chunks")) || [];
+}
+async function dueChunks(limit = 12) {
+  const all = await chunkDeck();
+  const t = now();
+  return all.filter((c) => (c.due || 0) <= t).sort((a, b) => (a.due || 0) - (b.due || 0)).slice(0, limit);
+}
+async function addChunkCard(item) {
+  const id = "ch_" + item.id;
+  const have = await db.get("chunks", id);
+  if (have) return have;
+  const card = { id, itemId: item.id, chunk: item.chunk, ar: item.ar, meaning: item.meaning,
+                 example: item.example, level: item.level, topic: item.topic,
+                 ease: 2.5, interval: 0, reps: 0, lapses: 0, due: now(), ts: now() };
+  await db.put("chunks", card);
+  return card;
+}
+async function gradeChunk(id, grade) {
+  const card = await db.get("chunks", id);
+  if (!card) return null;
+  const q = Math.max(0, Math.min(5, grade));
+  if (q < 3) { card.lapses = (card.lapses || 0) + 1; card.interval = 0; card.ease = Math.max(1.3, card.ease - 0.2); }
+  else {
+    card.ease = Math.min(3.2, card.ease + (q === 5 ? 0.12 : q === 4 ? 0.02 : -0.08));
+    card.interval = card.interval ? Math.round(card.interval * card.ease) : (q >= 4 ? 2 : 1);
+  }
+  card.reps = (card.reps || 0) + 1;
+  card.due = now() + Math.max(1, card.interval) * DAY;
+  card.lastGrade = q;
+  await db.put("chunks", card);
+  return card;
+}
+
+/* ---- the mistake deck: what he actually got wrong, by tag and by item ---- */
+async function noteMiss(attempt) {
+  if (!attempt || attempt.correct) return;
+  const tags = (attempt.tags && attempt.tags.length ? attempt.tags : [attempt.skill]).slice(0, 4);
+  for (const tag of tags) {
+    const id = "e_" + tag;
+    const row = (await db.get("errors", id)) || { id, tag, count: 0, ts: now() };
+    row.count += 1;
+    row.ts = now();
+    row.level = attempt.level || row.level;
+    row.skill = attempt.skill || row.skill;
+    await db.put("errors", row);
+  }
+}
+async function missTags(limit = 6) {
+  const all = (await db.all("errors")) || [];
+  return all.sort((a, b) => b.count - a.count).slice(0, limit);
+}
+
+/* ---- the planner ---- */
+async function buildQueue({ level, size = 12, minutes = 20, allowLevels = null, seed = null } = {}) {
+  await v2GateInit();
+  const open = allowLevels || (await openLevels(await levelProgress()));
+  const lv = level || open[open.length - 1];
+  const idx = await cx2.index();
+  const types = idx.types || {};
+  const due = await dueChunks(6);
+  const words = (await dueWords(6)) || [];
+  const misses = await missTags(4);
+  const queue = [];
+  const used = new Set();
+  const lastTypes = [];
+  const push = (entry) => {
+    if (!entry) return;
+    if (entry.item && used.has(entry.item.id)) return;
+    if (entry.item) used.add(entry.item.id);
+    queue.push(entry);
+    lastTypes.push(entry.type);
+  };
+  const rotation = ["reading", "dictation", "speak", "grammar", "cloze", "shadow", "writing",
+                    "vgap", "listening", "order", "chunk", "roleplay", "lcloze", "errorfix", "vocab", "colloc"];
+  let ri = seed == null ? Math.floor(Math.random() * rotation.length) : seed;
+  const nextType = (exclude) => {
+    for (let k = 0; k < rotation.length; k++) {
+      const t = rotation[(ri + k) % rotation.length];
+      if (exclude.includes(t)) continue;
+      if (lastTypes.length && lastTypes[lastTypes.length - 1] === t) continue;
+      if (!types[t] || !types[t].count) continue;
+      ri = (ri + k + 1) % rotation.length;
+      return t;
+    }
+    return null;
+  };
+  /* 1. due chunks and words first: review before new material */
+  for (const c of due.slice(0, 3)) {
+    push({ kind: "chunkReview", type: "chunk", card: c, level: c.level || lv });
+  }
+  if (words.length) push({ kind: "wordReview", type: "vocab", words, level: lv });
+  /* 2. the level's own work, one type at a time, no type twice in a row */
+  while (queue.length < size) {
+    const focus = misses.length && queue.length % 4 === 0 ? misses[(queue.length / 4 | 0) % misses.length].tag : null;
+    const t = nextType([]);
+    if (!t) break;
+    if (t === "vocab") {
+      const w = await v2WordsUpTo(lv);
+      if (w.length) push({ kind: "wordCard", type: "vocab", item: w[Math.floor(Math.random() * w.length)], level: lv });
+      continue;
+    }
+    const item = await cx2.pick(t, lv, { exclude: [...used], topics: focus ? null : null });
+    if (!item) continue;
+    push({ kind: "activity", type: t, item, level: item.level || lv });
+    if (queue.length > size * 3) break;
+  }
+  queue.sort((a, b) => ((a.item && a.item.d) || 0.5) - ((b.item && b.item.d) || 0.5));
+  return queue.slice(0, size);
+}
+
+async function nextInPath(level) {
+  const queue = await buildQueue({ level, size: 1 });
+  return queue[0] || null;
+}
+
+/* ==== v2/03-types.js ==== */
+/* Renderers for every activity type. One contract: each renderer fills the
+   screen, records what happened, and calls done({correct,total,minutes}). */
+var V2_LABEL = {
+  reading: "Reading", cloze: "Gap the text", dictation: "Dictation", shadow: "Shadowing",
+  lcloze: "Audio gap", listening: "Listening", speak: "Speaking", roleplay: "Roleplay",
+  writing: "Writing", vocab: "Words", vgap: "Word in context", chunk: "Chunks",
+  chunkgap: "Chunk gap", colloc: "Collocation", grammar: "Grammar", errorfix: "Fix it",
+  order: "Word order"
+};
+
+function v2Norm(s) {
+  return String(s || "").toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+}
+function v2Words(s) { const n = v2Norm(s); return n ? n.split(" ") : []; }
+function v2Score(target, typed) {
+  const a = v2Words(target), b = v2Words(typed);
+  if (!a.length) return { ratio: 0, marks: [] };
+  const marks = a.map((w, i) => ({ w, ok: b[i] === w }));
+  const hit = marks.filter((m) => m.ok).length;
+  return { ratio: hit / a.length, marks };
+}
+function v2Pills(item, extra) {
+  return el("div", { class: "row wrap", style: "gap:6px" },
+    el("span", { class: "pill pill-accent" }, item.level || ""),
+    item.topic ? el("span", { class: "chip" }, item.topic) : null,
+    (V2_LABEL[item.type] || item.type) ? el("span", { class: "chip" }, V2_LABEL[item.type] || item.type) : el("span", { class: "chip" }, "Word"),
+    extra || null);
+}
+function v2Card(...kids) { return el("div", { class: "card stack" }, ...kids); }
+function v2Play(text, { rate = 0.92, label = "Play", slow = false } = {}) {
+  const b = el("button", { class: "btn primary sm", type: "button" }, (slow ? "Slow \u00b7 " : "") + label);
+  b.addEventListener("click", () => { if (typeof speak === "function") speak(text, { rate }); });
+  return b;
+}
+function v2Done(root, { correct, total, minutes = 1, skill, itemId, itemType, level, topic, tags = [], onDone, extra = null }) {
+  if (skill && itemId) {
+    recordAttempt({ skill, itemId, itemType: itemType || "v2", level, topic, correct: total ? correct / total >= 0.6 : false, tags, ms: minutes * 60000 }).catch(() => {});
+  }
+  if (skill) recordEvent({ skill, kind: "activity", durationMs: minutes * 60000, items: total, correct, level, topic, tags }).catch(() => {});
+  root.innerHTML = "";
+  const pct = total ? Math.round((correct / total) * 100) : 0;
+  root.append(el("div", { class: "card stack center" },
+    el("div", { class: "section-label" }, "Done"),
+    el("h2", {}, total ? correct + " / " + total : "Saved"),
+    el("p", { class: "muted" }, total ? pct + "% on this one. Saved to your progress." : "Saved to your progress."),
+    extra,
+    el("button", { class: "btn primary", type: "button", onclick: () => onDone && onDone({ correct, total }) }, "Continue")));
+}
+function v2McqBlock({ q, options, answer, explain, onAnswer, prefix = null }) {
+  let answered = false;
+  const wrap = el("div", { class: "stack" });
+  const explainBox = el("div", { class: "card flat tight stack-sm", hidden: true });
+  const btns = [];
+  const list = el("div", { class: "stack-sm" }, ...options.map((o, i) => {
+    const b = el("button", { class: "opt", type: "button" }, el("span", { class: "k" }, String.fromCharCode(65 + i)), el("span", { class: "grow" }, o));
+    b.addEventListener("click", () => choose(i));
+    btns.push(b);
+    return b;
+  }));
+  function choose(i) {
+    if (answered) return;
+    answered = true;
+    const ok = i === answer;
+    btns.forEach((b, k) => { b.dataset.state = k === answer ? "correct" : k === i ? "wrong" : "dim"; });
+    explainBox.hidden = false;
+    explainBox.append(
+      el("div", { class: "small " + (ok ? "good" : "bad"), style: "font-weight:650" },
+        ok ? "\u2713 Correct" : "\u2715 The answer is \u201c" + options[answer] + "\u201d"),
+      explain ? el("div", { class: "small muted" }, explain) : null);
+    onAnswer && onAnswer(ok);
+  }
+  for (const kid of [prefix, q ? el("h3", { style: "font-size:1.1rem;line-height:1.4" }, q) : null, list, explainBox]) {
+    if (kid) wrap.append(kid);
+  }
+  return wrap;
+}
+
+/* ---------- reading ---------- */
+async function v2Reading(root, item, done) {
+  const started = now();
+  const dict = await cx2.dict().catch(() => new Map());
+  const glossed = new Map((item.glossary || []).map((g) => [g.w.toLowerCase(), g]));
+  const body = el("div", { class: "passage" });
+  for (const para of String(item.text || "").split(/\n{2,}/)) {
+    body.append(el("p", {}, ...para.split(/(\s+)/).map((tok) => {
+      if (/^\s+$/.test(tok)) return document.createTextNode(tok);
+      const clean = tok.toLowerCase().replace(/[^a-z'\-]/g, "");
+      const g = glossed.get(clean) || dict.get(clean);
+      if (!g) return document.createTextNode(tok);
+      const s = el("span", { class: "w", role: "button", tabindex: "0" }, tok);
+      s.addEventListener("click", () => {
+        sheet(el("div", { class: "stack" },
+          el("h3", {}, tok.replace(/[^A-Za-z'\-]/g, "")),
+          g.ar ? el("div", { class: "small" }, el("span", { class: "muted" }, "Arabic: "), g.ar) : null,
+          g.ctx ? el("div", { class: "small muted" }, "\u201c" + g.ctx + "\u201d") : (g.def ? el("div", { class: "small muted" }, g.def) : null),
+          el("button", { class: "btn primary sm", type: "button", onclick: async () => {
+            await addWord({ word: tok.replace(/[^A-Za-z'\-]/g, ""), pos: g.pos || "", level: item.level, ar: g.ar || "", def: g.def || "", example: g.example || "" }, "reading:" + item.id);
+            toast("Added to My Words");
+          } }, "Add to My Words")));
+      });
+      return s;
+    })));
+  }
+  root.innerHTML = "";
+  root.append(v2Card(v2Pills(item, el("span", { class: "tiny faint" }, "\u2248" + (item.minutes || 2) + " min")),
+    el("h2", { style: "font-size:1.25rem" }, item.title || "Reading"), body,
+    el("div", { class: "tiny faint" }, "Tap an underlined word for its meaning.")));
+  let correct = 0;
+  const qs = item.questions || [];
+  const holder = el("div", { class: "card stack" });
+  root.append(holder);
+  for (let i = 0; i < qs.length; i++) {
+    const q = qs[i];
+    holder.innerHTML = "";
+    holder.append(el("div", { class: "tiny faint" }, "Question " + (i + 1) + " of " + qs.length));
+    await new Promise((resolve) => {
+      holder.append(v2McqBlock({ q: q.q, options: q.options, answer: q.answer, explain: q.explain,
+        onAnswer: (good) => { if (good) correct += 1; setTimeout(resolve, 500); } }));
+    });
+  }
+  holder.innerHTML = "";
+  await saveResult({ skill: "reading", contentId: item.id, level: item.level, topic: item.topic, answers: [], score: correct, total: qs.length, timeMs: now() - started });
+  done({ correct, total: qs.length, minutes: item.minutes || 2, skill: "reading", itemId: item.id, itemType: "reading", level: item.level, topic: item.topic, tags: ["reading"] });
+}
+
+/* ---------- cloze ---------- */
+async function v2Cloze(root, item, done) {
+  root.innerHTML = "";
+  let answered = 0, correct = 0;
+  const parts = String(item.text || "").split("_____");
+  const wrap = el("div", { class: "passage" });
+  const slots = [];
+  parts.forEach((p, i) => {
+    wrap.append(document.createTextNode(p));
+    if (i < parts.length - 1) {
+      const blank = item.blanks[i] || { options: ["", "", "", ""], answerIndex: 0, answer: "" };
+      const holder = el("span", { class: "cloze-slot" });
+      const label = el("button", { class: "cloze-btn", type: "button" }, "choose");
+      holder.append(label);
+      label.addEventListener("click", () => {
+        if (holder.dataset.done) return;
+        sheet(el("div", { class: "stack" },
+          el("div", { class: "section-label" }, "Which word belongs here?"),
+          el("div", { class: "stack-sm" }, ...blank.options.map((o, k) => {
+            const b = el("button", { class: "opt", type: "button" }, el("span", { class: "grow" }, o));
+            b.addEventListener("click", () => {
+              const ok = k === blank.answerIndex;
+              holder.dataset.done = "1";
+              label.textContent = o;
+              label.dataset.state = ok ? "correct" : "wrong";
+              if (!ok) label.title = "Correct: " + blank.options[blank.answerIndex];
+              answered += 1;
+              if (ok) correct += 1;
+              document.querySelectorAll(".sheet-backdrop").forEach((n) => n.remove());
+              recordAttempt({ skill: "reading", itemId: item.id + ":" + i, itemType: "cloze", level: item.level, topic: item.topic, correct: ok, tags: ["cloze"] }).catch(() => {});
+              if (answered === item.blanks.length) {
+                root.append(el("button", { class: "btn primary", type: "button", onclick: () => done({ correct, total: item.blanks.length, minutes: item.minutes || 3, skill: "reading", itemId: item.id, itemType: "cloze", level: item.level, topic: item.topic, tags: ["cloze"] }) }, "Finish"));
+              }
+            });
+            return b;
+          }))));
+      });
+      slots.push({ holder, blank });
+      wrap.append(holder);
+    }
+  });
+  root.append(v2Card(v2Pills(item), el("h2", { style: "font-size:1.2rem" }, item.title || "Complete the text"), wrap,
+    el("div", { class: "tiny faint" }, "Use the rest of the paragraph to choose. The whole text is the clue.")));
+}
+
+/* ---------- dictation ---------- */
+async function v2Dictation(root, item, done) {
+  root.innerHTML = "";
+  const input = el("textarea", { class: "field", rows: "3", placeholder: "Type exactly what you hear", spellcheck: "false" });
+  const feedback = el("div", { class: "stack-sm" });
+  let tries = 0;
+  const check = el("button", { class: "btn primary", type: "button" }, "Check");
+  check.addEventListener("click", () => {
+    tries += 1;
+    const { ratio, marks } = v2Score(item.text, input.value);
+    feedback.innerHTML = "";
+    feedback.append(el("div", { class: "small " + (ratio >= 0.9 ? "good" : ratio >= 0.6 ? "warn" : "bad") },
+      Math.round(ratio * 100) + "% of the words match"));
+    feedback.append(el("div", { class: "dict-line" }, ...marks.map((m) => el("span", { class: m.ok ? "ok" : "miss" }, m.w + " "))));
+    if (ratio < 0.9) {
+      const line = el("div", { class: "small" }, el("span", { class: "muted" }, "The line: "));
+      line.append(v2Wrap(item.text, item.text, item.level));
+      feedback.append(line);
+      if (tries < 2) feedback.append(el("div", { class: "tiny faint" }, "Play it again and try once more."));
+    } else {
+      feedback.append(el("button", { class: "btn primary sm", type: "button", onclick: () => done({ correct: 1, total: 1, minutes: 1, skill: "listening", itemId: item.id, itemType: "dictation", level: item.level, topic: item.topic, tags: ["dictation"] }) }, "Continue"));
+    }
+  });
+  root.append(v2Card(v2Pills(item),
+    el("div", { class: "row wrap", style: "gap:8px" }, v2Play(item.text), v2Play(item.text, { rate: 0.6, slow: true, label: "Play" })),
+    el("div", { class: "small muted" }, "Listen once, then type it. Spelling counts."),
+    input, check, feedback));
+}
+
+/* ---------- shadowing ---------- */
+async function v2Shadow(root, item, done) {
+  root.innerHTML = "";
+  const heard = el("div", { class: "card flat tight small muted" }, "Nothing recorded yet.");
+  const verdict = el("div", { class: "stack-sm" });
+  const marks = el("div", { class: "stack-sm" });
+  let ratio = 0, rec = null;
+  const btn = el("button", { class: "btn primary", type: "button" }, "Record");
+  btn.addEventListener("click", async () => {
+    if (!sttAvailable()) { toast("Speech recognition is not available in this browser"); verdict.innerHTML = ""; verdict.append(el("div", { class: "small muted" }, "No microphone here. Read the line aloud twice, then continue."), el("button", { class: "btn primary sm", type: "button", onclick: () => done({ correct: 0, total: 0, minutes: 1, skill: "listening", itemId: item.id, itemType: "shadow", level: item.level, topic: item.topic, tags: ["shadowing"] }) }, "Continue")); return; }
+    if (rec) { rec.stop(); btn.textContent = "Record"; return; }
+    try {
+      const r = new Recognizer({ lang: "en-US", onFinal: () => {} });
+      r.start();
+      rec = r;
+      btn.textContent = "Stop";
+      setTimeout(() => { if (rec) { rec.stop(); rec = null; btn.textContent = "Record"; } }, Math.max(6000, (item.words || 8) * 900));
+    } catch (e) { toast("Microphone not available"); }
+  });
+  root.append(v2Card(v2Pills(item),
+    el("div", { class: "small muted" }, item.tip || "Copy the rhythm, not only the words."),
+    el("div", { class: "quote" }, item.text),
+    el("div", { class: "row wrap", style: "gap:8px" }, v2Play(item.text), btn),
+    heard, marks,
+    el("button", { class: "btn sm", type: "button", onclick: () => {
+      const said = rec && rec.text ? rec.text() : "";
+      const sc = v2Score(item.text, said || " ");
+      ratio = sc.ratio;
+      marks.innerHTML = "";
+      marks.append(v2WordMarks(item.text, said || ""));
+      heard.textContent = said ? "I heard: " + said : "I did not catch it. Try again, closer to the microphone.";
+      verdict.innerHTML = "";
+      verdict.append(el("div", { class: "small " + (ratio >= 0.75 ? "good" : "warn") }, Math.round(ratio * 100) + "% of the line came back"));
+      verdict.append(el("div", { class: "tiny faint" }, ratio >= 0.75 ? "Good. Say it once more at full speed." : "Play it again, then say it with the same rhythm."));
+      verdict.append(el("button", { class: "btn " + (ratio >= 0.75 ? "primary " : "ghost ") + "sm", type: "button", onclick: () => done({ correct: ratio >= 0.75 ? 1 : 0, total: 1, minutes: 1, skill: "listening", itemId: item.id, itemType: "shadow", level: item.level, topic: item.topic, tags: ["shadowing"] }) }, ratio >= 0.75 ? "Continue" : "Continue without a score"));
+    } }, "Check what I said"),
+    verdict));
+}
+
+/* ---------- audio gap ---------- */
+async function v2Lcloze(root, item, done) {
+  root.innerHTML = "";
+  root.append(v2Card(v2Pills(item), v2Play(item.audio || item.text),
+    el("div", { class: "small muted" }, "One word is missing. Listen, then choose it."),
+    el("div", { class: "quote" }, item.text)));
+  root.append(v2Card(v2McqBlock({ q: "Which word is missing?", options: item.options, answer: item.answer,
+    explain: "The line: " + (item.audio || ""),
+    onAnswer: (ok) => done({ correct: ok ? 1 : 0, total: 1, minutes: 1, skill: "listening", itemId: item.id, itemType: "lcloze", level: item.level, topic: item.topic, tags: ["listening-cloze"] }) })));
+}
+
+/* ---------- listening dialogue ---------- */
+async function v2Listening(root, item, done) {
+  root.innerHTML = "";
+  const lines = item.lines || [];
+  let idx = 0, playing = false;
+  const status = el("div", { class: "small muted" }, "Ready.");
+  const btn = el("button", { class: "btn primary", type: "button" }, "Play conversation");
+  btn.addEventListener("click", () => {
+    if (playing) { if (typeof stop === "function") stop(); playing = false; btn.textContent = "Play conversation"; return; }
+    playing = true; btn.textContent = "Stop"; idx = 0;
+    const next = () => {
+      if (!playing || idx >= lines.length) { playing = false; btn.textContent = "Play conversation"; status.textContent = "Finished."; return; }
+      const l = lines[idx++];
+      status.textContent = (l.who || "") + " \u00b7 " + idx + "/" + lines.length;
+      speak(l.text, { rate: 0.95, onEnd: () => setTimeout(next, 220) });
+    };
+    next();
+  });
+  const transcript = el("details", { class: "card flat tight" },
+    el("summary", { class: "small muted" }, "Show the transcript (tap a word to save it)"));
+  for (const l of lines) {
+    const row = el("div", { class: "ln" }, el("div", { class: "who" }, l.who || ""));
+    row.append(v2Wrap(l.text, l.text, item.level));
+    transcript.append(row);
+  }
+  root.append(v2Card(v2Pills(item, el("span", { class: "tiny faint" }, "\u2248" + (item.minutes || 2) + " min")),
+    el("h2", { style: "font-size:1.2rem" }, item.title || "Listening"), btn, status, transcript));
+  let correct = 0;
+  const qs = item.questions || [];
+  for (let i = 0; i < qs.length; i++) {
+    const q = qs[i];
+    await new Promise((resolve) => {
+      const holder = el("div", { class: "card stack" });
+      holder.append(el("div", { class: "tiny faint" }, "Question " + (i + 1) + " of " + qs.length));
+      holder.append(v2McqBlock({ q: q.q, options: q.options, answer: q.answer, explain: q.explain,
+        onAnswer: (ok) => { if (ok) correct += 1; setTimeout(resolve, 700); } }));
+      root.append(holder);
+      holder.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+  done({ correct, total: qs.length, minutes: item.minutes || 2, skill: "listening", itemId: item.id, itemType: "listening", level: item.level, topic: item.topic, tags: ["listening"] });
+}
+
+/* ---------- speaking ---------- */
+async function v2Speak(root, item, done) {
+  root.innerHTML = "";
+  const box = el("div", { class: "card flat tight stack-sm" });
+  const metricsBox = el("div", { class: "grid grid-3 stats" });
+  const target = item.seconds || 45;
+  let rec = null, startedAt = 0;
+  const btn = el("button", { class: "btn primary", type: "button" }, "Start speaking (" + target + "s)");
+  const finish = el("button", { class: "btn sm", type: "button", hidden: true }, "Stop and see numbers");
+  function stopIt() {
+    const ms = now() - startedAt;
+    const text = rec && rec.text ? rec.text() : "";
+    if (rec) { rec.stop(); rec = null; }
+    btn.hidden = false; finish.hidden = true; btn.textContent = "Speak again";
+    const m = speakingMetrics(text, ms);
+    metricsBox.innerHTML = "";
+    metricsBox.append(statTile("Seconds", String(Math.round(ms / 1000)), target + "s target"),
+      statTile("Words", String(m.words), m.wpm + " wpm"),
+      statTile("Arabic words", String(m.arabicWords.length), m.fillers ? m.fillers + " fillers" : "no fillers"));
+    box.innerHTML = "";
+    box.append(el("div", { class: "small muted" }, text ? "You said: \u201c" + text + "\u201d" : "I could not hear words. Check the microphone, then try again."));
+    if (item.model) box.append(el("div", { class: "stack-sm" }, el("div", { class: "section-label" }, "Model answer"), el("div", { class: "small" }, item.model)));
+    box.append(el("button", { class: "btn primary sm", type: "button", onclick: () => done({ correct: m.words >= 15 ? 1 : 0, total: 1, minutes: Math.max(1, Math.round(ms / 60000)), skill: "speaking", itemId: item.id, itemType: "speak", level: item.level, topic: item.topic, tags: ["speaking"] }) }, "Save and continue"));
+  }
+  btn.addEventListener("click", () => {
+    if (!sttAvailable()) { toast("Speech recognition is not available in this browser"); verdict.innerHTML = ""; verdict.append(el("div", { class: "small muted" }, "No microphone here. Read the line aloud twice, then continue."), el("button", { class: "btn primary sm", type: "button", onclick: () => done({ correct: 0, total: 0, minutes: 1, skill: "listening", itemId: item.id, itemType: "shadow", level: item.level, topic: item.topic, tags: ["shadowing"] }) }, "Continue")); return; }
+    try {
+      rec = new Recognizer({ lang: "en-US", onFinal: () => {} });
+      rec.start();
+      startedAt = now();
+      btn.hidden = true; finish.hidden = false;
+      setTimeout(() => { if (rec) stopIt(); }, target * 1000);
+    } catch (e) { toast("Microphone not available"); btn.hidden = false; finish.hidden = true; }
+  });
+  finish.addEventListener("click", stopIt);
+  root.append(v2Card(v2Pills(item, el("span", { class: "tiny faint" }, target + " seconds")),
+    el("h2", { style: "font-size:1.15rem" }, item.title || "Speak"),
+    el("div", { class: "quote" }, item.prompt),
+    item.ar ? el("div", { class: "small muted", dir: "rtl" }, item.ar) : null,
+    item.hints && item.hints.length ? el("div", { class: "tiny faint" }, item.hints.join(" \u00b7 ")) : null,
+    el("div", { class: "row wrap", style: "gap:8px" }, btn, finish,
+      el("button", { class: "btn sm ghost", type: "button", onclick: () => done({ correct: 0, total: 0, minutes: 1, skill: "speaking", itemId: item.id, itemType: "speak", level: item.level, topic: item.topic, tags: ["speaking"] }) }, "Skip for now"))));
+  root.append(el("div", { class: "stack" }, metricsBox, box));
+}
+
+/* ---------- roleplay ---------- */
+async function v2Roleplay(root, item, done) {
+  root.innerHTML = "";
+  root.append(v2Card(v2Pills(item), el("h2", { style: "font-size:1.15rem" }, item.title || "Roleplay"),
+    el("div", { class: "small muted" }, item.situation || ""),
+    el("div", { class: "quote" }, "\u201c" + (item.line || "") + "\u201d"),
+    v2Play(item.line || "")));
+  root.append(v2Card(v2McqBlock({ q: "What do you say?", options: item.options, answer: item.answer, explain: item.explain,
+    onAnswer: (ok) => {
+      const model = el("div", { class: "card flat tight stack-sm" },
+        el("div", { class: "section-label" }, "Model reply"),
+        el("div", { class: "small" }, item.model || ""),
+        v2Play(item.model || ""),
+        el("button", { class: "btn primary sm", type: "button", onclick: () => done({ correct: ok ? 1 : 0, total: 1, minutes: 1, skill: "speaking", itemId: item.id, itemType: "roleplay", level: item.level, topic: item.topic, tags: ["roleplay"] }) }, "Continue"));
+      root.append(model);
+      model.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } })));
+}
+
+/* ---------- writing ---------- */
+async function v2Writing(root, item, done) {
+  root.innerHTML = "";
+  const ta = el("textarea", { class: "field", rows: "7", placeholder: "Write here. " + (item.minWords || 60) + "-" + (item.maxWords || 120) + " words." });
+  const count = el("div", { class: "tiny faint" }, "0 words");
+  const out = el("div", { class: "stack-sm" });
+  const checks = (item.checklist || []).map((c) => {
+    const box = el("input", { type: "checkbox" });
+    return { c, box, row: el("label", { class: "row small", style: "gap:8px;align-items:flex-start" }, box, el("span", { class: "grow" }, c)) };
+  });
+  ta.addEventListener("input", () => {
+    const n = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+    count.textContent = n + " words" + (item.minWords && n < item.minWords ? " \u00b7 " + (item.minWords - n) + " to go" : "");
+  });
+  const check = el("button", { class: "btn primary", type: "button" }, "Check my writing");
+  check.addEventListener("click", () => {
+    const text = ta.value.trim();
+    const n = text ? text.split(/\s+/).length : 0;
+    const a = analyze(text, {});
+    out.innerHTML = "";
+    out.append(el("div", { class: "row wrap", style: "gap:6px" },
+      el("span", { class: "chip" }, n + " words"),
+      el("span", { class: "chip" }, (a.issues || []).length + " points to fix"),
+      item.minWords && n < item.minWords ? el("span", { class: "chip warn" }, "a little short") : null));
+    const fb = v2WritingFeedback(text, item);
+    if (fb.rows.length) {
+      out.append(el("div", { class: "stack-sm" }, ...fb.rows.slice(0, 8).map((r) => el("div", { class: "card flat tight stack-sm" },
+        el("div", { class: "small bad" }, "\u2022 " + r.message),
+        r.reason ? el("div", { class: "tiny muted" }, "Why: " + r.reason) : null,
+        r.fixed ? el("div", { class: "tiny good" }, "Fix: " + r.fixed) : null))));
+      out.append(el("div", { class: "card flat tight" }, el("div", { class: "section-label" }, "Focus on one thing"), el("div", { class: "small" }, fb.focus)));
+    } else {
+      out.append(el("div", { class: "small good" }, "No rule-based issue found. Read it once aloud before you finish."));
+    }
+    if (item.model) {
+      out.append(el("div", { class: "card flat tight stack-sm" },
+        el("div", { class: "section-label" }, "Model answer"),
+        el("div", { class: "small", style: "white-space:pre-wrap" }, item.model)));
+    }
+    out.append(el("button", { class: "btn primary sm", type: "button", onclick: () => done({
+      correct: n >= (item.minWords || 40) && (a.issues || []).length <= 3 ? 1 : 0, total: 1,
+      minutes: item.minutes || 8, skill: "writing", itemId: item.id, itemType: "writing",
+      level: item.level, topic: item.topic, tags: ["writing"] }) }, "Save and continue"));
+  });
+  root.append(v2Card(v2Pills(item, item.kind ? el("span", { class: "chip" }, item.kind) : null),
+    el("h2", { style: "font-size:1.15rem" }, item.title || "Writing"),
+    el("div", { class: "small" }, item.prompt),
+    item.ar ? el("div", { class: "small muted", dir: "rtl" }, item.ar) : null,
+    item.text ? el("details", { class: "card flat tight" }, el("summary", { class: "small muted" }, "Show the text to write about"), el("div", { class: "small", style: "margin-top:8px" }, item.text)) : null,
+    ta, count,
+    el("div", { class: "stack-sm" }, el("div", { class: "section-label" }, "Before you finish"), ...checks.map((c) => c.row)),
+    check, out));
+}
+
+/* ---------- vocabulary ---------- */
+async function v2Vocab(root, item, done) {
+  root.innerHTML = "";
+  const word = item.word || item;
+  const meaning = el("div", { class: "stack-sm", style: "display:none" },
+    el("div", { class: "small" }, el("span", { class: "muted" }, "Arabic: "), item.ar || "\u2014"),
+    el("div", { class: "small" }, el("span", { class: "muted" }, "Meaning: "), item.def || "\u2014"),
+    item.example ? el("div", { class: "small muted" }, "\u201c" + item.example + "\u201d") : null,
+    v2Play(word));
+  const grade = el("div", { class: "row wrap", style: "gap:6px;display:none" });
+  [["Again", 1], ["Hard", 3], ["Good", 4], ["Easy", 5]].forEach(([label, g]) => {
+    grade.append(el("button", { class: "btn sm", type: "button", onclick: async () => {
+      const known = (await allWords()).find((w) => w.word.toLowerCase() === word.toLowerCase());
+      if (known) await gradeWord(known.id, g);
+      else await addWord({ word, pos: item.pos || "", level: item.level, ar: item.ar || "", def: item.def || "", example: item.example || "" }, "v2");
+      done({ correct: g >= 3 ? 1 : 0, total: 1, minutes: 1, skill: "vocabulary", itemId: item.id || word, itemType: "vocab", level: item.level, topic: item.topic, tags: ["vocab"] });
+    } }, label));
+  });
+  const reveal = el("button", { class: "btn primary", type: "button" }, "Show the meaning");
+  reveal.addEventListener("click", () => { meaning.style.display = ""; grade.style.display = ""; reveal.style.display = "none"; });
+  root.append(v2Card(v2Pills(item), el("div", { class: "center stack" },
+    el("div", { class: "section-label" }, "Word"),
+    el("h1", { style: "font-size:2rem" }, word),
+    item.pos ? el("div", { class: "tiny faint" }, item.pos) : null),
+    reveal, meaning, grade));
+}
+
+/* ---------- word in context ---------- */
+async function v2Vgap(root, item, done) {
+  root.innerHTML = "";
+  root.append(v2Card(v2Pills(item), el("div", { class: "quote" }, item.text)));
+  root.append(v2Card(v2McqBlock({ q: "Which word fits?", options: item.options, answer: item.answerIndex != null ? item.answerIndex : item.options.indexOf(item.answer),
+    explain: item.ar ? item.answer + " \u2014 " + item.ar : item.def,
+    onAnswer: (ok) => done({ correct: ok ? 1 : 0, total: 1, minutes: 1, skill: "vocabulary", itemId: item.id, itemType: "vgap", level: item.level, topic: item.topic, tags: ["vocab-context"] }) })));
+}
+
+/* ---------- chunk ---------- */
+async function v2Chunk(root, item, done) {
+  root.innerHTML = "";
+  const box = el("div", { class: "stack-sm" });
+  const grade = el("div", { class: "row wrap", style: "gap:6px;display:none" });
+  [["Again", 1], ["Hard", 3], ["Good", 4], ["Easy", 5]].forEach(([label, g]) => {
+    grade.append(el("button", { class: "btn sm", type: "button", onclick: async () => {
+      await addChunkCard(item);
+      const card = await db.get("chunks", "ch_" + item.id);
+      if (card) await gradeChunk(card.id, g);
+      done({ correct: g >= 3 ? 1 : 0, total: 1, minutes: 2, skill: "vocabulary", itemId: item.id, itemType: "chunk", level: item.level, topic: item.topic, tags: ["chunk"] });
+    } }, label));
+  });
+  const reveal = el("button", { class: "btn primary", type: "button" }, "Show the meaning and use it");
+  reveal.addEventListener("click", () => {
+    box.hidden = false; grade.hidden = false; reveal.hidden = true;
+    box.append(el("div", { class: "small" }, el("span", { class: "muted" }, "Arabic: "), item.ar || "\u2014"),
+      el("div", { class: "small" }, el("span", { class: "muted" }, "Use: "), item.meaning || ""),
+      el("div", { class: "quote" }, v2Wrap(item.example || "", item.example || "", item.level)),
+      v2Play(item.chunk),
+      el("div", { class: "tiny faint" }, item.say || "Say it in a sentence about your own work or day."));
+  });
+  root.append(v2Card(v2Pills(item), el("div", { class: "center stack" },
+    el("div", { class: "section-label" }, "Chunk"),
+    el("h2", { style: "font-size:1.4rem" }, item.chunk)), reveal, box, grade));
+}
+
+/* ---------- chunk gap ---------- */
+async function v2ChunkGap(root, item, done) {
+  root.innerHTML = "";
+  const input = el("input", { class: "field", type: "text", placeholder: "Type the missing word", autocapitalize: "none", spellcheck: "false" });
+  const out = el("div", { class: "stack-sm" });
+  const check = el("button", { class: "btn primary", type: "button" }, "Check");
+  check.addEventListener("click", () => {
+    const ok = v2Norm(input.value) === v2Norm(item.answer);
+    out.innerHTML = "";
+    out.append(el("div", { class: "small " + (ok ? "good" : "bad") }, ok ? "\u2713 " + item.answer : "The word is \u201c" + item.answer + "\u201d"));
+    out.append(el("div", { class: "small muted" }, item.example || ""));
+    out.append(el("button", { class: "btn primary sm", type: "button", onclick: () => done({ correct: ok ? 1 : 0, total: 1, minutes: 1, skill: "vocabulary", itemId: item.id, itemType: "chunkgap", level: item.level, topic: item.topic, tags: ["chunk"] }) }, "Continue"));
+  });
+  root.append(v2Card(v2Pills(item), el("div", { class: "small muted" }, item.chunk + (item.ar ? " \u00b7 " + item.ar : "")),
+    el("div", { class: "quote" }, item.text), input, check, out));
+}
+
+/* ---------- collocation / grammar ---------- */
+async function v2McqOnly(root, item, done, { q, skill, tags }) {
+  root.innerHTML = "";
+  root.append(v2Card(v2Pills(item), v2McqBlock({ q, options: item.options, answer: item.answer, explain: item.explain,
+    onAnswer: (ok) => done({ correct: ok ? 1 : 0, total: 1, minutes: 1, skill, itemId: item.id, itemType: item.type, level: item.level, topic: item.topic, tags }) })));
+}
+
+/* ---------- error fix ---------- */
+async function v2ErrorFix(root, item, done) {
+  root.innerHTML = "";
+  const input = el("textarea", { class: "field", rows: "2", spellcheck: "false", placeholder: "Write the sentence correctly" });
+  const out = el("div", { class: "stack-sm" });
+  const check = el("button", { class: "btn primary", type: "button" }, "Check");
+  check.addEventListener("click", () => {
+    const sc = v2Score(item.right, input.value);
+    const ok = sc.ratio >= 0.85;
+    out.innerHTML = "";
+    out.append(el("div", { class: "small " + (ok ? "good" : "bad") }, ok ? "\u2713 Fixed" : "The correct sentence: " + item.right));
+    if (item.explain) out.append(el("div", { class: "small muted" }, item.explain));
+    out.append(el("button", { class: "btn primary sm", type: "button", onclick: () => done({ correct: ok ? 1 : 0, total: 1, minutes: 1, skill: "grammar", itemId: item.id, itemType: "errorfix", level: item.level, topic: item.topic, tags: item.tags || ["error-fix"] }) }, "Continue"));
+  });
+  root.append(v2Card(v2Pills(item), el("div", { class: "small muted" }, "One mistake. Write the sentence correctly."),
+    el("div", { class: "quote" }, item.wrong), input, check, out));
+}
+
+/* ---------- word order ---------- */
+async function v2Order(root, item, done) {
+  root.innerHTML = "";
+  const tokens = (item.tokens || []).slice();
+  const bank = el("div", { class: "row wrap", style: "gap:6px" });
+  const line = el("div", { class: "quote", style: "min-height:3rem" }, "");
+  const picked = [];
+  const shuffled = shuffle(tokens.slice());
+  shuffled.forEach((t) => {
+    const b = el("button", { class: "btn sm", type: "button" }, t);
+    b.addEventListener("click", () => {
+      if (b.dataset.used) return;
+      b.dataset.used = "1";
+      b.classList.add("dim");
+      picked.push({ t, b });
+      line.textContent = picked.map((p) => p.t).join(" ");
+    });
+    bank.append(b);
+  });
+  const undo = el("button", { class: "btn sm ghost", type: "button" }, "Undo");
+  undo.addEventListener("click", () => {
+    const last = picked.pop();
+    if (last) { delete last.b.dataset.used; last.b.classList.remove("dim"); }
+    line.textContent = picked.map((p) => p.t).join(" ");
+  });
+  const check = el("button", { class: "btn primary", type: "button" }, "Check");
+  const out = el("div", { class: "stack-sm" });
+  check.addEventListener("click", () => {
+    const sc = v2Score(item.answer, line.textContent);
+    const ok = sc.ratio >= 0.95;
+    out.innerHTML = "";
+    out.append(el("div", { class: "small " + (ok ? "good" : "bad") }, ok ? "\u2713 Correct order" : "The sentence: " + item.answer));
+    out.append(el("button", { class: "btn primary sm", type: "button", onclick: () => done({ correct: ok ? 1 : 0, total: 1, minutes: 1, skill: "grammar", itemId: item.id, itemType: "order", level: item.level, topic: item.topic, tags: ["word-order"] }) }, "Continue"));
+  });
+  root.append(v2Card(v2Pills(item), el("div", { class: "small muted" }, "Put the words in the right order. First word: " + (item.hint || "\u2014")),
+    line, bank, el("div", { class: "row", style: "gap:6px" }, undo, check), out));
+}
+
+/* ---------- dispatch ---------- */
+async function v2Run(root, entry, onDone) {
+  const item = entry.item || entry.card || {};
+  const type = entry.type || item.type;
+  const done = (res) => v2Done(root, Object.assign({ onDone }, res));
+  switch (type) {
+    case "reading": return v2Reading(root, item, done);
+    case "cloze": return v2Cloze(root, item, done);
+    case "dictation": return v2Dictation(root, item, done);
+    case "shadow": return v2Shadow(root, item, done);
+    case "lcloze": return v2Lcloze(root, item, done);
+    case "listening": return v2Listening(root, item, done);
+    case "speak": return v2Speak(root, item, done);
+    case "roleplay": return v2Roleplay(root, item, done);
+    case "roleplay_long": return v2RoleplayLong(root, item, done);
+    case "conversation": return v2Conversation(root, item, done);
+    case "writing": return v2Writing(root, item, done);
+    case "vocab": return v2Vocab(root, item, done);
+    case "vgap": return v2Vgap(root, item, done);
+    case "chunk": return v2Chunk(root, item, done);
+    case "chunkgap": return v2ChunkGap(root, item, done);
+    case "colloc": return v2McqOnly(root, item, done, { q: item.q, skill: "vocabulary", tags: ["collocation"] });
+    case "grammar": return v2McqOnly(root, item, done, { q: item.q, skill: "grammar", tags: item.tags || ["grammar"] });
+    case "errorfix": return v2ErrorFix(root, item, done);
+    case "order": return v2Order(root, item, done);
+    default:
+      root.append(el("div", { class: "card" }, el("h3", {}, "Unknown activity type"), el("p", { class: "muted" }, String(type))));
+  }
+}
+
+/* ==== v2/04-views.js ==== */
+/* Screens: the hub, the path, the session runner, the library, placement. */
+var V2_GOAL_KEY = "dailyGoal";
+var v2Queue = [];
+var v2QueueIndex = 0;
+var v2SessionStats = { done: 0, correct: 0, minutes: 0 };
+
+async function v2Goal() {
+  const row = await db.get("meta", V2_GOAL_KEY);
+  return (row && row.v) || { activities: 12, minutes: 20 };
+}
+async function v2SetGoal(g) { await db.put("meta", { k: V2_GOAL_KEY, v: g, ts: now() }); }
+
+async function v2Today() {
+  const t = todaySummary ? await todaySummary() : { minutes: 0, activities: 0 };
+  const s = startOfDay();
+  const rows = await attemptsSince(s).catch(() => []);
+  const types = new Set((rows || []).map((r) => r.itemType));
+  return { minutes: t.minutes || 0, activities: (rows || []).length, types: types.size, correct: (rows || []).filter((r) => r.correct).length };
+}
+
+function v2Ring(value, max, label, sub) {
+  const pct = Math.max(0, Math.min(1, max ? value / max : 0));
+  const r = 42, c = 2 * Math.PI * r;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 100 100");
+  svg.setAttribute("class", "ring");
+  svg.innerHTML = '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="var(--surface-3)" stroke-width="9"/>' +
+    '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (pct * c) + ' ' + c + '" transform="rotate(-90 50 50)"/>' +
+    '<text x="50" y="50" text-anchor="middle" font-size="22" fill="var(--text)">' + label + '</text>' +
+    '<text x="50" y="66" text-anchor="middle" font-size="9" fill="var(--faint)">' + (sub || "") + '</text>';
+  return svg;
+}
+
+/* ---------------- hub ---------------- */
+async function v2Home(root) {
+  const lv = await currentLevel();
+  const prog = await levelProgress();
+  const open = openLevels(prog);
+  const today = await v2Today();
+  const goal = await v2Goal();
+  const st = await streak();
+  const due = (await dueChunks(20)).length;
+  const words = await allWords();
+  const dueW = words.filter((w) => (w.due || 0) <= now()).length;
+  const misses = await missTags(4);
+  const types = (await cx2.types()) || {};
+  const story = await v2NextStory();
+  root.innerHTML = "";
+  const header = el("div", { class: "card stack" },
+    el("div", { class: "row-between" },
+      el("div", {},
+        el("div", { class: "section-label" }, "Level " + lv + " \u00b7 " + (LEVEL_LABEL[lv] || "")),
+        el("h1", { style: "font-size:1.35rem" }, "Hello, " + (state.profile && state.profile.name || "Kareem"))),
+      v2Ring(today.activities, goal.activities, String(today.activities), "of " + goal.activities)),
+    el("div", { class: "row wrap", style: "gap:6px" },
+      el("a", { class: "chip", href: "#/words" }, "My words"),
+      el("a", { class: "chip", href: "#/report" }, "Weekly report"),
+      el("a", { class: "chip", href: "#/exam" }, "Weekly exam"),
+      el("a", { class: "chip", href: "#/audio" }, "Hands free"),
+      el("a", { class: "chip", href: "#/work" }, "Work mode"),
+      el("a", { class: "chip", href: "#/voice" }, "Before / after"),
+      el("a", { class: "chip", href: "#/talk" }, "Free talk"),
+      el("a", { class: "chip", href: "#/offline" }, "Offline"),
+      el("span", { class: "chip" }, today.minutes + " min today"),
+      el("span", { class: "chip" }, st + " day streak"),
+      el("span", { class: "chip" }, due + words.length ? (due + dueW) + " due for review" : "review clear"),
+      el("span", { class: "chip" }, today.types + " types today")),
+    el("button", { class: "btn primary", type: "button", onclick: () => v2StartSession() }, "Continue \u2014 mixed session"),
+    el("div", { class: "tiny faint" }, "Twelve activities, no type twice in a row, review first."));
+  root.append(header);
+  try { root.append(await v2HourCard()); } catch (e) { console.warn("hour card", e && e.message); }
+
+  /* path strip */
+  const strip = el("div", { class: "card stack" },
+    sectionTitle("Your path", el("a", { class: "tiny muted", href: "#/path" }, "Open \u2192")),
+    el("div", { class: "row wrap", style: "gap:6px" }, ...PATH_LEVELS.map((l) => {
+      const cells = prog[l] || {};
+      const done = SKILLS.reduce((n, s) => n + ((cells[s.id] && cells[s.id].done) || 0), 0);
+      const isOpen = open.includes(l);
+      return el("a", { class: "chip" + (l === lv ? " pill-accent" : ""), href: "#/path", style: isOpen ? "" : "opacity:.45" },
+        l + (isOpen ? " \u00b7 " + done : " \u00b7 locked"));
+    })));
+  root.append(strip);
+  root.append(v2GateCard(lv));
+
+
+  if (misses.length) {
+    root.append(el("div", { class: "card stack" },
+      sectionTitle("What to fix first"),
+      el("div", { class: "row wrap", style: "gap:6px" }, ...misses.map((m) =>
+        el("span", { class: "chip" }, m.tag + " \u00b7 " + m.count))),
+      el("button", { class: "btn sm", type: "button", onclick: () => v2StartSession({ focus: misses.map((m) => m.tag) }) }, "Drill these now")));
+  }
+
+  if (story) {
+    root.append(el("div", { class: "card stack" },
+      sectionTitle("Continue the story"),
+      el("div", { class: "small" }, story.title + " \u00b7 part " + story.part + " of " + story.parts),
+      el("button", { class: "btn sm", type: "button", onclick: () => v2RunActivity({ type: "reading", item: story.item, level: story.item.level }, root, () => v2Home(root)) }, "Read the next part")));
+  }
+
+  const quick = el("div", { class: "grid grid-2" });
+  for (const t of ["reading", "dictation", "speak", "grammar"]) {
+    const meta = types[t];
+    if (!meta) continue;
+    quick.append(el("a", { class: "card stack-sm", href: "#/library/" + t },
+      el("div", { class: "row-between" }, el("h3", { style: "font-size:.98rem" }, meta.name), el("span", { class: "faint" }, "\u2192")),
+      el("div", { class: "tiny muted" }, meta.count + " activities")));
+  }
+  root.append(el("div", { class: "stack" }, sectionTitle("Library"), quick));
+}
+
+async function v2NextStory() {
+  const stories = await cx2.stories();
+  if (!stories || !stories.length) return null;
+  const rows = await attemptsSince(0).catch(() => []);
+  const seen = new Set((rows || []).map((r) => r.itemId));
+  const pick = stories.find((s) => s.parts >= 3);
+  if (!pick) return null;
+  const index = await cx2.index();
+  const t = index.types.reading;
+  for (const row of t.chunks) {
+    const doc = await cx2Chunk(row.path);
+    const hit = (doc.items || []).find((it) => (it.story || {}).id === pick.id && !seen.has(it.id));
+    if (hit) return { title: pick.title, part: (hit.story || {}).part || 1, parts: pick.parts, item: hit };
+  }
+  return null;
+}
+
+/* ---------------- path ---------------- */
+async function v2Path(root) {
+  const lv = await currentLevel();
+  await v2GateInit();
+  const prog = await levelProgress();
+  const open = openLevels(prog);
+  root.innerHTML = "";
+  root.append(el("div", { class: "card stack" },
+    el("div", { class: "section-label" }, "The path"),
+    el("h1", { style: "font-size:1.3rem" }, "A2 \u2192 B1 \u2192 B2 \u2192 C1"),
+    el("p", { class: "small muted" }, "A level opens on performance: every skill in the level below has to reach its target with recent accuracy above the bar. The size of the library is not a requirement, and a promotion test can open the next level at any time.")));
+  for (const l of PATH_LEVELS) {
+    const isOpen = open.includes(l);
+    const g = gateFor(l);
+    const cells = prog[l] || {};
+    const card = el("div", { class: "card stack", style: isOpen ? "" : "opacity:.55" },
+      el("div", { class: "row-between" },
+        el("h2", { style: "font-size:1.1rem" }, l + " \u00b7 " + (LEVEL_LABEL[l] || "")),
+        el("span", { class: "pill" + (l === lv ? " pill-accent" : "") }, l === lv ? "current" : isOpen ? "open" : "locked")),
+      el("div", { class: "tiny muted" }, "Target: " + g.need + " activities per skill at " + Math.round(g.acc * 100) + "% recent accuracy."),
+      el("div", { class: "tiny faint" }, (function () { const r = v2Readiness(l); return "Readiness " + r.pct + "%" + (r.missing.length ? " \u00b7 missing " + r.missing.slice(0, 2).join(" \u00b7 ") : " \u00b7 every skill clears it"); })()));
+    for (const s of SKILLS) {
+      const c = cells[s.id] || { done: 0 };
+      card.append(el("div", { class: "row-between tiny" }, el("span", {}, s.name), el("span", { class: "muted" }, c.done + "/" + g.need)));
+      card.append(progressBar(Math.min(c.done, g.need), g.need));
+    }
+    if (isOpen) card.append(el("button", { class: "btn sm", type: "button", onclick: async () => { await setCurrentLevel(l); toast("Working at " + l); v2Path(root); } }, l === lv ? "Practice " + l : "Work at " + l));
+    if (l === lv && PATH_LEVELS.indexOf(l) < PATH_LEVELS.length - 1) {
+      card.append(el("div", { class: "row wrap", style: "gap:8px" },
+        el("a", { class: "btn sm primary", href: "#/upgrade" }, "Promotion test \u00b7 " + PATH_LEVELS[PATH_LEVELS.indexOf(l) + 1]),
+        el("button", { class: "btn sm ghost", type: "button", onclick: () => v2DrillWeak(v2Readiness(l)) }, "Drill the weak skill")));
+    }
+    root.append(card);
+  }
+}
+
+/* ---------------- session ---------------- */
+async function v2StartSession(opts = {}) {
+  const lv = await currentLevel();
+  toast("Building your session\u2026");
+  const queue = await buildQueue({ level: lv, size: 12, minutes: 20 });
+  if (!queue.length) { toast("No content for this level yet"); return; }
+  v2Queue = queue; v2QueueIndex = 0;
+  v2SessionStats = { done: 0, correct: 0, minutes: 0 };
+  location.hash = "/run";
+}
+
+async function v2RunActivity(entry, root, onDone) {
+  root.innerHTML = "";
+  root.append(el("div", { class: "row-between small muted", style: "margin-bottom:6px" },
+    el("span", {}, V2_LABEL[entry.type] || entry.type),
+    el("button", { class: "btn sm ghost", type: "button", onclick: () => location.hash = "/home" }, "End")));
+  const holder = el("div", { class: "stack" });
+  root.append(holder);
+  await v2Run(holder, entry, (res) => {
+    v2SessionStats.done += 1;
+    v2SessionStats.correct += res && res.correct ? 1 : 0;
+    v2SessionStats.minutes += (res && res.minutes) || 1;
+    onDone && onDone(res);
+  });
+}
+
+async function v2RunView(root) {
+  if (!v2Queue.length) { v2StartSession(); return; }
+  if (v2QueueIndex >= v2Queue.length) return v2SessionSummary(root);
+  const entry = v2Queue[v2QueueIndex];
+  root.innerHTML = "";
+  root.append(el("div", { class: "row-between small muted" },
+    el("span", {}, "Activity " + (v2QueueIndex + 1) + " of " + v2Queue.length),
+    el("span", {}, (V2_LABEL[entry.type] || entry.type) + " \u00b7 " + (entry.level || ""))));
+  root.append(progressBar(v2QueueIndex, v2Queue.length));
+  const holder = el("div", { class: "stack" });
+  root.append(holder);
+  await v2Run(holder, entry, () => { v2QueueIndex += 1; v2RunView(root); });
+}
+
+async function v2SessionSummary(root) {
+  const goal = await v2Goal();
+  const today = await v2Today();
+  root.innerHTML = "";
+  root.append(el("div", { class: "card stack center" },
+    el("div", { class: "section-label" }, "Session done"),
+    el("h1", {}, v2SessionStats.done + " activities"),
+    el("p", { class: "muted" }, v2SessionStats.correct + " right \u00b7 about " + v2SessionStats.minutes + " minutes"),
+    el("div", { class: "row wrap", style: "gap:6px;justify-content:center" },
+      el("span", { class: "chip" }, today.activities + "/" + goal.activities + " today"),
+      el("span", { class: "chip" }, today.minutes + " min")),
+    el("div", { class: "row", style: "gap:8px;justify-content:center;flex-wrap:wrap" },
+      el("button", { class: "btn primary", type: "button", onclick: () => v2StartSession() }, "Another session"),
+      el("a", { class: "btn ghost", href: "#/home" }, "Home"))));
+  v2Queue = []; v2QueueIndex = 0;
+}
+
+/* ---------------- library ---------------- */
+var v2FieldFilter = "all";
+async function v2Library(root, typeId) {
+  const types = await cx2.types();
+  const lv = await currentLevel();
+  const open = openLevels(await levelProgress());
+  root.innerHTML = "";
+  if (!typeId) {
+    root.append(el("div", { class: "card stack" },
+      el("div", { class: "section-label" }, "Library"),
+      el("h1", { style: "font-size:1.3rem" }, "Every kind of practice"),
+      el("p", { class: "small muted" }, "Sixteen types. The session mixes them; here you can pick one.")));
+    for (const [id, meta] of Object.entries(types)) {
+      const lvls = Object.keys(meta.levels || {}).sort((a, b) => PATH_LEVELS.indexOf(a) - PATH_LEVELS.indexOf(b));
+      const locked = !lvls.some((l) => open.includes(l));
+      root.append(el("a", { class: "card stack-sm", href: "#/library/" + id, style: locked ? "opacity:.5" : "" },
+        el("div", { class: "row-between" }, el("h3", { style: "font-size:1rem" }, meta.name), el("span", { class: "tiny faint" }, meta.count + "")),
+        el("div", { class: "tiny muted" }, meta.desc),
+        el("div", { class: "tiny faint" }, "levels: " + lvls.join(" \u00b7 ") + (locked ? " (locked)" : ""))));
+    }
+    return;
+  }
+  const meta = types[typeId];
+  if (!meta) { root.append(el("div", { class: "card" }, "Unknown type")); return; }
+  const fields = Object.keys(meta.fields || {}).filter((f) => f !== "general");
+  if (fields.length) {
+    const chips = el("div", { class: "row wrap", style: "gap:6px" },
+      ...[["all", "all topics"], ...fields.map((f) => [f, f])].map(([f, label]) =>
+        el("button", { class: "chip" + (v2FieldFilter === f ? " pill-accent" : ""), type: "button", onclick: () => { v2FieldFilter = f; v2Library(root, typeId); } }, label + (meta.fields[f] ? " \u00b7 " + meta.fields[f] : ""))));
+    root.append(el("div", { class: "card stack" }, sectionTitle("Topic buckets"), chips));
+  }
+  const lvls = Object.keys(meta.levels || {}).sort((a, b) => PATH_LEVELS.indexOf(a) - PATH_LEVELS.indexOf(b)).filter((l) => open.includes(l));
+  const pick = lvls.includes(lv) ? lv : lvls[lvls.length - 1] || lv;
+  root.append(el("div", { class: "card stack" },
+    el("div", { class: "section-label" }, meta.skill),
+    el("h1", { style: "font-size:1.25rem" }, meta.name),
+    el("p", { class: "small muted" }, meta.desc),
+    el("div", { class: "row wrap", style: "gap:6px" },
+      ...Object.entries(meta.levels || {}).map(([l, n]) => el("span", { class: "chip" }, l + " \u00b7 " + n))),
+    el("button", { class: "btn primary", type: "button", onclick: async () => {
+      const item = await cx2.pick(typeId, pick, {});
+      if (!item) { toast("Nothing at this level yet"); return; }
+      v2RunActivity({ type: typeId, item, level: item.level }, root, () => v2Library(root, typeId));
+    } }, "Start one at " + pick)));
+  const rows = await cx2.chunks(typeId, pick);
+  const list = el("div", { class: "stack-sm" });
+  for (const row of rows.slice(0, 30)) {
+    list.append(el("button", { class: "btn sm ghost", type: "button", style: "justify-content:space-between", onclick: async () => {
+      const doc = await cx2Chunk(row.path);
+      const items = doc.items || [];
+      const item = items[Math.floor(Math.random() * items.length)];
+      if (item) v2RunActivity({ type: typeId, item, level: item.level }, root, () => v2Library(root, typeId));
+    } }, el("span", {}, row.topic + " \u00b7 " + row.level), el("span", { class: "faint" }, String(row.count))));
+  }
+  root.append(el("div", { class: "card stack" }, sectionTitle("By topic"), list));
+}
+
+/* ---------------- placement ---------------- */
+async function v2Assess(root) {
+  root.innerHTML = "";
+  root.append(el("div", { class: "card stack" },
+    el("div", { class: "section-label" }, "Placement"),
+    el("h1", { style: "font-size:1.25rem" }, "Where do you start?"),
+    el("p", { class: "small muted" }, "Fifteen questions across the four levels. It takes about six minutes and sets your starting level in each skill."),
+    el("button", { class: "btn primary", type: "button", onclick: () => v2RunPlacement(root) }, "Start")));
+}
+
+async function v2RunPlacement(root) {
+  const items = [];
+  for (const lv of PATH_LEVELS) {
+    const g = await cx2.pick("grammar", lv, {});
+    const v = await cx2.pick("vgap", lv, {});
+    const r = await cx2.pick("reading", lv, {});
+    if (g) items.push({ type: "grammar", item: g });
+    if (v) items.push({ type: "vgap", item: v });
+    if (r && r.questions && r.questions.length) items.push({ type: "reading", item: Object.assign({}, r, { questions: r.questions.slice(0, 1) }) });
+  }
+  if (!items.length) { toast("No placement items available"); return; }
+  const byLevel = {};
+  let i = 0;
+  const view = el("div", { class: "stack" });
+  root.innerHTML = "";
+  root.append(el("div", { class: "row-between small muted" }, el("span", {}, "Placement"), el("span", {}, "3 items per level")));
+  root.append(view);
+  const step = async () => {
+    if (i >= items.length) return finishPlacement();
+    const entry = items[i];
+    view.innerHTML = "";
+    view.append(el("div", { class: "tiny faint" }, (i + 1) + " / " + items.length + " \u00b7 " + entry.item.level));
+    const holder = el("div", { class: "stack" });
+    view.append(holder);
+    await v2Run(holder, entry, (res) => {
+      const lv = entry.item.level;
+      byLevel[lv] = byLevel[lv] || { c: 0, t: 0 };
+      byLevel[lv].t += 1;
+      byLevel[lv].c += res && res.correct ? 1 : 0;
+      i += 1;
+      step();
+    });
+  };
+  async function finishPlacement() {
+    let best = "A2";
+    for (const lv of PATH_LEVELS) {
+      const r = byLevel[lv];
+      if (r && r.t && r.c / r.t >= 0.67) best = lv;
+    }
+    const levels = {};
+    for (const s of SKILLS) levels[s.id] = best;
+    try {
+      await saveAssessment({ levels, type: "placement", confidence: byLevel, ts: now() });
+      if (typeof applyAssessmentLevels === "function") await applyAssessmentLevels(levels, { type: "placement" });
+      await setCurrentLevel(best);
+    } catch (e) { console.warn(e); }
+    view.innerHTML = "";
+    view.append(el("div", { class: "card stack center" },
+      el("div", { class: "section-label" }, "Result"),
+      el("h1", {}, best),
+      el("p", { class: "muted" }, "You start at " + best + ". Everything below it stays open for review."),
+      el("a", { class: "btn primary", href: "#/home" }, "Go to the hub")));
+  }
+  step();
+}
+
+/* ---------------- route wiring ---------------- */
+function v2InstallRoutes() {
+  const ROUTES = appRoutes();
+  const TAB_FOR = appTabFor();
+  const routes = [
+    [/^\/home$/, () => ({ render: v2Home })],
+    [/^\/path$/, () => ({ render: v2Path })],
+    [/^\/run$/, () => ({ render: v2RunView })],
+    [/^\/library$/, () => ({ render: (r) => v2Library(r, null) })],
+    [/^\/library\//, () => ({ render: (r) => v2Library(r, (location.hash.split("?")[0].split("/")[2] || "")) })],
+    [/^\/practice$/, () => ({ render: v2Practice })],
+    [/^\/assess$/, () => ({ render: v2Placement30 })],
+    [/^\/upgrade$/, () => ({ render: v2UpgradeTest })],
+    [/^\/hour\/(\d+)$/, () => ({ render: (r) => v2Hour(r, location.hash.split("/")[2]) })],
+    [/^\/hour$/, () => ({ render: (r) => v2Hour(r, null) })],
+    [/^\/words$/, () => ({ render: v2WordsPage })],
+    [/^\/report$/, () => ({ render: v2Report })],
+    [/^\/exam$/, () => ({ render: v2Exam })],
+    [/^\/audio$/, () => ({ render: v2AudioMode })],
+    [/^\/offline$/, () => ({ render: v2Offline })],
+    [/^\/work$/, () => ({ render: v2WorkMode })],
+    [/^\/voice$/, () => ({ render: v2VoiceCheck })],
+    [/^\/talk$/, () => ({ render: v2FreeTalk })],
+    [/^\/reading$/, () => ({ render: (r) => v2Library(r, "reading") })],
+    [/^\/listening$/, () => ({ render: (r) => v2Library(r, "dictation") })],
+    [/^\/writing$/, () => ({ render: (r) => v2Library(r, "writing") })],
+    [/^\/speaking$/, () => ({ render: (r) => v2Library(r, "speak") })],
+    [/^\/grammar$/, () => ({ render: (r) => v2Library(r, "grammar") })]
+  ];
+  for (const [re, fn] of routes) {
+    const i = ROUTES.findIndex(([r]) => r.source === re.source);
+    if (i >= 0) ROUTES[i] = [re, fn];
+    else ROUTES.unshift([re, fn]);
+  }
+  Object.assign(TAB_FOR, { path: "home", run: "practice", library: "practice", practice: "practice", words: "vocab" });
+  if (!ROUTES.length) console.warn("v2: routes unavailable, using hash fallback");
+}
+
+async function v2Practice(root) {
+  const lv = await currentLevel();
+  const goal = await v2Goal();
+  const today = await v2Today();
+  const types = await cx2.types();
+  root.innerHTML = "";
+  root.append(el("div", { class: "card stack" },
+    el("div", { class: "section-label" }, "Practice"),
+    el("h1", { style: "font-size:1.3rem" }, "A session at " + lv),
+    el("p", { class: "small muted" }, "Twelve activities from every skill, review first, no type twice in a row."),
+    el("div", { class: "row wrap", style: "gap:6px" },
+      el("span", { class: "chip" }, today.activities + "/" + goal.activities + " today"),
+      el("span", { class: "chip" }, today.minutes + " min")),
+    el("button", { class: "btn primary", type: "button", onclick: () => v2StartSession() }, "Start the session")));
+  const grid = el("div", { class: "grid grid-2" });
+  for (const [id, meta] of Object.entries(types)) {
+    grid.append(el("a", { class: "card stack-sm", href: "#/library/" + id },
+      el("h3", { style: "font-size:.95rem" }, meta.name),
+      el("div", { class: "tiny muted" }, meta.count + " activities")));
+  }
+  root.append(el("div", { class: "stack" }, sectionTitle("One type at a time"), grid));
+}
+
+try { v2InstallRoutes(); } catch (e) { console.warn("v2 routes", e && e.message); }
+
+/* Test hook: the app's own objects, reachable from a browser session. */
+try { window.__v2 = {
+  state, db, cx2, openLevels, levelProgress, currentLevel, setCurrentLevel,
+  buildQueue, v2Run, v2RunActivity, v2Home, v2Path, v2Library, v2StartSession,
+  v2GateCard, v2Readiness, v2UpgradeTest, v2DrillWeak, gateFor, v2Hour, v2HourCard,
+  createProfile, setProfile, allWords, dueChunks, missTags, PATH_LEVELS, SKILLS, V2_LABEL
+}; } catch (e) { console.warn("v2 hook", e && e.message); }
+
+/* ==== v2/05-features.js ==== */
+/* Feature layer: the personal dictionary, word-level shadowing score, a real
+   placement test, long conversations, topic buckets and the words page. */
+
+/* ---------- personal dictionary ---------- */
+function v2Clean(w) { return String(w || "").replace(/[^A-Za-z'\-]/g, ""); }
+
+async function v2SaveWord(raw, sentence, level, extra) {
+  const word = v2Clean(raw);
+  if (!word || word.length < 2) return null;
+  const dict = await cx2.dict().catch(() => new Map());
+  const entry = dict.get(word.toLowerCase()) || {};
+  const res = await addWord({
+    word, pos: entry.pos || "", level: level || null,
+    ar: (extra && extra.ar) || entry.ar || "",
+    def: (extra && extra.def) || entry.def || "",
+    example: sentence || entry.example || "",
+    syn: entry.syn || [], col: entry.col || []
+  }, "tap");
+  return res;
+}
+
+function v2WordSpan(raw, sentence, level, extra) {
+  const span = el("span", { class: "w", role: "button", tabindex: "0", title: "Tap to save this word" }, raw);
+  const open = async () => {
+    const word = v2Clean(raw);
+    const dict = await cx2.dict().catch(() => new Map());
+    const entry = dict.get(word.toLowerCase()) || {};
+    const ar = (extra && extra.ar) || entry.ar || "";
+    const def = (extra && extra.def) || entry.def || "";
+    sheet(el("div", { class: "stack" },
+      el("h3", {}, word),
+      ar ? el("div", { class: "small" }, el("span", { class: "muted" }, "Arabic: "), ar) : null,
+      def ? el("div", { class: "small muted" }, def) : null,
+      sentence ? el("div", { class: "small" }, el("span", { class: "muted" }, "In this sentence: "), "\u201c" + sentence + "\u201d") : null,
+      el("div", { class: "row", style: "gap:8px" },
+        el("button", { class: "btn primary sm", type: "button", onclick: async (e) => {
+          const res = await v2SaveWord(raw, sentence, level, { ar, def });
+          toast(res && res.isNew ? "Saved to My Words" : "Already in My Words");
+          e.target.disabled = true;
+          e.target.textContent = "In My Words";
+        } }, "Save with this sentence"),
+        el("button", { class: "btn sm ghost", type: "button", onclick: () => speak(word) }, "Hear it"))));
+  };
+  span.addEventListener("click", open);
+  span.addEventListener("keydown", (e) => { if (e.key === "Enter") open(); });
+  return span;
+}
+
+/* wrap the words of a sentence so any of them can be saved with its context */
+function v2Wrap(text, sentence, level) {
+  const frag = document.createDocumentFragment();
+  const parts = String(text || "").split(/(\s+)/);
+  for (const p of parts) {
+    if (/^\s+$/.test(p) || p.length < 2) { frag.append(document.createTextNode(p)); continue; }
+    const clean = v2Clean(p);
+    if (clean.length < 4) { frag.append(document.createTextNode(p)); continue; }
+    const lead = p.match(/^[^A-Za-z]*/)[0];
+    const tail = p.match(/[^A-Za-z]*$/)[0];
+    if (lead) frag.append(document.createTextNode(lead));
+    frag.append(v2WordSpan(clean, sentence || text, level));
+    if (tail) frag.append(document.createTextNode(tail));
+  }
+  return frag;
+}
+
+/* ---------- words page ---------- */
+async function v2WordsPage(root) {
+  root.innerHTML = "";
+  const words = (await allWords()) || [];
+  const levels = ["all"].concat(PATH_LEVELS);
+  let filterLevel = "all";
+  let query = "";
+  const list = el("div", { class: "stack-sm" });
+  const count = el("div", { class: "tiny faint" });
+  const render = () => {
+    const rows = words.filter((w) => {
+      if (filterLevel !== "all" && w.level !== filterLevel) return false;
+      if (!query) return true;
+      const hay = (w.word + " " + (w.ar || "") + " " + (w.def || "") + " " + (w.example || "")).toLowerCase();
+      return hay.includes(query);
+    }).sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+    list.innerHTML = "";
+    count.textContent = rows.length + " words" + (filterLevel !== "all" ? " at " + filterLevel : "") + (query ? " matching \"" + query + "\"" : "");
+    for (const w of rows.slice(0, 200)) {
+      list.append(el("div", { class: "card flat tight stack-sm" },
+        el("div", { class: "row-between" },
+          el("div", { class: "row", style: "gap:8px" },
+            el("strong", {}, w.word),
+            w.level ? el("span", { class: "pill pill-accent" }, w.level) : null,
+            w.ar ? el("span", { class: "small muted" }, w.ar) : null),
+          el("span", { class: "tiny faint" }, (w.reps || 0) + " reviews")),
+        w.example ? el("div", { class: "small muted" }, "\u201c" + w.example + "\u201d") : null,
+        el("div", { class: "row", style: "gap:6px" },
+          el("button", { class: "btn sm ghost", type: "button", onclick: () => speak(w.word) }, "Hear"),
+          el("button", { class: "btn sm ghost", type: "button", onclick: () => { navigator.clipboard && navigator.clipboard.writeText(w.word); toast("Copied"); } }, "Copy"))));
+    }
+    if (!rows.length) list.append(el("div", { class: "card flat" }, "Nothing here yet. Tap any word inside an activity to save it with its sentence."));
+  };
+  const search = el("input", { class: "field", type: "search", placeholder: "Search your words" });
+  search.addEventListener("input", () => { query = search.value.trim().toLowerCase(); render(); });
+  const chips = el("div", { class: "row wrap", style: "gap:6px" }, ...levels.map((lv) =>
+    el("button", { class: "chip", type: "button", onclick: (e) => {
+      filterLevel = lv;
+      for (const c of chips.children) c.classList.remove("pill-accent");
+      e.target.classList.add("pill-accent");
+      render();
+    } }, lv === "all" ? "all levels" : lv)));
+  chips.firstChild && chips.firstChild.classList.add("pill-accent");
+  const exportBtn = el("button", { class: "btn sm", type: "button" }, "Export");
+  exportBtn.addEventListener("click", () => {
+    const payload = {
+      exported: new Date().toISOString(),
+      words: words.map((w) => ({ word: w.word, level: w.level, arabic: w.ar, meaning: w.def,
+                                 sentence: w.example, reviews: w.reps || 0, due: w.due }))
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = el("a", { href: URL.createObjectURL(blob), download: "my-words.json" });
+    document.body.append(a); a.click(); a.remove();
+    toast("Exported " + words.length + " words");
+  });
+  const due = words.filter((w) => (w.due || 0) <= now());
+  root.append(el("div", { class: "card stack" },
+    el("div", { class: "section-label" }, "My words"),
+    el("h1", { style: "font-size:1.3rem" }, words.length + " words saved"),
+    el("div", { class: "small muted" }, due.length + " due for review now. Tap a word anywhere in the app to save it with the sentence you met it in."),
+    el("div", { class: "row wrap", style: "gap:8px" },
+      due.length ? el("button", { class: "btn primary sm", type: "button", onclick: () => v2ReviewWords(due.slice(0, 12), root) }, "Review " + Math.min(12, due.length) + " due") : null,
+      exportBtn)));
+  root.append(el("div", { class: "card stack" }, search, chips, count, list));
+  render();
+}
+
+async function v2ReviewWords(rows, root) {
+  let i = 0, correct = 0;
+  const holder = el("div", { class: "stack" });
+  root.innerHTML = "";
+  root.append(holder);
+  const step = async () => {
+    if (i >= rows.length) {
+      holder.innerHTML = "";
+      holder.append(el("div", { class: "card stack center" },
+        el("div", { class: "section-label" }, "Review done"),
+        el("h2", {}, i + " words"),
+        el("p", { class: "muted" }, "Every answer changed the next due date."),
+        el("a", { class: "btn primary", href: "#/words" }, "Back to My words")));
+      return;
+    }
+    const w = rows[i];
+    holder.innerHTML = "";
+    let answered = false;
+    const out = el("div", { class: "stack-sm" });
+    const buttons = el("div", { class: "row wrap", style: "gap:6px" });
+    [["Again", 1], ["Hard", 3], ["Good", 4], ["Easy", 5]].forEach(([label, g]) => {
+      buttons.append(el("button", { class: "btn sm", type: "button", onclick: async () => {
+        if (answered) return;
+        answered = true;
+        await gradeWord(w.id, g);
+        if (g >= 3) correct += 1;
+        i += 1;
+        step();
+      } }, label));
+    });
+    const reveal = el("button", { class: "btn primary sm", type: "button" }, "Show the meaning");
+    reveal.addEventListener("click", () => {
+      reveal.hidden = true;
+      out.append(el("div", { class: "small" }, el("span", { class: "muted" }, "Arabic: "), w.ar || "\u2014"),
+        el("div", { class: "small muted" }, w.def || ""),
+        w.example ? el("div", { class: "small" }, "\u201c" + w.example + "\u201d") : null,
+        buttons);
+    });
+    holder.append(el("div", { class: "card stack" },
+      el("div", { class: "tiny faint" }, "Word " + (i + 1) + " of " + rows.length),
+      el("h2", { style: "font-size:1.5rem" }, w.word),
+      reveal, out));
+  };
+  step();
+}
+
+/* ---------- long conversations ---------- */
+async function v2RoleplayLong(root, item, done) {
+  root.innerHTML = "";
+  let turn = 0, correct = 0;
+  const holder = el("div", { class: "stack" });
+  root.append(el("div", { class: "card stack" },
+    el("div", { class: "row wrap", style: "gap:6px" },
+      el("span", { class: "pill pill-accent" }, item.level),
+      el("span", { class: "chip" }, item.topic),
+      el("span", { class: "chip" }, item.turns.length + " turns")),
+    el("h2", { style: "font-size:1.2rem" }, item.title),
+    el("div", { class: "small muted" }, item.situation)), holder);
+  const step = () => {
+    if (turn >= item.turns.length) {
+      holder.innerHTML = "";
+      holder.append(el("div", { class: "card stack center" },
+        el("h3", {}, "Conversation finished"),
+        el("p", { class: "muted" }, correct + " of " + item.turns.length + " replies matched the model"),
+        el("button", { class: "btn primary", type: "button", onclick: () => done({ correct, total: item.turns.length, minutes: item.minutes || 6, skill: "speaking", itemId: item.id, itemType: "roleplay_long", level: item.level, topic: item.topic, tags: ["roleplay", "conversation"] }) }, "Continue")));
+      return;
+    }
+    const t = item.turns[turn];
+    holder.innerHTML = "";
+    const model = el("div", { class: "card flat tight stack-sm", hidden: true });
+    holder.append(el("div", { class: "card stack" },
+      el("div", { class: "tiny faint" }, "Turn " + (turn + 1) + " of " + item.turns.length),
+      el("div", { class: "quote" }, "\u201c" + t.say + "\u201d"),
+      el("div", { class: "row", style: "gap:6px" }, el("button", { class: "btn sm ghost", type: "button", onclick: () => speak(t.say) }, "Hear it")),
+      v2McqBlock({ q: "What do you say?", options: t.options, answer: t.answer, explain: null,
+        onAnswer: (ok) => {
+          if (ok) correct += 1;
+          model.hidden = false;
+          model.innerHTML = "";
+          model.append(el("div", { class: "section-label" }, "Model reply"),
+            el("div", { class: "small" }, t.model),
+            el("button", { class: "btn sm", type: "button", onclick: () => speak(t.model) }, "Hear the model"),
+            el("button", { class: "btn primary sm", type: "button", onclick: () => { turn += 1; step(); } }, "Next turn"));
+        } }),
+      model));
+  };
+  step();
+}
+
+/* ---------- placement, 30 items ---------- */
+async function v2Placement30(root) {
+  const plan = [["grammar", 3], ["vgap", 2], ["reading", 2], ["lcloze", 1]];
+  const items = [];
+  for (const lv of PATH_LEVELS) {
+    for (const [t, n] of plan) {
+      for (let k = 0; k < n; k++) {
+        const it = await cx2.pick(t, lv, { exclude: items.map((x) => x.item && x.item.id) });
+        if (!it) continue;
+        items.push({ type: t, item: t === "reading" ? Object.assign({}, it, { questions: (it.questions || []).slice(0, 1) }) : it });
+      }
+    }
+  }
+  const byLevel = {};
+  let i = 0;
+  root.innerHTML = "";
+  const view = el("div", { class: "stack" });
+  root.append(el("div", { class: "row-between small muted" }, el("span", {}, "Placement"), el("span", {}, items.length + " items, four levels")), view);
+  const step = async () => {
+    if (i >= items.length) return finish();
+    const entry = items[i];
+    view.innerHTML = "";
+    view.append(el("div", { class: "tiny faint" }, (i + 1) + " / " + items.length + " \u00b7 " + entry.item.level + " \u00b7 " + (V2_LABEL[entry.type] || entry.type)));
+    const holder = el("div", { class: "stack" });
+    view.append(holder);
+    await v2Run(holder, entry, (res) => {
+      const lv = entry.item.level;
+      byLevel[lv] = byLevel[lv] || { c: 0, t: 0 };
+      byLevel[lv].t += 1;
+      if (res && res.correct) byLevel[lv].c += res.correct;
+      i += 1;
+      step();
+    });
+  };
+  async function finish() {
+    let best = "A2";
+    for (const lv of PATH_LEVELS) {
+      const r = byLevel[lv];
+      if (r && r.t && r.c / r.t >= 0.6) best = lv;
+    }
+    const levels = {};
+    for (const s of SKILLS) levels[s.id] = best;
+    try {
+      await saveAssessment({ levels, type: "placement30", confidence: byLevel, ts: now() });
+      if (applyAssessmentLevels) await applyAssessmentLevels(levels, { type: "placement" });
+      await setCurrentLevel(best);
+    } catch (e) { console.warn(e); }
+    view.innerHTML = "";
+    const rows = PATH_LEVELS.map((lv) => {
+      const r = byLevel[lv] || { c: 0, t: 0 };
+      return el("div", { class: "row-between small" }, el("span", {}, lv), el("span", { class: "muted" }, r.c + "/" + r.t));
+    });
+    view.append(el("div", { class: "card stack center" },
+      el("div", { class: "section-label" }, "Result"),
+      el("h1", {}, best),
+      el("p", { class: "muted" }, "You start at " + best + ". Everything below stays open for review."),
+      el("div", { class: "card flat tight stack-sm" }, ...rows),
+      el("div", { class: "row", style: "gap:8px;justify-content:center" },
+        el("a", { class: "btn primary", href: "#/home" }, "Go to the hub"),
+        el("button", { class: "btn ghost", type: "button", onclick: () => v2Assess(root) }, "Take it again"))));
+  }
+  step();
+}
+
+/* ---------- shadowing: word by word ---------- */
+function v2WordMarks(target, said) {
+  const sc = v2Score(target, said);
+  const wrong = sc.marks.filter((m) => !m.ok);
+  const line = el("div", { class: "dict-line" }, ...sc.marks.map((m) => {
+    const s = el("span", { class: m.ok ? "ok" : "miss", role: m.ok ? null : "button", tabindex: m.ok ? null : "0", title: m.ok ? "" : "Tap to hear it" }, m.w + " ");
+    if (!m.ok) s.addEventListener("click", () => speak(m.w, { rate: 0.85 }));
+    return s;
+  }));
+  const box = el("div", { class: "stack-sm" }, line,
+    el("div", { class: "tiny faint" }, Math.round(sc.ratio * 100) + "% of the words came back"));
+  if (wrong.length) {
+    box.append(el("div", { class: "small muted" }, "Say these again, one by one:"));
+    const row = el("div", { class: "row wrap", style: "gap:6px" });
+    for (const w of wrong.slice(0, 8)) {
+      row.append(el("button", { class: "chip", type: "button", onclick: () => speak(w.w, { rate: 0.8 }) }, "\u25b6 " + w.w));
+    }
+    box.append(row);
+    box.append(el("button", { class: "btn sm", type: "button", onclick: () => {
+      let i = 0;
+      const next = () => { if (i >= wrong.length) return; speak(wrong[i++].w, { rate: 0.8, onEnd: () => setTimeout(next, 500) }); };
+      next();
+    } }, "Hear every missed word"));
+  }
+  return box;
+}
+
+/* ==== v2/06-extras.js ==== */
+/* Weekly report, weekly mini-exam, audio mode, offline download, work mode,
+   detailed writing feedback and the monthly before/after recording. */
+
+function v2WeekStart() {
+  const d = new Date();
+  const day = d.getDay(); // 0 = Sunday
+  d.setDate(d.getDate() - ((day + 1) % 7)); // Monday
+  d.setHours(0, 0, 0, 0);
+  return d.getTime();
+}
+
+async function v2WeekRows(offsetWeeks = 0) {
+  const start = v2WeekStart() - offsetWeeks * 7 * DAY;
+  const end = start + 7 * DAY;
+  const rows = (await attemptsSince(start)) || [];
+  return rows.filter((r) => r.ts < end);
+}
+
+function v2SkillTable(rows) {
+  const out = {};
+  for (const s of SKILLS) out[s.id] = { total: 0, correct: 0, minutes: 0 };
+  for (const r of rows) {
+    const cell = out[r.skill];
+    if (!cell) continue;
+    cell.total += 1;
+    if (r.correct) cell.correct += 1;
+    cell.minutes += (r.ms || 0) / 60000;
+  }
+  return out;
+}
+
+/* ---------- weekly report ---------- */
+async function v2Report(root) {
+  const rows = await v2WeekRows(0);
+  const last = await v2WeekRows(1);
+  const table = v2SkillTable(rows);
+  const lastTable = v2SkillTable(last);
+  const misses = await missTags(10);
+  const minutes = Math.round(rows.reduce((n, r) => n + (r.ms || 0) / 60000, 0));
+  const correct = rows.filter((r) => r.correct).length;
+  const acc = rows.length ? Math.round((correct / rows.length) * 100) : 0;
+  const weakest = SKILLS.map((s) => ({ s, c: table[s.id] })).filter((x) => x.c.total >= 3)
+    .sort((a, b) => (a.c.correct / a.c.total) - (b.c.correct / b.c.total))[0];
+  const top = misses[0];
+  root.innerHTML = "";
+  try { root.append(await v2RoundsCard()); } catch (e) { console.warn("rounds", e && e.message); }
+  root.append(el("div", { class: "card stack" },
+    el("div", { class: "section-label" }, "This week"),
+    el("h1", { style: "font-size:1.3rem" }, minutes + " minutes \u00b7 " + acc + "% correct"),
+    el("div", { class: "row wrap", style: "gap:6px" },
+      el("span", { class: "chip" }, rows.length + " answers"),
+      el("span", { class: "chip" }, "last week: " + Math.round(last.reduce((n, r) => n + (r.ms || 0) / 60000, 0)) + " min"))));
+  const per = el("div", { class: "card stack" }, sectionTitle("Accuracy by skill"));
+  for (const s of SKILLS) {
+    const c = table[s.id];
+    const p = c.total ? Math.round((c.correct / c.total) * 100) : 0;
+    per.append(el("div", { class: "stack-sm" },
+      el("div", { class: "row-between small" },
+        el("span", {}, s.name),
+        el("span", { class: "muted" }, c.total ? p + "% \u00b7 " + c.total + " answers" : "nothing this week")),
+      progressBar(p, 100)));
+  }
+  root.append(per);
+  root.append(el("div", { class: "card stack" },
+    sectionTitle("What keeps going wrong"),
+    misses.length ? el("div", { class: "stack-sm" }, ...misses.map((m) => el("div", { class: "row-between small" },
+      el("span", {}, m.tag), el("span", { class: "muted" }, m.count + " misses"))))
+      : el("div", { class: "small muted" }, "No repeated mistakes recorded yet.")));
+  root.append(el("div", { class: "card stack", style: "border-color:var(--accent)" },
+    el("div", { class: "section-label" }, "One thing for next week"),
+    el("div", { class: "small" },
+      weakest ? "Spend the first five minutes of every session on " + weakest.s.name.toLowerCase() + "; it is your weakest skill this week at " + Math.round((weakest.c.correct / weakest.c.total) * 100) + "%."
+        : top ? "Drill \u201c" + top.tag + "\u201d before anything new: it came back " + top.count + " times."
+        : "Keep the daily session; there is not enough data yet for a specific recommendation.")));
+}
+
+/* ---------- weekly mini exam ---------- */
+async function v2Exam(root) {
+  const lv = await currentLevel();
+  const types = ["grammar", "vgap", "reading", "lcloze", "dictation", "order", "cloze", "listening"];
+  const items = [];
+  for (let i = 0; i < 20; i++) {
+    const t = types[i % types.length];
+    const it = await cx2.pick(t, lv, { exclude: items.map((x) => x.item && x.item.id) });
+    if (it) items.push({ type: t, item: t === "reading" ? Object.assign({}, it, { questions: (it.questions || []).slice(0, 1) }) : it });
+  }
+  const store = (await db.get("meta", "exams")) || { k: "exams", v: [] };
+  const last = store.v.length ? store.v[store.v.length - 1] : null;
+  let i = 0, correct = 0, total = 0;
+  root.innerHTML = "";
+  const view = el("div", { class: "stack" });
+  root.append(el("div", { class: "row-between small muted" },
+    el("span", {}, "Weekly exam \u00b7 " + lv),
+    el("span", {}, last ? "last: " + last.score + "/" + last.total : "first one")), view);
+  const step = async () => {
+    if (i >= items.length) return finish();
+    const entry = items[i];
+    view.innerHTML = "";
+    view.append(el("div", { class: "tiny faint" }, (i + 1) + " / " + items.length + " \u00b7 " + (V2_LABEL[entry.type] || entry.type)));
+    const holder = el("div", { class: "stack" });
+    view.append(holder);
+    await v2Run(holder, entry, (res) => {
+      total += (res && res.total) || 0;
+      correct += (res && res.correct) || 0;
+      i += 1;
+      step();
+    });
+  };
+  async function finish() {
+    store.v.push({ ts: now(), level: lv, score: correct, total: total });
+    store.v = store.v.slice(-24);
+    await db.put("meta", store);
+    view.innerHTML = "";
+    const diff = last ? correct - last.score : null;
+    view.append(el("div", { class: "card stack center" },
+      el("div", { class: "section-label" }, "Exam result"),
+      el("h1", {}, correct + " / " + total),
+      el("p", { class: "muted" }, diff == null ? "This is your baseline; the next one is compared with it."
+        : diff > 0 ? "Up " + diff + " from last week." : diff === 0 ? "Same as last week." : "Down " + Math.abs(diff) + " from last week."),
+      el("div", { class: "row", style: "gap:8px;justify-content:center" },
+        el("a", { class: "btn primary", href: "#/home" }, "Home"),
+        el("a", { class: "btn ghost", href: "#/report" }, "Weekly report"))));
+  }
+  step();
+}
+
+/* ---------- audio mode: hands free ---------- */
+var v2AudioTimer = null;
+async function v2AudioMode(root) {
+  const lv = await currentLevel();
+  const queue = [];
+  for (let i = 0; i < 8; i++) {
+    const t = ["dictation", "shadow", "lcloze", "listening"][i % 4];
+    const it = await cx2.pick(t, lv, { exclude: queue.map((q) => q.item.id) });
+    if (it) queue.push({ type: t, item: it });
+  }
+  let idx = 0, playing = false;
+  root.innerHTML = "";
+  const status = el("div", { class: "small muted" }, "Ready. Put the phone in your pocket.");
+  const nowBox = el("div", { class: "card flat tight stack-sm" }, "Nothing playing.");
+  const btn = el("button", { class: "btn primary", type: "button" }, "Play hands free");
+  const nextBtn = el("button", { class: "btn sm", type: "button" }, "Next");
+  const stopBtn = el("button", { class: "btn sm ghost", type: "button" }, "Stop");
+  const playOne = (entry, then) => {
+    const it = entry.item;
+    nowBox.innerHTML = "";
+    nowBox.append(el("div", { class: "section-label" }, (V2_LABEL[entry.type] || entry.type) + " \u00b7 " + it.level));
+    const speakThen = (texts, k = 0) => {
+      if (k >= texts.length) { then && then(); return; }
+      if (texts[k].who) nowBox.append(el("div", { class: "tiny faint" }, texts[k].who));
+      speak(texts[k].text, { rate: 0.95, onEnd: () => setTimeout(() => speakThen(texts, k + 1), 700) });
+    };
+    if (entry.type === "listening") speakThen((it.lines || []).slice(0, 6));
+    else if (entry.type === "lcloze") { speakThen([{ text: it.audio || it.text }]); }
+    else if (entry.type === "dictation" || entry.type === "shadow") { speakThen([{ text: it.text }, { text: it.text }]); }
+    else speakThen([{ text: it.text || "" }]);
+  };
+  const advance = () => {
+    if (!playing) return;
+    if (idx >= queue.length) { playing = false; status.textContent = "Finished."; btn.textContent = "Play hands free"; return; }
+    const entry = queue[idx];
+    status.textContent = (idx + 1) + " of " + queue.length;
+    if ("mediaSession" in navigator) {
+      try {
+        navigator.mediaSession.metadata = new window.MediaMetadata({
+          title: (V2_LABEL[entry.type] || entry.type) + " \u00b7 " + entry.item.level,
+          artist: "English practice", album: "Hands free"
+        });
+        navigator.mediaSession.setActionHandler("nexttrack", () => { idx += 1; advance(); });
+        navigator.mediaSession.setActionHandler("previoustrack", () => { idx = Math.max(0, idx - 1); advance(); });
+      } catch (e) {}
+    }
+    playOne(entry, () => { idx += 1; if (playing) setTimeout(advance, 1200); });
+  };
+  btn.addEventListener("click", () => {
+    if (playing) { playing = false; stop(); btn.textContent = "Play hands free"; return; }
+    playing = true; btn.textContent = "Pause"; idx = 0; advance();
+  });
+  nextBtn.addEventListener("click", () => { stop(); idx += 1; if (playing) advance(); });
+  stopBtn.addEventListener("click", () => { playing = false; stop(); btn.textContent = "Play hands free"; status.textContent = "Stopped."; });
+  root.append(el("div", { class: "card stack" },
+    el("div", { class: "section-label" }, "Hands free"),
+    el("h1", { style: "font-size:1.25rem" }, "Listen while you move"),
+    el("div", { class: "small muted" }, "Eight items at your level play one after another. The lock screen shows what is playing; the next button on your headphones moves on."),
+    el("div", { class: "row wrap", style: "gap:8px" }, btn, nextBtn, stopBtn), status),
+    nowBox,
+    el("div", { class: "card stack" }, sectionTitle("Queue"),
+      el("div", { class: "stack-sm" }, ...queue.map((q, k) => el("div", { class: "row-between small" },
+        el("span", {}, (k + 1) + ". " + (V2_LABEL[q.type] || q.type)), el("span", { class: "muted" }, q.item.level))))));
+}
+
+/* ---------- offline: download the whole library ---------- */
+async function v2Offline(root) {
+  const index = await cx2.index();
+  const total = Object.values(index.types).reduce((n, t) => n + t.chunks.length, 0);
+  const bar = el("div", { class: "card flat tight" }, progressBar(0, total));
+  const label = el("div", { class: "small muted" }, "0 of " + total + " files");
+  const btn = el("button", { class: "btn primary", type: "button" }, "Download everything");
+  btn.addEventListener("click", async () => {
+    btn.disabled = true;
+    let done = 0;
+    for (const [t, meta] of Object.entries(index.types)) {
+      for (const row of meta.chunks) {
+        try { await cx2Chunk(row.path); } catch (e) {}
+        done += 1;
+        if (done % 5 === 0 || done === total) {
+          bar.innerHTML = "";
+          bar.append(progressBar(done, total));
+          label.textContent = done + " of " + total + " files";
+        }
+      }
+    }
+    btn.textContent = "Downloaded";
+    toast("The library works offline now");
+  });
+  root.append(el("div", { class: "card stack" },
+    el("div", { class: "section-label" }, "Offline"),
+    el("h1", { style: "font-size:1.25rem" }, "Keep the library on the phone"),
+    el("div", { class: "small muted" }, "The app already works offline for everything you opened once. This fetches the rest once, so a session works with no connection at all."),
+    btn, label, bar));
+  const perm = el("div", { class: "card stack" },
+    sectionTitle("Daily reminder"),
+    el("div", { class: "small muted" }, "A local notification at your practice time while the app is open. Phones do not allow a web app to wake itself without a push server, so this is the honest version."),
+    el("button", { class: "btn sm", type: "button", onclick: async () => {
+      if (!("Notification" in window)) { toast("This browser has no notifications"); return; }
+      const p = await Notification.requestPermission();
+      if (p === "granted") {
+        await db.put("meta", { k: "notify", v: { enabled: true, hour: 20 }, ts: now() });
+        new Notification("Reminder set", { body: "I will nudge you at 20:00 while the app is open." });
+        toast("Reminder set");
+      } else toast("Notifications refused");
+    } }, "Allow notifications"));
+  root.append(perm);
+}
+
+/* ---------- work mode ---------- */
+async function v2WorkMode(root) {
+  const lv = await currentLevel();
+  const index = await cx2.index();
+  const wanted = ["work", "law", "business"];
+  const pool = [];
+  for (const [t, meta] of Object.entries(index.types)) {
+    const rows = (meta.chunks || []).filter((c) => wanted.includes(c.field) && c.level === lv);
+    if (rows.length) pool.push({ t, rows });
+  }
+  root.innerHTML = "";
+  root.append(el("div", { class: "card stack" },
+    el("div", { class: "section-label" }, "Work mode"),
+    el("h1", { style: "font-size:1.25rem" }, "English for the office and the court"),
+    el("div", { class: "small muted" }, "Meetings, calls, emails, clients, legal wording. Built only from work, law and business content at " + lv + "."),
+    el("button", { class: "btn primary", type: "button", onclick: async () => {
+      const queue = [];
+      let guard = 0;
+      while (queue.length < 10 && guard < 60) {
+        guard += 1;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        if (!pick) break;
+        const row = pick.rows[Math.floor(Math.random() * pick.rows.length)];
+        const doc = await cx2Chunk(row.path);
+        const items = (doc.items || []).filter((it) => !queue.some((q) => q.item.id === it.id));
+        if (!items.length) continue;
+        const item = items[Math.floor(Math.random() * items.length)];
+        if (queue.some((q) => q.type === pick.t && queue[queue.length - 1] && queue[queue.length - 1].type === pick.t)) continue;
+        queue.push({ type: pick.t, item, level: item.level });
+      }
+      if (!queue.length) { toast("No work content at this level yet"); return; }
+      v2Queue = queue; v2QueueIndex = 0;
+      location.hash = "/run";
+    } }, "Start a work session")));
+  const list = el("div", { class: "stack-sm" });
+  for (const p of pool) {
+    list.append(el("div", { class: "row-between small" }, el("span", {}, V2_LABEL[p.t] || p.t), el("span", { class: "muted" }, p.rows.length + " files")));
+  }
+  root.append(el("div", { class: "card stack" }, sectionTitle("What it draws from"), list));
+}
+
+/* ---------- monthly before / after ---------- */
+var V2_CHECK_PROMPT = "Talk for one minute about your work: what you do, who you deal with, and one problem you solved this month. Do not read anything.";
+async function v2VoiceCheck(root) {
+  const store = (await db.get("meta", "voiceChecks")) || { k: "voiceChecks", v: [] };
+  const last = store.v.length ? store.v[store.v.length - 1] : null;
+  root.innerHTML = "";
+  let rec = null, started = 0;
+  const out = el("div", { class: "stack-sm" });
+  const btn = el("button", { class: "btn primary", type: "button" }, "Record one minute");
+  btn.addEventListener("click", () => {
+    if (!sttAvailable()) { toast("Speech recognition is not available here"); return; }
+    if (rec) { finish(); return; }
+    rec = new Recognizer({ lang: "en-US" });
+    rec.start();
+    started = now();
+    btn.textContent = "Stop and save";
+    setTimeout(() => { if (rec) finish(); }, 62000);
+  });
+  async function finish() {
+    const ms = now() - started;
+    const text = rec && rec.text ? rec.text() : "";
+    if (rec) { rec.stop(); rec = null; }
+    btn.textContent = "Record again";
+    const m = speakingMetrics(text, ms);
+    const entry = { ts: now(), month: new Date().toISOString().slice(0, 7), transcript: text,
+                    words: m.words, wpm: m.wpm, seconds: Math.round(ms / 1000), arabic: m.arabicWords.length };
+    store.v.push(entry);
+    store.v = store.v.slice(-24);
+    await db.put("meta", store);
+    out.innerHTML = "";
+    out.append(el("div", { class: "small" }, "Saved: " + entry.words + " words in " + entry.seconds + " seconds, " + entry.wpm + " wpm, " + entry.arabic + " Arabic words."));
+    if (last) out.append(el("div", { class: "small muted" }, "Last time (" + last.month + "): " + last.words + " words, " + last.wpm + " wpm."));
+  }
+  root.append(el("div", { class: "card stack" },
+    el("div", { class: "section-label" }, "Before and after"),
+    el("h1", { style: "font-size:1.2rem" }, "The same question every month"),
+    el("div", { class: "quote" }, V2_CHECK_PROMPT),
+    btn, out,
+    el("div", { class: "stack-sm" }, ...store.v.slice().reverse().map((v) => el("div", { class: "row-between small" },
+      el("span", {}, v.month), el("span", { class: "muted" }, v.words + " words \u00b7 " + v.wpm + " wpm"))))));
+}
+
+/* ---------- detailed writing feedback ---------- */
+function v2WritingFeedback(text, item) {
+  const a = analyze(text);
+  const reasons = {
+    "Write I with a capital letter.": "English writes the pronoun I in capitals, always.",
+    "Apostrophe missing in a contraction.": "A missing apostrophe changes the word: dont \u2192 don't.",
+    "Write a lot as two words.": "a lot is two words; alot is not a word.",
+    "more better: use better.": "One comparative only: better, not more better.",
+    "discuss about: use discuss.": "discuss takes no preposition: discuss the plan.",
+    "depends of: use depends on.": "The verb is depend on.",
+    "These nouns have no plural form.": "information, advice and equipment are uncountable.",
+    "Third person singular needs -s: he goes.": "With he, she, it the verb takes -s in the present.",
+    "I am agree: use I agree.": "agree is a verb, not an adjective.",
+    "go home takes no to.": "go home, go there, go abroad: no to.",
+    "A word is repeated twice.": "A repeated word is usually a typing slip.",
+    "No space before a comma or a full stop.": "Punctuation sticks to the word before it.",
+    "Double space: keep one.": "One space between words.",
+    "This is short for the task. Add one more idea.": "The task asks for a little more."
+  };
+  const rows = a.issues.map((is) => {
+    const reason = reasons[is.message] || "";
+    let fixed = "";
+    if (is.message.startsWith("A sentence starts with a small letter")) {
+      fixed = is.message.replace("A sentence starts with a small letter: ", "");
+      fixed = fixed.charAt(0).toUpperCase() + fixed.slice(1);
+    }
+    return { message: is.message, reason, fixed };
+  });
+  const focus = rows.length ? rows[0].message : "Nothing systematic; read it once aloud before you send it.";
+  return { words: a.words, sentences: a.sentences, rows, focus };
+}
+
+/* ==== v2/07-conversation.js ==== */
+/* Fluency conversation: 30+ turns, his own reply (voice or typed), a short model
+   after each turn, and fluency numbers compared with the last run. */
+
+function v2Fluency(text, ms, pauses) {
+  const words = (text || "").match(/[A-Za-z']+/g) || [];
+  const minutes = Math.max(ms / 60000, 1 / 60);
+  return {
+    words: words.length,
+    seconds: Math.round(ms / 1000),
+    wpm: Math.round(words.length / minutes),
+    pauses: pauses || 0,
+    arabic: (text || "").match(/[\u0600-\u06FF]+/g) || []
+  };
+}
+
+async function v2Conversation(root, item, done) {
+  const store = (await db.get("meta", "conversations")) || { k: "conversations", v: {} };
+  const previous = store.v[item.id] || null;
+  let turn = 0;
+  const totals = { words: 0, seconds: 0, pauses: 0, chunkHits: 0, replies: 0 };
+  root.innerHTML = "";
+  const head = el("div", { class: "card stack" },
+    el("div", { class: "row wrap", style: "gap:6px" },
+      el("span", { class: "pill pill-accent" }, item.level),
+      el("span", { class: "chip" }, item.topic),
+      el("span", { class: "chip" }, item.turns.length + " turns")),
+    el("h2", { style: "font-size:1.2rem" }, item.title),
+    el("div", { class: "small muted" }, item.situation),
+    previous ? el("div", { class: "tiny faint" }, "Last time: " + previous.wpm + " wpm, " + previous.pauses + " pauses, chunks used " + Math.round(previous.chunkRate * 100) + "%") : el("div", { class: "tiny faint" }, "First run: this becomes your baseline."));
+  const holder = el("div", { class: "stack" });
+  root.append(head, holder);
+
+  const finish = async () => {
+    const minutes = Math.max(1, Math.round(totals.seconds / 60));
+    const wpm = totals.seconds ? Math.round(totals.words / (totals.seconds / 60)) : 0;
+    const chunkRate = totals.replies ? totals.chunkHits / totals.replies : 0;
+    store.v[item.id] = { ts: now(), wpm, pauses: totals.pauses, chunkRate, words: totals.words };
+    await db.put("meta", store);
+    holder.innerHTML = "";
+    holder.append(el("div", { class: "card stack center" },
+      el("div", { class: "section-label" }, "Conversation finished"),
+      el("h1", {}, wpm + " wpm"),
+      el("p", { class: "muted" }, totals.words + " words in " + Math.round(totals.seconds) + " seconds \u00b7 " + totals.pauses + " pauses \u00b7 chunks used in " + Math.round(totals.chunkRate * 100) + "% of replies"),
+      previous ? el("p", { class: "small " + (wpm >= previous.wpm ? "good" : "warn") },
+        wpm >= previous.wpm ? "Faster than last time (" + previous.wpm + " wpm)." : "Slower than last time (" + previous.wpm + " wpm).") : null,
+      el("button", { class: "btn primary", type: "button", onclick: () => done({ correct: totals.chunkHits, total: totals.replies || 1, minutes, skill: "speaking", itemId: item.id, itemType: "conversation", level: item.level, topic: item.topic, tags: ["conversation", "fluency"] }) }, "Save and continue")));
+  };
+
+  const step = () => {
+    if (turn >= item.turns.length) return finish();
+    const t = item.turns[turn];
+    holder.innerHTML = "";
+    const box = el("div", { class: "card stack" });
+    box.append(el("div", { class: "tiny faint" }, "Turn " + (turn + 1) + " of " + item.turns.length + " \u00b7 " + (t.level || item.level)));
+    box.append(el("div", { class: "quote" }, "\u201c" + t.say + "\u201d"));
+    box.append(el("div", { class: "row", style: "gap:6px" },
+      el("button", { class: "btn sm ghost", type: "button", onclick: () => speak(t.say) }, "Hear it")));
+    box.append(el("div", { class: "card flat tight stack-sm" },
+      el("div", { class: "section-label" }, "Use this chunk"),
+      el("div", { class: "small" }, t.chunk),
+      el("button", { class: "btn sm ghost", type: "button", onclick: () => speak(t.chunk) }, "Hear the chunk")));
+    const input = el("textarea", { class: "field", rows: "2", placeholder: "Type your reply, or record it" });
+    const status = el("div", { class: "small muted" }, "");
+    const out = el("div", { class: "stack-sm" });
+    let rec = null, started = 0, lastFinal = 0, pauses = 0, heard = "";
+    const recBtn = el("button", { class: "btn sm", type: "button" }, "Speak");
+    const stopRec = () => {
+      const ms = now() - started;
+      heard = rec && rec.text ? rec.text() : "";
+      if (rec) { rec.stop(); rec = null; }
+      recBtn.textContent = "Speak again";
+      status.textContent = heard ? "I heard: " + heard : "I did not catch words; type it or try again.";
+      if (heard && !input.value) input.value = heard;
+      return ms;
+    };
+    recBtn.addEventListener("click", () => {
+      if (rec) { stopRec(); return; }
+      if (!sttAvailable()) { toast("Speech recognition is not available here"); return; }
+      try {
+        rec = new Recognizer({ lang: "en-US", onFinal: () => { const t2 = now(); if (lastFinal && t2 - lastFinal > 2000) pauses += 1; lastFinal = t2; } });
+        rec.start();
+        started = now(); lastFinal = started;
+        recBtn.textContent = "Stop";
+        status.textContent = "Listening\u2026";
+      } catch (e) { toast("Microphone not available"); }
+    });
+    const send = el("button", { class: "btn primary sm", type: "button" }, "Send reply");
+    send.addEventListener("click", () => {
+      const text = input.value.trim() || heard;
+      const ms = started ? now() - started : Math.max(4000, text.split(/\s+/).length * 600);
+      if (!text) { toast("Say or type something first"); return; }
+      const f = v2Fluency(text, ms, pauses);
+      const usedChunk = v2Norm(text).includes(v2Norm(t.chunk).slice(0, Math.min(12, v2Norm(t.chunk).length)));
+      totals.words += f.words; totals.seconds += f.seconds; totals.pauses += f.pauses;
+      totals.replies += 1; if (usedChunk) totals.chunkHits += 1;
+      out.innerHTML = "";
+      out.append(el("div", { class: "card flat tight stack-sm" },
+        el("div", { class: "section-label" }, "Model reply (shorter and faster)"),
+        el("div", { class: "small" }, t.model),
+        el("button", { class: "btn sm ghost", type: "button", onclick: () => speak(t.model) }, "Hear the model"),
+        el("div", { class: "row wrap", style: "gap:6px" },
+          el("span", { class: "chip" }, f.words + " words"),
+          el("span", { class: "chip" }, f.wpm + " wpm"),
+          el("span", { class: "chip" }, f.pauses + " pauses"),
+          el("span", { class: "chip" }, usedChunk ? "chunk used" : "chunk not used"),
+          f.arabic.length ? el("span", { class: "chip warn" }, f.arabic.length + " Arabic words") : null),
+        el("button", { class: "btn primary sm", type: "button", onclick: () => { turn += 1; step(); } }, "Next turn")));
+    });
+    box.append(input, el("div", { class: "row wrap", style: "gap:6px" }, recBtn, send), status, out);
+    holder.append(box);
+  };
+  step();
+}
+
+
+/* free talk: any topic, no interruption, gentle notes at the end */
+async function v2FreeTalk(root) {
+  const store = (await db.get("meta", "freeTalk")) || { k: "freeTalk", v: [] };
+  let rec = null, started = 0, lastFinal = 0, pauses = 0;
+  root.innerHTML = "";
+  const out = el("div", { class: "stack" });
+  const btn = el("button", { class: "btn primary", type: "button" }, "Start talking");
+  const status = el("div", { class: "small muted" }, "Any topic you like. I will not interrupt; the notes come at the end.");
+  btn.addEventListener("click", () => {
+    if (rec) { finish(); return; }
+    if (!sttAvailable()) { toast("Speech recognition is not available here"); return; }
+    rec = new Recognizer({ lang: "en-US", onFinal: () => { const t = now(); if (lastFinal && t - lastFinal > 2000) pauses += 1; lastFinal = t; } });
+    rec.start();
+    started = now(); lastFinal = started;
+    btn.textContent = "Stop and get notes";
+    status.textContent = "Listening. Take your time.";
+    setTimeout(() => { if (rec) finish(); }, 180000);
+  });
+  async function finish() {
+    const ms = now() - started;
+    const text = rec && rec.text ? rec.text() : "";
+    if (rec) { rec.stop(); rec = null; }
+    btn.textContent = "Talk again";
+    const f = v2Fluency(text, ms, pauses);
+    const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter((s) => s.split(/\s+/).length >= 4);
+    const best = sentences.slice().sort((a, b) => b.split(/\s+/).length - a.split(/\s+/).length)[0] || "";
+    const tidy = best.replace(/\bi\b/g, "I").replace(/\s+/g, " ").trim();
+    const fixed = tidy ? tidy.charAt(0).toUpperCase() + tidy.slice(1) + (/[.!?]$/.test(tidy) ? "" : ".") : "";
+    store.v.push({ ts: now(), words: f.words, wpm: f.wpm, pauses: f.pauses, best: fixed });
+    store.v = store.v.slice(-30);
+    await db.put("meta", store);
+    const prev = store.v.length > 1 ? store.v[store.v.length - 2] : null;
+    out.innerHTML = "";
+    out.append(el("div", { class: "card stack" },
+      el("div", { class: "section-label" }, "Notes, after the fact"),
+      el("div", { class: "row wrap", style: "gap:6px" },
+        el("span", { class: "chip" }, f.words + " words"),
+        el("span", { class: "chip" }, f.wpm + " wpm"),
+        el("span", { class: "chip" }, f.pauses + " long pauses"),
+        f.arabic.length ? el("span", { class: "chip warn" }, f.arabic.length + " Arabic words") : null),
+      prev ? el("div", { class: "small muted" }, "Last time: " + prev.words + " words, " + prev.wpm + " wpm.") : null,
+      fixed ? el("div", { class: "card flat tight stack-sm" },
+        el("div", { class: "section-label" }, "Your best sentence, tidied"),
+        el("div", { class: "small" }, fixed),
+        el("button", { class: "btn sm ghost", type: "button", onclick: () => speak(fixed) }, "Hear it")) : null,
+      el("div", { class: "small muted" }, "Nothing was corrected while you spoke. That is the point: fluency first, accuracy after."),
+      el("button", { class: "btn primary sm", type: "button", onclick: () => v2FreeTalk(root) }, "Talk again")));
+  }
+  root.append(el("div", { class: "card stack" },
+    el("div", { class: "section-label" }, "Free talk"),
+    el("h1", { style: "font-size:1.25rem" }, "Say anything"),
+    el("div", { class: "small muted" }, "Pick any topic: your week, a film, a case, a plan. Speak for as long as you like."),
+    btn, status), out);
+}
+
+/* ==== v2/08-gate.js ==== */
+/* The gate, version 2: a level opens on measured performance, never on how big
+   the library is. Two ways through: the practice gate (per-skill volume plus
+   recent accuracy) or a promotion test taken at any time. Both are computed
+   from real attempts in the attempts store. */
+
+var PROMO = {
+  perSkill: 6,        /* items per skill in the promotion test */
+  fromLevel: 2,       /* of those 6, how many come from the level he is leaving */
+  skills: ["reading", "listening", "grammar", "vocabulary"],
+  typeFor: { reading: "reading", listening: "listening", grammar: "grammar", vocabulary: "vgap" },
+  pass: 0.8,          /* 80% of the whole test */
+  skillPass: 0.5,     /* and at least half right in every skill: no skipping a skill */
+  minItems: 20,
+  lockAttempts: 20,   /* after a fail: 20 new activities ... */
+  lockHours: 12       /* ... or 12 hours before the next try */
+};
+
+var PASSED = {};        /* level left -> {ts, score, total, target} */
+var GATE_STATE = null;  /* cached, computed from attempts */
+var GATE_INITED = false;
+
+function v2Pid() { return (state && state.profile && state.profile.id) || "p"; }
+
+async function v2GateInit(force) {
+  if (GATE_INITED && !force) return GATE_STATE;
+  const pid = v2Pid();
+  let rows = [];
+  try {
+    rows = await db.byIndex("attempts", "byProfileTs", IDBKeyRange.bound([pid, 0], [pid, Date.now() + 1e12])) || [];
+  } catch (e) { rows = []; }
+  try {
+    const passRow = await db.get("meta", "levelPass_" + pid);
+    PASSED = (passRow && passRow.v) || {};
+  } catch (e) { PASSED = {}; }
+
+  const levels = {};
+  for (const lv of PATH_LEVELS) {
+    const cells = {};
+    for (const s of SKILLS) cells[s.id] = { done: 0, total: 0, correct: 0, recent: [], recentAcc: null, ids: new Set() };
+    levels[lv] = { cells, attempts: 0 };
+  }
+  for (const a of rows) {
+    const lv = a.level && levels[a.level] ? a.level : null;
+    if (!lv) continue;
+    const skill = TYPE_SKILL[a.itemType] || a.skill;
+    const cell = levels[lv].cells[skill];
+    if (!cell) continue;
+    levels[lv].attempts += 1;
+    cell.total += 1;
+    if (a.correct) cell.correct += 1;
+    if (a.itemId && !cell.ids.has(a.itemId)) { cell.ids.add(a.itemId); cell.done += 1; }
+    if (!a.noAccuracy) cell.recent.push({ ts: a.ts, correct: a.correct ? 1 : 0 });
+  }
+  const totalAttempts = rows.length || 0;
+  for (const lv of PATH_LEVELS) {
+    const above = PATH_LEVELS.slice(PATH_LEVELS.indexOf(lv));
+    const aboveCount = above.reduce((n, l) => n + levels[l].attempts, 0);
+    for (const s of SKILLS) {
+      const c = levels[lv].cells[s.id];
+      c.recent.sort((x, y) => y.ts - x.ts);
+      const win = c.recent.slice(0, 24);
+      c.recentAcc = win.length ? win.reduce((n, x) => n + x.correct, 0) / win.length : null;
+      c.recentN = win.length;
+      c.acc = c.total ? c.correct / c.total : null;
+    }
+    levels[lv].levelMix = totalAttempts ? aboveCount / totalAttempts : 0;
+  }
+  GATE_STATE = { levels, rows, totalAttempts, pid };
+  GATE_INITED = true;
+  return GATE_STATE;
+}
+
+/* A cell passes when there is enough distinct practice AND the recent
+   accuracy on that skill clears the bar. Lifetime accuracy alone can hide a
+   skill that has gone stale, so recent work decides. */
+function v2CellOk(cell, gate) {
+  if (!cell) return false;
+  const acc = cell.recentAcc == null ? 0 : cell.recentAcc;
+  return cell.done >= gate.need && cell.recentN >= 6 && acc >= gate.acc;
+}
+
+function v2GateState(level) {
+  const lv = GATE_STATE && GATE_STATE.levels[level];
+  return lv || null;
+}
+
+/* Readiness for leaving `level`: measured, with the parts shown separately. */
+function v2Readiness(level) {
+  const gate = gateFor(level);
+  const st = v2GateState(level);
+  const cells = (st && st.cells) || {};
+  let cov = 0, accSum = 0, accN = 0, variety = 0;
+  const rows = [];
+  const missing = [];
+  for (const s of SKILLS) {
+    const c = cells[s.id] || { done: 0, total: 0, recentAcc: null, recentN: 0 };
+    const ok = v2CellOk(c, gate);
+    const accPct = c.recentAcc == null ? 0 : Math.round(c.recentAcc * 100);
+    cov += Math.min(1, c.done / gate.need);
+    if (c.recentN >= 6) { accSum += Math.min(1, (c.recentAcc || 0) / gate.acc); accN += 1; }
+    if (c.done >= 3) variety += 1;
+    rows.push({ skill: s.id, name: s.name, done: c.done, need: gate.need, acc: accPct, recentN: c.recentN, ok });
+    if (!ok) {
+      if (!c.done) missing.push(s.name + ": not started");
+      else if (c.done < gate.need) missing.push(s.name + ": " + c.done + "/" + gate.need + " activities" + (c.recentN >= 6 ? " \u00b7 " + accPct + "%" : ""));
+      else if (c.recentN < 6) missing.push(s.name + ": needs 6 fresh answers at this level");
+      else missing.push(s.name + ": accuracy " + accPct + "%, needs " + Math.round(gate.acc * 100) + "%");
+    }
+  }
+  cov = cov / SKILLS.length;
+  const accPart = accN ? accSum / accN : 0;
+  variety = variety / SKILLS.length;
+  const mix = (st && st.levelMix) || 0;
+  const pct = Math.round(100 * (0.45 * cov + 0.35 * accPart + 0.1 * variety + 0.1 * mix));
+  return { level, pct: Math.max(0, Math.min(100, pct)),
+    parts: { coverage: Math.round(cov * 100), accuracy: Math.round(accPart * 100), variety: Math.round(variety * 100), levelMix: Math.round(mix * 100) },
+    rows, missing, ready: missing.length === 0, gate };
+}
+
+/* levelOpen, with the promotion-test route added on top of the practice gate. */
+var __v2LevelOpenBase = levelOpen;
+levelOpen = function (level, progress) {
+  const i = PATH_LEVELS.indexOf(level);
+  if (i <= 0) return true;
+  const below = PATH_LEVELS[i - 1];
+  if (PASSED[below]) return true;
+  if (GATE_STATE) {
+    const st = GATE_STATE.levels[below];
+    if (!st) return false;
+    const g = gateFor(below);
+    for (const s of SKILLS) if (!v2CellOk(st.cells[s.id], g)) return false;
+    return true;
+  }
+  return __v2LevelOpenBase(level, progress);
+};
+
+/* ---- promotion lock after a failed test ---- */
+async function v2PromoLock(target) {
+  try {
+    const row = await db.get("meta", "promoLock_" + v2Pid());
+    const v = row && row.v;
+    if (!v || v.target !== target) return null;
+    const since = (GATE_STATE && GATE_STATE.rows || []).filter((a) => a.ts > v.ts).length;
+    const hours = (now() - v.ts) / 3600000;
+    if (since >= PROMO.lockAttempts || hours >= PROMO.lockHours) return null;
+    return { since, need: PROMO.lockAttempts, hours: Math.max(0, Math.round(PROMO.lockHours - hours)), ts: v.ts };
+  } catch (e) { return null; }
+}
+
+/* ---- what changed since before: measured on real attempts ---- */
+async function v2PromoSummary(level) {
+  const rows = (GATE_STATE && GATE_STATE.rows) || [];
+  const mid = now() - 14 * DAY;
+  const out = { improved: [], weak: [], level };
+  for (const s of SKILLS) {
+    const mine = rows.filter((a) => (TYPE_SKILL[a.itemType] || a.skill) === s.id && a.level === level && !a.noAccuracy);
+    const early = mine.filter((a) => a.ts < mid);
+    const late = mine.filter((a) => a.ts >= mid);
+    if (!late.length) continue;
+    const lateAcc = late.filter((a) => a.correct).length / late.length;
+    const earlyAcc = early.length ? early.filter((a) => a.correct).length / early.length : null;
+    const delta = earlyAcc == null ? null : Math.round((lateAcc - earlyAcc) * 100);
+    const rec = { skill: s.id, name: s.name, acc: Math.round(lateAcc * 100), n: late.length, delta };
+    const gate = gateFor(level);
+    if (lateAcc < gate.acc) out.weak.push(rec);
+    else if (delta == null || delta >= 0) out.improved.push(rec);
+  }
+  return out;
+}
+
+/* ---- the card on the hub and the path ---- */
+function v2GateCard(lv, ready) {
+  const r = ready || v2Readiness(lv);
+  const i = PATH_LEVELS.indexOf(lv);
+  const next = PATH_LEVELS[i + 1] || null;
+  const gate = r.gate;
+  const card = el("div", { class: "card stack" },
+    sectionTitle("Level check \u00b7 " + lv + (next ? " \u2192 " + next : ""),
+      el("span", { class: "pill" + (r.ready ? " pill-accent" : "") }, r.pct + "%")),
+    el("div", { class: "row", style: "gap:12px;align-items:center" },
+      v2Ring(r.pct, 100, r.pct + "%", "ready"),
+      el("div", { class: "stack-sm", style: "flex:1" },
+        el("div", { class: "tiny muted" }, r.ready
+          ? "Every skill clears the bar. " + (next ? next + " is open." : "You are at the top level.")
+          : (r.missing.length ? "Missing: " + r.missing.slice(0, 2).join(" \u00b7 ") : "Keep going.")),
+        el("div", { class: "tiny faint" }, "Coverage " + r.parts.coverage + "% \u00b7 accuracy " + r.parts.accuracy + "% \u00b7 variety " + r.parts.variety + "% \u00b7 level mix " + r.parts.levelMix + "%"))));
+  const grid = el("div", { class: "stack-sm" });
+  for (const row of r.rows) {
+    grid.append(el("div", { class: "row-between tiny" },
+      el("span", {}, (row.ok ? "\u2713 " : "") + row.name),
+      el("span", { class: "muted" }, row.done + "/" + row.need + (row.recentN >= 6 ? " \u00b7 " + row.acc + "%" : " \u00b7 no fresh answers"))));
+    grid.append(progressBar(Math.min(row.done, row.need), row.need));
+  }
+  card.append(grid);
+  if (!next) {
+    card.append(el("div", { class: "tiny faint" }, "C1 is the top level. The gate still measures your accuracy so the review queue keeps up."));
+  } else {
+    card.append(el("div", { class: "row wrap", style: "gap:8px" },
+      el("a", { class: "btn sm primary", href: "#/upgrade" }, "Promotion test \u00b7 " + next),
+      el("button", { class: "btn sm ghost", type: "button", onclick: () => v2DrillWeak(r) }, "Drill the weak skill")));
+    card.append(el("div", { class: "tiny faint" }, "The library's size is not a requirement. " + next + " opens the moment every skill here clears " + Math.round(gate.acc * 100) + "% recent accuracy, or right after you pass the promotion test."));
+  }
+  return card;
+}
+
+async function v2DrillWeak(r) {
+  const weak = r.rows.filter((x) => !x.ok).sort((a, b) => (a.done / a.need) - (b.done / b.need))[0];
+  if (!weak) { v2StartSession(); return; }
+  const lv = await currentLevel();
+  toast("Session on " + weak.name.toLowerCase());
+  const queue = await buildQueue({ level: lv, size: 12, minutes: 20, seed: null });
+  const types = SKILL_TYPES[weak.skill] || [];
+  const first = queue.filter((e) => types.includes(e.type));
+  const rest = queue.filter((e) => !types.includes(e.type));
+  const ordered = first.concat(rest);
+  if (!ordered.length) { toast("No content for that skill yet"); return; }
+  v2Queue = ordered; v2QueueIndex = 0;
+  v2SessionStats = { done: 0, correct: 0, minutes: 0 };
+  location.hash = "/run";
+}
+
+/* ---- the promotion test ---- */
+async function v2UpgradeTest(root) {
+  await v2GateInit(true);
+  const lv = await currentLevel();
+  const i = PATH_LEVELS.indexOf(lv);
+  const target = PATH_LEVELS[i + 1];
+  root.innerHTML = "";
+  if (!target) {
+    root.append(el("div", { class: "card stack center" },
+      el("div", { class: "section-label" }, "Promotion"),
+      el("h1", {}, "You are at C1"),
+      el("p", { class: "muted" }, "C1 is the top level in this app. Keep the review queue going."),
+      el("a", { class: "btn primary", href: "#/home" }, "Home")));
+    return;
+  }
+  const lock = await v2PromoLock(target);
+  const r = v2Readiness(lv);
+  if (lock) {
+    root.append(el("div", { class: "card stack" },
+      el("div", { class: "section-label" }, "Promotion test \u00b7 " + target),
+      el("h1", { style: "font-size:1.2rem" }, "Locked for now"),
+      el("p", { class: "small muted" }, "You took this test and did not pass. Do " + PROMO.lockAttempts + " more activities, or wait " + lock.hours + " more hours, then try again. That is what keeps a promotion earned."),
+      el("div", { class: "row-between tiny" }, el("span", {}, "activities since the last try"), el("span", { class: "muted" }, lock.since + "/" + lock.need)),
+      progressBar(lock.since, lock.need),
+      el("a", { class: "btn primary", href: "#/practice" }, "Do the activities")));
+    return;
+  }
+  /* what the test is, before it starts */
+  if (!v2UpgradeState.started) {
+    root.append(el("div", { class: "card stack" },
+      el("div", { class: "section-label" }, "Promotion test"),
+      el("h1", { style: "font-size:1.25rem" }, lv + " \u2192 " + target),
+      el("p", { class: "small muted" }, PROMO.skills.length * PROMO.perSkill + " questions, six for each of " +
+        PROMO.skills.join(", ") + "."),
+      el("p", { class: "small muted" }, "Every skill gets " + PROMO.fromLevel + " questions from " + lv + " and " +
+        (PROMO.perSkill - PROMO.fromLevel) + " from " + target + ": the test checks the base you have and the level you are moving into."),
+      el("p", { class: "small muted" }, "Pass mark " + Math.round(PROMO.pass * 100) + "% overall and at least " +
+        Math.round(PROMO.skillPass * 100) + "% in every skill. Pass and " + target + " opens immediately, whatever your activity count is."),
+      el("div", { class: "card flat tight stack-sm" },
+        el("div", { class: "tiny faint" }, "Right now, from your real work:"),
+        el("div", { class: "tiny muted" }, "Readiness " + r.pct + "% \u00b7 " + (r.missing.length ? r.missing.slice(0, 3).join(" \u00b7 ") : "every skill clears the practice gate"))),
+      el("button", { class: "btn primary", type: "button", onclick: () => { v2UpgradeState.started = true; v2UpgradeTest(root); } }, "Start the test"),
+      el("a", { class: "btn ghost", href: "#/home" }, "Not now")));
+    return;
+  }
+  /* build the test */
+  const items = [];
+  for (const skill of PROMO.skills) {
+    const type = PROMO.typeFor[skill];
+    for (let k = 0; k < PROMO.perSkill; k++) {
+      const askLevel = k < PROMO.fromLevel ? lv : target;
+      const used = items.map((x) => x.item && x.item.id);
+      let it = await cx2.pick(type, askLevel, { exclude: used });
+      let cameFrom = askLevel;
+      if (!it && askLevel !== target) { it = await cx2.pick(type, target, { exclude: used }); cameFrom = target; }
+      if (!it && askLevel !== lv) { it = await cx2.pick(type, lv, { exclude: used }); cameFrom = lv; }
+      if (!it) continue;
+      const one = type === "listening" || type === "reading"
+        ? Object.assign({}, it, { questions: (it.questions || []).slice(0, 1) })
+        : it;
+      items.push({ type, skill, item: one, askLevel: it.level || cameFrom });
+    }
+  }
+  if (items.length < PROMO.minItems) {
+    root.append(el("div", { class: "card" }, "Not enough " + target + " content for a fair test yet."));
+    return;
+  }
+  const perSkill = {};
+  let idx = 0;
+  const view = el("div", { class: "stack" });
+  root.append(el("div", { class: "row-between small muted" },
+    el("span", {}, "Promotion \u00b7 " + lv + " \u2192 " + target),
+    el("span", {}, "pass " + Math.round(PROMO.pass * 100) + "%")), view);
+  const step = async () => {
+    if (idx >= items.length) return finish();
+    const entry = items[idx];
+    view.innerHTML = "";
+    view.append(el("div", { class: "tiny faint" }, (idx + 1) + " / " + items.length + " \u00b7 " + entry.skill + " \u00b7 " + (entry.askLevel || target)));
+    view.append(progressBar(idx, items.length));
+    const holder = el("div", { class: "stack" });
+    view.append(holder);
+    await v2Run(holder, { type: entry.type, item: entry.item, level: target }, (res) => {
+      const ps = perSkill[entry.skill] = perSkill[entry.skill] || { c: 0, t: 0, by: {} };
+      ps.t += 1;
+      const lvl = entry.askLevel || target;
+      const slot = ps.by[lvl] = ps.by[lvl] || { c: 0, t: 0 };
+      slot.t += 1;
+      if (res && res.correct) { ps.c += 1; slot.c += 1; }
+      idx += 1;
+      step();
+    });
+  };
+  async function finish() {
+    const total = items.length;
+    const correct = Object.values(perSkill).reduce((n, x) => n + x.c, 0);
+    const ratio = total ? correct / total : 0;
+    const weakSkills = PROMO.skills.filter((s) => { const p = perSkill[s] || { c: 0, t: 0 }; return !p.t || p.c / p.t < PROMO.skillPass; });
+    const pass = total >= PROMO.minItems && ratio >= PROMO.pass && weakSkills.length === 0;
+    const summary = await v2PromoSummary(lv);
+    try {
+      await saveAssessment({ levels: pass ? Object.fromEntries(SKILLS.map((s) => [s.id, target])) : {}, type: "promotion", target, correct, total, perSkill, pass, ts: now() });
+    } catch (e) { console.warn(e); }
+    if (pass) {
+      PASSED[lv] = { ts: now(), score: correct, total, target };
+      try { await db.put("meta", { k: "levelPass_" + v2Pid(), v: PASSED, ts: now() }); } catch (e) {}
+      try { await db.del("meta", "promoLock_" + v2Pid()); } catch (e) {}
+      try { await setCurrentLevel(target); } catch (e) {}
+      try { await db.put("meta", { k: "promoSummary_" + v2Pid(), v: { ...summary, target, score: correct, total, ts: now() }, ts: now() }); } catch (e) {}
+    } else {
+      try { await db.put("meta", { k: "promoLock_" + v2Pid(), v: { target, ts: now(), correct, total }, ts: now() }); } catch (e) {}
+    }
+    v2UpgradeState.started = false;
+    await v2GateInit(true);
+    view.innerHTML = "";
+    const rows = PROMO.skills.map((s) => {
+      const p = perSkill[s] || { c: 0, t: 0 };
+      const atFrom = (p.by || {})[lv] || { c: 0, t: 0 };
+      const atTarget = (p.by || {})[target] || { c: 0, t: 0 };
+      return el("div", { class: "row-between small" },
+        el("span", {}, s),
+        el("span", { class: "muted" }, p.c + "/" + p.t + " \u00b7 " + lv + " " + atFrom.c + "/" + atFrom.t + " \u00b7 " + target + " " + atTarget.c + "/" + atTarget.t));
+    });
+    const card = el("div", { class: "card stack" + (pass ? "" : "") },
+      el("div", { class: "section-label" }, "Result \u00b7 " + lv + " \u2192 " + target),
+      el("h1", {}, pass ? "Passed \u00b7 " + target + " is open" : "Not yet"),
+      el("p", { class: "muted" }, correct + " of " + total + " (" + Math.round(ratio * 100) + "%)" + (weakSkills.length ? " \u00b7 under half in " + weakSkills.join(", ") : "")),
+      el("div", { class: "card flat tight stack-sm" }, ...rows));
+    if (pass) {
+      card.append(el("div", { class: "stack-sm" },
+        el("div", { class: "section-label" }, "What changed since you started " + lv),
+        ...(summary.improved.length
+          ? summary.improved.map((x) => el("div", { class: "small" }, "\u2191 " + x.name + ": " + x.acc + "% on the last two weeks" + (x.delta != null ? " (" + (x.delta >= 0 ? "+" : "") + x.delta + " points)" : "") + " \u00b7 " + x.n + " answers"))
+          : [el("div", { class: "small muted" }, "The test itself is the evidence for this one: every skill cleared " + Math.round(PROMO.skillPass * 100) + "% at " + target + " level.")]),
+        ...(summary.weak.length
+          ? [el("div", { class: "section-label" }, "Still weak"),
+             ...summary.weak.map((x) => el("div", { class: "small muted" }, "\u2192 " + x.name + ": " + x.acc + "% \u00b7 keep it in the session"))]
+          : [el("div", { class: "small muted" }, "Nothing below the bar in the last two weeks.")])));
+      card.append(el("div", { class: "row wrap", style: "gap:8px" },
+        el("a", { class: "btn primary", href: "#/path" }, "See the path"),
+        el("button", { class: "btn ghost", type: "button", onclick: () => v2StartSession() }, "Start " + target)));
+    } else {
+      card.append(el("p", { class: "small muted" }, "Nothing opened. Do " + PROMO.lockAttempts + " activities, or wait " + PROMO.lockHours + " hours, then try again. The practice gate is still the other way in."));
+      card.append(el("div", { class: "row wrap", style: "gap:8px" },
+        el("button", { class: "btn primary", type: "button", onclick: () => v2DrillWeak(v2Readiness(lv)) }, "Drill the weak skill"),
+        el("a", { class: "btn ghost", href: "#/home" }, "Home")));
+    }
+    view.append(card);
+  }
+  step();
+}
+
+var v2UpgradeState = { started: false };
+
+try { window.__v2 = window.__v2 || {}; Object.assign(window.__v2, {
+  v2GateInit, v2Readiness, v2GateCard, v2UpgradeTest, PROMO, PASSED,
+  get gateState() { return GATE_STATE; }, v2CellOk, v2PromoSummary, v2DrillWeak
+}); } catch (e) { console.warn("v2 gate hook", e && e.message); }
+
+/* ==== v2/09-hour.js ==== */
+/* The daily hour: one button, a fixed plan, no choosing. Blocks run in order,
+   each with its own minutes and its own activity list, a ten second break
+   between them, and a summary at the end with tomorrow's plan. If he leaves in
+   the middle, the next visit continues from the block he stopped on. */
+
+var HOUR_PLANS = {
+  60: [
+    { id: "warmup", skill: "vocabulary", name: "Warm up", minutes: 5, types: ["wordReview"], note: "Cards that are due today, nothing new." },
+    { id: "listening", skill: "listening", name: "Listening", minutes: 10, types: ["listening", "lcloze", "dictation"], note: "Listen once, answer, then check the words you missed." },
+    { id: "shadowing", skill: "listening", name: "Shadowing", minutes: 10, types: ["shadow", "shadow"], note: "Say every line out loud with the audio, same speed." },
+    { id: "reading", skill: "reading", name: "Reading", minutes: 10, types: ["reading", "cloze"], note: "Read the whole text first, then answer." },
+    { id: "speaking", skill: "speaking", name: "Speaking", minutes: 15, types: ["roleplay", "speak", "roleplay"], note: "Answer out loud in full sentences, not one word." },
+    { id: "writing", skill: "writing", name: "Writing", minutes: 5, types: ["writing"], note: "Write it, then fix it with the checklist." },
+    { id: "review", skill: "grammar", name: "Review", minutes: 5, types: ["errorfix"], note: "The mistakes you made before, again." }
+  ],
+  30: [
+    { id: "warmup", skill: "vocabulary", name: "Warm up", minutes: 4, types: ["wordReview"], note: "Cards that are due today." },
+    { id: "listening", skill: "listening", name: "Listening", minutes: 6, types: ["listening", "lcloze"], note: "Listen once, answer, then check." },
+    { id: "shadowing", skill: "listening", name: "Shadowing", minutes: 5, types: ["shadow"], note: "Say every line out loud." },
+    { id: "reading", skill: "reading", name: "Reading", minutes: 6, types: ["reading"], note: "Read first, then answer." },
+    { id: "speaking", skill: "speaking", name: "Speaking", minutes: 6, types: ["roleplay"], note: "Full sentences, out loud." },
+    { id: "writing", skill: "writing", name: "Writing", minutes: 3, types: ["writing"], note: "Short task, then the checklist." }
+  ],
+  15: [
+    { id: "warmup", skill: "vocabulary", name: "Warm up", minutes: 3, types: ["wordReview"], note: "Cards that are due today." },
+    { id: "listening", skill: "listening", name: "Listening", minutes: 4, types: ["listening"], note: "Listen once, answer." },
+    { id: "reading", skill: "reading", name: "Reading", minutes: 4, types: ["reading"], note: "Read first, then answer." },
+    { id: "speaking", skill: "speaking", name: "Speaking", minutes: 4, types: ["speak"], note: "Say it out loud." }
+  ]
+};
+
+var hourTimer = null;
+var hourTick = null;
+
+function nOf(n, word) {
+  const one = Number(n) === 1;
+  if (one) return n + " " + word;
+  const plural = { activity: "activities", answer: "answers", block: "blocks", minute: "minutes", round: "rounds" }[word] || (word + "s");
+  return n + " " + plural;
+}
+
+function hourKey() { return "hourState_" + v2Pid(); }
+function seenKey() { return "hourSeen_" + v2Pid(); }
+function roundsKey() { return "hourRounds_" + v2Pid(); }
+
+/* Everything already shown today, so a second round in the same day cannot
+   reuse it. Resets by itself when the date changes. */
+async function hourSeen() {
+  try {
+    const row = await db.get("meta", seenKey());
+    const v = row && row.v;
+    if (v && v.day === todayKey()) return new Set(v.ids || []);
+  } catch (e) {}
+  return new Set();
+}
+async function hourSeenAdd(ids) {
+  const set = await hourSeen();
+  for (const id of ids) set.add(id);
+  try { await db.put("meta", { k: seenKey(), v: { day: todayKey(), ids: [...set].slice(-4000) }, ts: now() }); } catch (e) {}
+}
+async function hourRounds() {
+  try {
+    const row = await db.get("meta", roundsKey());
+    const v = row && row.v;
+    if (v && v.day === todayKey()) return v.rounds || [];
+  } catch (e) {}
+  return [];
+}
+async function hourRoundAdd(rec) {
+  const rounds = await hourRounds();
+  rounds.push(rec);
+  try { await db.put("meta", { k: roundsKey(), v: { day: todayKey(), rounds }, ts: now() }); } catch (e) {}
+  return rounds;
+}
+function todayKey() { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+
+async function hourLoad() {
+  try { const row = await db.get("meta", hourKey()); return (row && row.v) || null; } catch (e) { return null; }
+}
+async function hourSave(st) {
+  try { await db.put("meta", { k: hourKey(), v: st, ts: now() }); } catch (e) {}
+}
+async function hourClear() { try { await db.del("meta", hourKey()); } catch (e) {} }
+
+function hourStopTimers() { if (hourTimer) clearInterval(hourTimer); if (hourTick) clearInterval(hourTick); hourTimer = null; hourTick = null; }
+
+/* What is weak right now: used to order the plan and to write tomorrow's plan. */
+async function hourWeakness() {
+  const lv = await currentLevel();
+  await v2GateInit();
+  const r = v2Readiness(lv);
+  const rows = r.rows.slice().sort((a, b) => (a.done / a.need) - (b.done / b.need));
+  return { level: lv, readiness: r, weak: rows };
+}
+
+/* Pick the activity for one slot of one block. */
+/* Words at or below a level, so a block never shows a harder word than the
+   level it is working at. */
+async function v2WordsUpTo(level) {
+  const idx = PATH_LEVELS.indexOf(level);
+  const all = (await cx2.vocab(level)) || [];
+  const ok = all.filter((w) => PATH_LEVELS.indexOf(w.level) <= idx && PATH_LEVELS.indexOf(w.level) >= 0);
+  return ok.length ? ok : all;
+}
+
+async function hourPick(block, slot, level, used) {
+  const type = block.types[slot];
+  const seen = await hourSeen();
+  const exclude = [...new Set([...used, ...seen])];
+  if (type === "wordReview") {
+    /* review only takes cards that are actually due, never fresh ones */
+    const words = ((await dueWords(20)) || []).filter((w) => !seen.has("w_" + (w.id || w.word)));
+    if (words.length) return { kind: "wordReview", type: "vocab", words, level, ids: words.map((w) => "w_" + (w.id || w.word)) };
+    return null;
+  }
+  let it = await cx2.pick(type, level, { exclude });
+  let usedLevel = level;
+  let widened = false;
+  if (!it) {
+    /* the level's pool for this type is dry today: widen to the neighbouring
+       levels rather than showing the same activity again */
+    for (const lv of cxNear(level)) {
+      if (lv === level) continue;
+      it = await cx2.pick(type, lv, { exclude });
+      if (it) { usedLevel = lv; widened = true; break; }
+    }
+  }
+  if (!it) return null;
+  used.add(it.id);
+  return { kind: "activity", type, item: it, level: it.level || usedLevel, widened };
+}
+
+/* ---------------- the hub card ---------------- */
+async function v2HourCard() {
+  const st = await hourLoad();
+  const rounds = await hourRounds();
+  const roundNo = rounds.length + 1;
+  const weak = await hourWeakness();
+  const card = el("div", { class: "card stack" },
+    sectionTitle("Today's hour", el("span", { class: "pill" }, "60 min")),
+    el("div", { class: "small muted" }, "Seven blocks in order: warm up, listening, shadowing, reading, speaking, writing, review. Nothing to choose, it just moves."),
+    st && !st.done && st.plan === 60
+      ? el("div", { class: "card flat tight stack-sm" },
+          el("div", { class: "tiny" }, "You stopped at block " + (st.block + 1) + " \u00b7 " + (st.blocks ? st.blocks[st.block].name : "") + ". It continues from there, it does not start over."),
+          el("button", { class: "btn primary", type: "button", onclick: () => { location.hash = "/hour"; } }, "Continue today's hour"))
+      : el("button", { class: "btn primary", type: "button", onclick: () => { location.hash = "/hour"; } }, rounds.length ? "Start round " + roundNo + " of today" : "Start today's hour"),
+    el("div", { class: "row wrap", style: "gap:6px" },
+      el("a", { class: "chip", href: "#/hour/30" }, "30 minutes"),
+      el("a", { class: "chip", href: "#/hour/15" }, "15 minutes")),
+    el("div", { class: "tiny faint" }, rounds.length ? "Round " + rounds.length + " done today. A new round never repeats what you already saw." : ""),
+    el("div", { class: "tiny faint" }, "At " + weak.level + " \u00b7 readiness " + weak.readiness.pct + "% \u00b7 weakest: " + weak.weak.slice(0, 2).map((x) => x.name.toLowerCase()).join(", ")));
+  return card;
+}
+
+/* ---------------- the hour itself ---------------- */
+async function v2Hour(root, minutesArg) {
+  hourStopTimers();
+  await v2GateInit();
+  const wanted = [60, 30, 15].includes(Number(minutesArg)) ? Number(minutesArg) : null;
+  let st = await hourLoad();
+  if (st && st.done && st.day === todayKey()) { await hourClear(); st = null; }
+  if (!st || (wanted && st.plan !== wanted && st.block === 0 && !st.actDone)) {
+    if (st && st.done) st = null;
+    if (!st) {
+      const weak = await hourWeakness();
+      const plan = wanted || (st && st.plan) || 60;
+      const blocks = HOUR_PLANS[plan].map((b) => ({ id: b.id, skill: b.skill, name: b.name, minutes: b.minutes, types: b.types, note: b.note }));
+      st = { plan, blocks, block: 0, slot: 0, day: todayKey(), startedTs: now(), done: false,
+             results: {}, used: [], actDone: 0, level: weak.level, order: weak.weak.map((w) => w.skill) };
+      await hourSave(st);
+    }
+  }
+  st.level = st.level || (await currentLevel());
+  await hourRender(root, st);
+}
+
+async function hourRender(root, st) {
+  hourStopTimers();
+  if (st.done) return hourSummary(root, st);
+  const block = st.blocks[st.block];
+  if (!block) { st.done = true; await hourSave(st); return hourSummary(root, st); }
+  const totalMin = st.blocks.reduce((n, b) => n + b.minutes, 0);
+  const doneMin = st.blocks.slice(0, st.block).reduce((n, b) => n + b.minutes, 0);
+  root.innerHTML = "";
+  const head = el("div", { class: "card stack-sm" },
+    el("div", { class: "row-between small" },
+      el("span", { class: "section-label" }, "Block " + (st.block + 1) + " of " + st.blocks.length + " \u00b7 " + block.name),
+      el("span", { class: "pill" }, block.minutes + " min")),
+    progressBar(doneMin + (block.minutes * Math.min(1, st.slot / Math.max(1, block.types.length))), totalMin),
+    el("div", { class: "tiny faint" }, doneMin + " of " + totalMin + " minutes done \u00b7 " + st.level + " \u00b7 " + (st.blocks.length - st.block) + " blocks left"),
+    el("div", { class: "small muted" }, block.note));
+  root.append(head);
+
+  const holder = el("div", { class: "stack" });
+  root.append(holder);
+  const used = new Set(st.used || []);
+  const entry = await hourPick(block, st.slot, st.level, used);
+  if (!entry) {
+    /* nothing for this slot: move on rather than showing an empty screen */
+    st.slot += 1;
+    await hourSave(st);
+    if (st.slot >= block.types.length) return hourEndBlock(root, st);
+    return hourRender(root, st);
+  }
+  const label = el("div", { class: "tiny faint" }, "Activity " + (st.slot + 1) + " of " + block.types.length + " in this block");
+  root.insertBefore(label, holder);
+  await v2Run(holder, entry, async (res) => {
+    const skill = block.skill;
+    const cell = st.results[skill] = st.results[skill] || { c: 0, t: 0 };
+    cell.t += 1;
+    if (res && res.correct) cell.c += 1;
+    st.actDone = (st.actDone || 0) + 1;
+    st.used = [...used].slice(-200);
+    st.roundIds = (st.roundIds || []).concat(entry.ids || (entry.item ? [entry.item.id] : []));
+    if (entry.widened) st.widened = (st.widened || 0) + 1;
+    await hourSeenAdd(entry.ids || (entry.item ? [entry.item.id] : []));
+    st.slot += 1;
+    await hourSave(st);
+    if (st.slot >= block.types.length) return hourEndBlock(root, st);
+    hourRender(root, st);
+  });
+}
+
+async function hourEndBlock(root, st) {
+  hourStopTimers();
+  const isLast = st.block + 1 >= st.blocks.length;
+  st.block += 1;
+  st.slot = 0;
+  if (isLast) { st.done = true; await hourSave(st); return hourSummary(root, st); }
+  await hourSave(st);
+  /* ten second break, then the next block starts by itself */
+  let left = 10;
+  root.innerHTML = "";
+  const label = el("div", { class: "pill" }, left + "s");
+  root.append(el("div", { class: "card stack center" },
+    el("div", { class: "section-label" }, "Break"),
+    el("h1", { style: "font-size:1.2rem" }, "Ten seconds"),
+    el("p", { class: "small muted" }, "Next: " + st.blocks[st.block].name + " \u00b7 " + st.blocks[st.block].minutes + " minutes"),
+    label,
+    el("button", { class: "btn sm ghost", type: "button", onclick: () => { hourStopTimers(); hourRender(root, st); } }, "Skip the break")));
+  hourTick = setInterval(() => {
+    left -= 1;
+    if (label) label.textContent = Math.max(0, left) + "s";
+    if (left <= 0) { hourStopTimers(); hourRender(root, st); }
+  }, 1000);
+}
+
+async function hourSummary(root, st) {
+  hourStopTimers();
+  const totalMin = st.blocks.reduce((n, b) => n + b.minutes, 0);
+  const weak = await hourWeakness();
+  const prev = await (async () => { try { const row = await db.get("meta", "hourLast_" + v2Pid()); return (row && row.v) || null; } catch (e) { return null; } 
+})();
+  const skills = Object.keys(st.results || {});
+  const rows = skills.map((s) => {
+    const c = st.results[s];
+    const acc = c.t ? Math.round((c.c / c.t) * 100) : 0;
+    const before = prev && prev.results && prev.results[s];
+    const beforeAcc = before && before.t ? Math.round((before.c / before.t) * 100) : null;
+    return { skill: s, acc, n: c.t, delta: beforeAcc == null ? null : acc - beforeAcc };
+  });
+  const blocksDone = st.blocks.length;
+  const tomorrow = weak.weak.filter((w) => !w.ok).slice(0, 2).map((w) => w.name.toLowerCase());
+  const dueWordsN = ((await dueWords(50)) || []).length;
+  root.innerHTML = "";
+  root.append(el("div", { class: "card stack center" },
+    el("div", { class: "section-label" }, "Today's hour"),
+    el("h1", {}, blocksDone + " blocks \u00b7 " + totalMin + " minutes"),
+    el("p", { class: "muted" }, nOf(st.actDone, "activity") + " at " + st.level + " \u00b7 started " + new Date(st.startedTs).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })),
+    el("div", { class: "row wrap", style: "gap:6px;justify-content:center" },
+      ...rows.map((r) => el("span", { class: "chip" }, r.skill + " " + r.acc + "%" + (r.delta != null ? " (" + (r.delta >= 0 ? "+" : "") + r.delta + ")" : ""))))));
+
+  const detail = el("div", { class: "card stack" }, sectionTitle("Accuracy by skill"));
+  for (const r of rows) {
+    detail.append(el("div", { class: "row-between small" },
+      el("span", {}, r.skill + (r.delta == null ? "" : r.delta >= 0 ? " \u2191" : " \u2193")),
+      el("span", { class: "muted" }, r.acc + "% \u00b7 " + nOf(r.n, "answer"))));
+    detail.append(progressBar(r.acc, 100));
+  }
+  detail.append(el("div", { class: "tiny faint" }, prev ? "Compared with your last hour." : "This is your first hour, so there is nothing to compare yet."));
+  root.append(detail);
+
+  const plan = el("div", { class: "card stack" },
+    sectionTitle("Tomorrow"),
+    el("div", { class: "small muted" }, (tomorrow.length ? "Start with " + tomorrow.join(" and ") + ". " : "") +
+      dueWordsN + " words are due for review" + (weak.readiness.ready ? ", and every skill clears the gate: the promotion test is open." : ", and readiness is " + weak.readiness.pct + "%.")),
+    el("div", { class: "row wrap", style: "gap:8px" },
+      el("button", { class: "btn primary", type: "button", onclick: async () => { await hourClear(); location.hash = "/hour"; } }, "Another hour"),
+      el("a", { class: "btn ghost", href: "#/path" }, "Where I am in the path"),
+      el("a", { class: "btn ghost", href: "#/home" }, "Home")));
+  root.append(plan);
+
+  const ids = st.roundIds || [];
+  const rounds = await hourRoundAdd({ ts: now(), plan: st.plan, minutes: totalMin, blocks: blocksDone,
+    actDone: st.actDone, ids: ids.length, widened: st.widened || 0, results: st.results });
+  try { await db.put("meta", { k: "hourLast_" + v2Pid(), v: { results: st.results, ts: now(), plan: st.plan }, ts: now() }); } catch (e) {}
+  root.append(el("div", { class: "card stack" },
+    sectionTitle("Rounds today", el("span", { class: "pill" }, rounds.length + " round" + (rounds.length === 1 ? "" : "s"))),
+    el("div", { class: "tiny muted" }, "Every round pulls activities that have not been shown today" + (st.widened ? ", and " + st.widened + " came from a neighbouring level because this one was dry" : "") + "."),
+    ...rounds.map((r, i) => el("div", { class: "row-between tiny" },
+      el("span", {}, "Round " + (i + 1) + " \u00b7 " + r.blocks + " blocks"),
+      el("span", { class: "muted" }, nOf(r.actDone, "activity") + " \u00b7 " + r.ids + " new \u00b7 " + r.minutes + " min")))));
+  await hourClear();
+}
+
+/* The rounds card used by the daily/weekly report. */
+async function v2RoundsCard() {
+  const rounds = await hourRounds();
+  const card = el("div", { class: "card stack" },
+    sectionTitle("Today's hour", el("span", { class: "pill" }, rounds.length + " round" + (rounds.length === 1 ? "" : "s"))));
+  if (!rounds.length) {
+    card.append(el("div", { class: "small muted" }, "No hour yet today. One button on the home screen starts it."));
+    return card;
+  }
+  let total = 0;
+  for (let i = 0; i < rounds.length; i++) {
+    const r = rounds[i];
+    total += r.actDone || 0;
+    const skills = Object.entries(r.results || {}).map(([k, v]) => k + " " + (v.t ? Math.round((v.c / v.t) * 100) : 0) + "%");
+    card.append(el("div", { class: "stack-sm" },
+      el("div", { class: "row-between small" },
+        el("span", {}, "Round " + (i + 1) + " \u00b7 " + r.minutes + " min"),
+        el("span", { class: "muted" }, nOf(r.actDone || 0, "activity") + " \u00b7 " + (r.ids || 0) + " new")),
+      el("div", { class: "tiny faint" }, skills.join(" \u00b7 ") + (r.widened ? " \u00b7 widened to a neighbouring level" : ""))));
+  }
+  card.append(el("div", { class: "tiny faint" }, nOf(total, "activity") + " in the hour today, none repeated."));
+  return card;
+}
+
+/* The strip shown on other screens: where he is in the path, and today's hour. */
+async function v2WhereStrip() {
+  const lv = await currentLevel();
+  await v2GateInit();
+  const r = v2Readiness(lv);
+  const st = await hourLoad();
+  const today = await v2Today();
+  const bits = [
+    "Level " + lv + " \u00b7 " + r.pct + "% to the next",
+    today.activities + " activities today",
+    st && !st.done ? "hour in progress \u00b7 block " + (st.block + 1) + "/" + st.blocks.length : "hour not started"
+  ];
+  return el("div", { class: "row wrap", style: "gap:6px" }, ...bits.map((b) => el("span", { class: "chip" }, b)));
+}
+
+try { window.__v2 = window.__v2 || {}; Object.assign(window.__v2, {
+  v2Hour, v2HourCard, hourLoad, hourClear, HOUR_PLANS, v2WhereStrip, hourSummary,
+  v2RoundsCard, hourRounds, hourSeen, hourRoundAdd, hourSeenAdd, hourPick
+}); } catch (e) { console.warn("v2 hour hook", e && e.message); }
 
 </script>
 </body>

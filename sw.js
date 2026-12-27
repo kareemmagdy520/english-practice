@@ -1,4 +1,4 @@
-const CACHE = 'engp-shell-v3';
+const CACHE = 'engp-shell-v5';
 const SHELL = [
   './',
   './index.html',

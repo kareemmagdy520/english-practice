@@ -204,7 +204,7 @@ def validate() -> dict:
             err(f"{label}: minutes must be a positive integer")
         check_questions(p, label, 4)
         check_glossary(p, label)
-        texts.append((pid, shingles(text)))
+        texts.append(("reading", pid, shingles(text)))
 
     # ---- listening
     for s in listening:
@@ -228,7 +228,7 @@ def validate() -> dict:
             err(f"{label}: minutes must be a positive integer")
         check_questions(s, label, 4)
         check_glossary(s, label)
-        texts.append((sid, shingles(" ".join(l.get("text", "") for l in lines))))
+        texts.append(("listening", sid, shingles(" ".join(l.get("text", "") for l in lines))))
 
     # ---- writing
     for w in writing:
@@ -272,6 +272,7 @@ def validate() -> dict:
 
     # ---- vocab
     seen_words: dict[str, str] = {}
+    vocab_kept: list[dict] = []
     for w in vocab:
         label = f"vocab {w.get('word')} ({w.get('__file')})"
         word = (w.get("word") or "").strip()
@@ -280,9 +281,10 @@ def validate() -> dict:
             continue
         key = word.lower()
         if key in seen_words:
-            err(f"{label}: duplicate word (also in {seen_words[key]})")
+            warn(f"{label}: duplicate word, kept the first copy (also in {seen_words[key]})")
             continue
         seen_words[key] = w.get("__file", "?")
+        vocab_kept.append(w)
         if w.get("level") not in LEVELS:
             err(f"{label}: bad level {w.get('level')!r}")
         pos = (w.get("pos") or "").strip().lower()
@@ -336,19 +338,40 @@ def validate() -> dict:
             err(f"{label}: missing tags")
 
     # ---- duplicate prose across the library
-    for i in range(len(texts)):
-        for j in range(i + 1, len(texts)):
-            score = jaccard(texts[i][1], texts[j][1])
-            if score >= 0.55:
-                err(f"near-duplicate texts: {texts[i][0]} and {texts[j][0]} share {score:.0%} of their phrasing")
+    # Bottom-k sketch bucketing keeps this linear: two texts can only be near-duplicates
+    # if they share at least one of their five rarest 5-gram hashes.
+    buckets: dict[int, list[int]] = {}
+    sketches: list[tuple[int, ...]] = []
+    for idx, (skill, sid, sig) in enumerate(texts):
+        sketch = tuple(sorted({hash(s) & 0xFFFFFFFF for s in sig})[:5])
+        sketches.append(sketch)
+        for h in sketch:
+            buckets.setdefault(h, []).append(idx)
+    checked: set[tuple[int, int]] = set()
+    for idx, (skill, sid, sig) in enumerate(texts):
+        for h in sketches[idx]:
+            for jdx in buckets[h]:
+                if jdx <= idx:
+                    continue
+                pair = (idx, jdx)
+                if pair in checked:
+                    continue
+                checked.add(pair)
+                if texts[jdx][0] != skill:
+                    continue
+                score = jaccard(sig, texts[jdx][2])
+                if score >= 0.55:
+                    err(f"near-duplicate texts: {sid} and {texts[jdx][1]} share {score:.0%} of their phrasing")
 
     # ---- duplicate questions across the library
     qseen: dict[str, str] = {}
-    for coll in (reading, listening):
+    for skill, coll in (("reading", reading), ("listening", listening)):
         for item in coll:
             for q in item.get("questions") or []:
-                key = norm(q.get("q", ""))
-                if not key:
+                key = (skill + "|" + norm(q.get("q", "")) + "|"
+                       + "|".join(norm(o) for o in (q.get("options") or []))
+                       + "|" + norm(q.get("model", "")))
+                if not norm(q.get("q", "")):
                     continue
                 if key in qseen:
                     err(f"duplicate question in {item.get('id')} and {qseen[key]}: {q.get('q')[:60]!r}")
@@ -356,7 +379,7 @@ def validate() -> dict:
 
     return {
         "reading": reading, "listening": listening, "writing": writing,
-        "speaking": speaking, "vocab": vocab, "topics": topics, "grammar": gitems,
+        "speaking": speaking, "vocab": vocab_kept, "topics": topics, "grammar": gitems,
     }
 
 

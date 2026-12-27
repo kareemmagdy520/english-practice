@@ -1,1 +1,0 @@
-{"prompts":[{"id":"s_a2_2","mode":"Phone call","level":"A2","topic":"Work","title":"Booking an appointment","prompt":"Call a clinic and book an appointment for next week. Say who you are, ask for a time, and repeat the details back.","seconds":60,"hints":["I would like to book…","Is Thursday possible?","So that is…"],"__file":"speaking-seed.json","__kind":"prompts"}]}

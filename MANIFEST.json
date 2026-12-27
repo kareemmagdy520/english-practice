@@ -1,0 +1,118 @@
+{
+ "generated": "2026-12-27",
+ "totals": {
+  "activities": 101559,
+  "questions": 130923,
+  "types": 18,
+  "levels": {
+   "A2": 24289,
+   "B1": 26347,
+   "B2": 24144,
+   "C1": 26779
+  }
+ },
+ "by_type": {
+  "dictation": 25376,
+  "shadow": 15189,
+  "lcloze": 15048,
+  "speak": 11055,
+  "order": 10841,
+  "listening": 5627,
+  "reading": 4732,
+  "grammar": 2455,
+  "writing": 2451,
+  "errorfix": 2393,
+  "cloze": 2374,
+  "vocab": 2007,
+  "vgap": 1425,
+  "roleplay": 319,
+  "chunk": 151,
+  "colloc": 114,
+  "roleplay_long": 1,
+  "conversation": 1
+ },
+ "by_skill": {
+  "listening": 61240,
+  "grammar": 15689,
+  "speaking": 11376,
+  "reading": 7106,
+  "vocabulary": 3697,
+  "writing": 2451
+ },
+ "sources": [
+  {
+   "name": "Simple English Wikipedia",
+   "url": "https://simple.wikipedia.org",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "use": "reading, cloze and listening passages",
+   "items": 13463,
+   "note": "attribution per article: title, contributors, licence, link"
+  },
+  {
+   "name": "Project Gutenberg",
+   "url": "https://www.gutenberg.org",
+   "license": "public domain (US)",
+   "license_url": "https://www.gutenberg.org/policy/license.html",
+   "use": "literary reading passages and story arcs",
+   "items": 1908,
+   "books": 13,
+   "top_books": {
+    "Dracula": 420,
+    "War and Peace": 338,
+    "The Return of Sherlock Holmes": 323,
+    "The War of the Worlds": 117,
+    "Treasure Island": 114,
+    "Heidi": 111,
+    "Peter Pan": 109,
+    "The Republic": 101,
+    "The Four Million": 94,
+    "The Time Machine": 83
+   }
+  },
+  {
+   "name": "Tatoeba",
+   "url": "https://tatoeba.org",
+   "license": "CC BY 2.0 FR",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/fr/",
+   "use": "sentences for dictation, shadowing, listening cloze, ordering and speaking prompts",
+   "items": "sentence pool: 63,638 A2 / 68,369 B1 / 71,502 B2 / 71,037 C1 (one level per sentence)"
+  },
+  {
+   "name": "google-10000-english",
+   "url": "https://github.com/first20hours/google-10000-english",
+   "license": "public domain",
+   "license_url": "https://github.com/first20hours/google-10000-english",
+   "use": "word frequency for levels and the word bank"
+  },
+  {
+   "name": "Open English WordNet 2022",
+   "url": "https://en-word.net",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "use": "English definitions in the word cards"
+  },
+  {
+   "name": "English Wiktionary",
+   "url": "https://en.wiktionary.org",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "use": "Arabic translations in the word cards"
+  }
+ ],
+ "word_levels": {
+  "method": "rank in the Tatoeba spoken corpus (12.95M tokens); A2 top 1000, B1 to 2500, B2 to 5500, C1 beyond",
+  "counts": {
+   "A2": 341,
+   "B1": 592,
+   "B2": 591,
+   "C1": 483
+  }
+ },
+ "quality_gates": {
+  "near_duplicate_filter": "library-wide simhash, dropped 1362",
+  "answer_provable": "every question checked against its own text (verify.py)",
+  "sensitive_topics": "138 items dropped",
+  "level_rule": "i+1: 95% known words at the item's level"
+ }
+}
