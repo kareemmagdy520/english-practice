@@ -6291,6 +6291,7 @@ async function v2Library(root, typeId) {
     root.append(el("div", { class: "card stack" },
       el("div", { class: "section-label" }, "Library"),
       el("h1", { style: "font-size:1.3rem" }, "Every kind of practice"),
+      el("p", { class: "tiny faint" }, ((await cx2.totals()) || {}).activities + " activities in the library across four levels"),
       el("p", { class: "small muted" }, "Sixteen types. The session mixes them; here you can pick one.")));
     for (const [id, meta] of Object.entries(types)) {
       const lvls = Object.keys(meta.levels || {}).sort((a, b) => PATH_LEVELS.indexOf(a) - PATH_LEVELS.indexOf(b));
@@ -6443,6 +6444,7 @@ function v2InstallRoutes() {
 
 async function v2Practice(root) {
   const lv = await currentLevel();
+  const libraryTotal = ((await cx2.totals()) || {}).activities || 0;
   const goal = await v2Goal();
   const today = await v2Today();
   const types = await cx2.types();
@@ -6451,6 +6453,7 @@ async function v2Practice(root) {
     el("div", { class: "section-label" }, "Practice"),
     el("h1", { style: "font-size:1.3rem" }, "A session at " + lv),
     el("p", { class: "small muted" }, "Twelve activities from every skill, review first, no type twice in a row."),
+    el("p", { class: "tiny faint" }, libraryTotal + " activities in the whole library. Each card below counts every level, not just " + lv + "."),
     el("div", { class: "row wrap", style: "gap:6px" },
       el("span", { class: "chip" }, today.activities + "/" + goal.activities + " today"),
       el("span", { class: "chip" }, today.minutes + " min")),
